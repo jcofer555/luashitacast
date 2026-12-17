@@ -140,8 +140,10 @@ local sets = {
             { Name = 'Hope Earring', Level = 10, Rank = 95 },
         },
         Body = {
-            { Name = 'Haubergeon +1', Level = 59, Rank = 101 },
-            { Name = 'Haubergeon', Level = 59, Rank = 100 },
+            { Name = 'Haubergeon +1', Level = 59, Rank = 103 },
+            { Name = 'Haubergeon', Level = 59, Rank = 102 },
+            { Name = 'Scorpion Harness +1', Level = 57, Rank = 101 },
+            { Name = 'Scorpion Harness', Level = 57, Rank = 100 },
             { Name = 'Ryl.Sqr. Chainmail', Level = 40, Rank = 99 },
             { Name = 'Mrc.Cpt. Doublet', Level = 30, Rank = 98 },
             { Name = 'Beetle Harness +1', Level = 21, Rank = 97 },
