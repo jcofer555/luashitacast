@@ -11,6 +11,16 @@ local lockstyle_cooldown = 10 -- The game refuses /lockstyle if it was used too 
 local lockstyle_retry = 3 -- Seconds to wait before trying again after that refusal
 local lockstyle_max_tries = 6 -- Give up after this many attempts for one profile load
 
+local displayhead_on_load = true -- Set to true to run /displayhead on when a job profile loads (every job change)
+local displayhead_delay = 2 -- Seconds to wait after the profile loads
+
+-- Weapon lock: changing Main, Sub or Range resets your TP to 0. While the lock is on:
+--   * no set swaps those slots once you have any TP
+--   * spells, abilities, items and weapon skills never swap them while you are engaged
+-- With 0 TP and not engaged, weapons still change as before (idle/level-sync weapons, loadouts).
+-- Toggle in game with /weaponlock (or /weaponlock on|off). The choice survives job changes.
+local weapon_lock_default = true
+
 -- The following 2 settings force your character model to blink on every spell cast or ability usage for the purposes of animation cancelling.
 local setStylistToBlinkSelf = false -- Forces blinks on visible equipment changes.
 local toggleDisplayHeadOnAbility = false -- Forces blinks on JA usage. Set to false so abilities no longer blink or drop lock-on.
@@ -120,7 +130,7 @@ gcinclude.horizon_safe_mode = horizon_safe_mode
 gcinclude.horizon_legal_mode = horizon_legal_mode
 
 local Overrides = T{ 'idle','dt','pdt','mdt','healing','fireres','fres','iceres','ires','bres','lightningres','lres','tres','earthres','eres','sres','windres','wires','ares','waterres','wares','wres','evasion','eva','override','or' }
-local Commands = T{ 'kite','lock','lockset','horizonmode' }
+local Commands = T{ 'kite','lock','lockset','horizonmode','weaponlock' }
 
 local Towns = T{
     'Tavnazian Safehold','Al Zahbi','Aht Urhgan Whitegate','Nashmau',
@@ -177,6 +187,43 @@ local lastIdleSet = 'Normal'
 
 local ver_loaded = nil
 
+-- Global so the /weaponlock choice survives a job change.
+if (gcWeaponLock == nil) then gcWeaponLock = weapon_lock_default end
+
+-- Called after every handler (see WrapHandlersForWeaponLock). 'ignore' cancels any Main/Sub/Range
+-- equip queued earlier in the same handler, so the weapons you have on stay on.
+function gcinclude.KeepWeapons(blockWhileEngaged)
+    if (not gcWeaponLock) then return end
+    local player = gData.GetPlayer()
+    if (player == nil) then return end
+    local hasTP = (player.TP ~= nil and player.TP > 0)
+    if (hasTP or (blockWhileEngaged and player.Status == 'Engaged')) then
+        gFunc.EquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
+        gFunc.InterimEquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
+    end
+end
+
+-- Wraps the job profile's handlers once per load so KeepWeapons runs after each of them,
+-- for every job, without editing each job file.
+local function WrapHandlersForWeaponLock()
+    if (gProfile == nil or gProfile.gcWeaponLockWrapped) then return end
+    gProfile.gcWeaponLockWrapped = true
+    local handlers = {
+        HandleDefault = false, -- idle/engaged sets: only blocked once you have TP
+        HandlePrecast = true, HandleMidcast = true, HandleAbility = true, HandleItem = true,
+        HandlePreshot = true, HandleMidshot = true, HandleWeaponskill = true,
+    }
+    for name, blockWhileEngaged in pairs(handlers) do
+        local original = gProfile[name]
+        if (type(original) == 'function') then
+            gProfile[name] = function(...)
+                original(...)
+                gcinclude.KeepWeapons(blockWhileEngaged)
+            end
+        end
+    end
+end
+
 function gcinclude.Load(version)
     ver_loaded = version
 
@@ -192,6 +239,7 @@ end
 
 -- ------------------------------------------------------------
 local lockstyleAt = nil -- when to run /lockstyle on, nil once done
+local displayheadAt = nil -- when to run /displayhead on, nil once done
 local lockstyleTries = 0
 local lockstyleWaiting = nil -- os.clock() deadline while waiting to hear whether the lock took
 -- Global so it survives a job change (the new profile is a fresh copy of this file).
@@ -226,6 +274,11 @@ function gcinclude.RetryLoad()
     local player = gData.GetPlayer()
     if (player.MainJob ~= 'NON') then
         gcdisplay.Load()
+        WrapHandlersForWeaponLock()
+
+        if (displayhead_on_load) then
+            displayheadAt = os.clock() + displayhead_delay -- sent from DoDefaultOverride
+        end
 
         if (lockstyle_on_load) then
             lockstyleTries = 0
@@ -350,6 +403,15 @@ function gcinclude.DoCommands(args)
             gcdisplay.CreateToggle('Lock', true)
             gcinclude.Message('Equip Lock', gcdisplay.GetToggle('Lock'))
         end
+    elseif (args[1] == 'weaponlock') then
+        if (args[2] == 'on') then
+            gcWeaponLock = true
+        elseif (args[2] == 'off') then
+            gcWeaponLock = false
+        else
+            gcWeaponLock = not gcWeaponLock
+        end
+        gcinclude.Message('Weapon Lock', gcWeaponLock)
     elseif (args[1] == 'lock') then
         local player = gData.GetPlayer()
         gcdisplay.AdvanceToggle('Lock')
@@ -395,6 +457,10 @@ local restTimestampRecorded = false
 
 function gcinclude.DoDefaultOverride(isMelee)
     local now = os.clock()
+    if (displayheadAt ~= nil and now >= displayheadAt) then
+        displayheadAt = nil
+        AshitaCore:GetChatManager():QueueCommand(-1, '/displayhead on')
+    end
     if (lockstyleAt ~= nil and now >= lockstyleAt) then
         lockstyleAt = nil
         lockstyleTries = lockstyleTries + 1

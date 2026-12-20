@@ -696,3 +696,8 @@
 
 - gcinclude - Style lock survives fast job changes. The game refuses /lockstyle if it was used a few seconds earlier ("You must wait longer before repeating that action."). The auto lock now waits at least `lockstyle_cooldown` (10s) after the last one it sent, even across a job change, and if the game still refuses it tries again every `lockstyle_retry` (3s), up to `lockstyle_max_tries` (6) times.
 - BST - Sun Ring / Victory Ring / Victory Ring +1 removed from the Idle Ring1/Ring2 lists (WS set only).
+
+## v3.2.4
+
+- gcinclude - `/displayhead on` is sent 2 seconds after every job profile loads (`displayhead_on_load`, `displayhead_delay`).
+- gcinclude - Weapon lock for all jobs (on by default, `weapon_lock_default`). Swapping Main, Sub or Range resets TP to 0, so while it is on no set changes those slots once you have any TP, and spells, abilities, items and weapon skills never change them while engaged. With 0 TP and not engaged, weapons change as before. Toggle with `/weaponlock` or `/weaponlock on|off`; the choice survives job changes. Fixes PLD cures swapping the weapon and draining TP.
