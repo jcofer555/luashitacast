@@ -701,3 +701,7 @@
 
 - gcinclude - `/displayhead on` is sent 2 seconds after every job profile loads (`displayhead_on_load`, `displayhead_delay`).
 - gcinclude - Weapon lock for all jobs (on by default, `weapon_lock_default`). Swapping Main, Sub or Range resets TP to 0, so while it is on no set changes those slots once you have any TP, and spells, abilities, items and weapon skills never change them while engaged. With 0 TP and not engaged, weapons change as before. Toggle with `/weaponlock` or `/weaponlock on|off`; the choice survives job changes. Fixes PLD cures swapping the weapon and draining TP.
+
+## v3.2.5
+
+- New `common/holiday.lua`, loaded by gcinclude so it works on every job. Holiday idle gear: `/christmas` (Starlight Celebration), `/halloween` and `/thanksgiving` (Harvest Festival), `/easter` (Egg Hunt Egg-stravaganza), `/summer` or `/sunbreeze` (Sunbreeze swimwear), `/yukata` (Sunbreeze yukata). Same command again turns it off; `/holiday` shows the active one and `/holiday off` turns it off. While on, the first owned item per slot replaces your idle gear when idle (not engaged/resting/casting); weapons are never touched. The choice survives job changes. Gear lists come from the HorizonXI wiki event pages and are easy to edit at the top of holiday.lua.

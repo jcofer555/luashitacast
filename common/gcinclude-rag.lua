@@ -123,6 +123,7 @@ Everything below can be ignored.
 
 gcdisplay = gFunc.LoadFile('common\\gcdisplay-rag.lua')
 conquest = gFunc.LoadFile('common\\conquest.lua')
+holiday = gFunc.LoadFile('common\\holiday.lua') -- /christmas, /halloween, ... idle gear (see holiday.lua)
 
 local gcinclude = {}
 
@@ -203,7 +204,8 @@ function gcinclude.KeepWeapons(blockWhileEngaged)
     end
 end
 
--- Wraps the job profile's handlers once per load so KeepWeapons runs after each of them,
+-- Wraps the job profile's handlers once per load so KeepWeapons runs after each of them
+-- (and holiday.Apply after HandleDefault),
 -- for every job, without editing each job file.
 local function WrapHandlersForWeaponLock()
     if (gProfile == nil or gProfile.gcWeaponLockWrapped) then return end
@@ -218,6 +220,7 @@ local function WrapHandlersForWeaponLock()
         if (type(original) == 'function') then
             gProfile[name] = function(...)
                 original(...)
+                if (name == 'HandleDefault' and holiday ~= nil) then holiday.Apply() end
                 gcinclude.KeepWeapons(blockWhileEngaged)
             end
         end
@@ -230,6 +233,7 @@ function gcinclude.Load(version)
     gSettings.AllowAddSet = true
     gcinclude.SetAlias(Overrides)
     gcinclude.SetAlias(Commands)
+    if (holiday ~= nil) then gcinclude.SetAlias(holiday.Commands) end
 
     gcdisplay.CreateToggle('Kite', false)
     gcdisplay.CreateToggle('Lock', false)
@@ -343,6 +347,7 @@ end
 function gcinclude.Unload()
     gcinclude.ClearAlias(Overrides)
     gcinclude.ClearAlias(Commands)
+    if (holiday ~= nil) then gcinclude.ClearAlias(holiday.Commands) end
     gcdisplay.Unload()
     ashita.events.unregister('text_in', 'gcinclude_lockstyle_cb')
 end
@@ -381,6 +386,10 @@ function gcinclude.ClearAlias(aliasList)
 end
 
 function gcinclude.DoCommands(args)
+    if (holiday ~= nil and holiday.DoCommand(args)) then
+        do return end
+    end
+
     local isOverride = Overrides:contains(args[1])
 
     if not (isOverride or Commands:contains(args[1])) then
