@@ -119,6 +119,7 @@ local sets = {
             { Name = 'Bone Mask +1', Level = 16, Rank = 97 },
             { Name = 'Bone Mask', Level = 16, Rank = 96 },
             { Name = 'Ryl.Ftm. Bandana', Level = 10, Rank = 95 },
+			{ Name = 'Dream Hat +1', Level = 1, Rank = 94 },
         },
         Neck = {
             { Name = 'Peacock Charm', Level = 33, Rank = 100 },
@@ -156,7 +157,8 @@ local sets = {
             { Name = 'Doublet +1', Level = 11, Rank = 92 },
             { Name = 'Doublet', Level = 11, Rank = 91 },
             { Name = 'Lgn. Harness', Level = 10, Rank = 90 },
-            { Name = 'Fsh. Tunica', Level = 1, Rank = 89 },
+			{ Name = 'Dream Robe +1', Level = 1, Rank = 89 },
+            { Name = 'Fsh. Tunica', Level = 1 },
             { Name = 'Hume Tunic', Level = 1, Rank = 88 },
             { Name = 'Hume Vest', Level = 1, Rank = 87 },
             { Name = 'Elvaan Jerkin', Level = 1, Rank = 86 },

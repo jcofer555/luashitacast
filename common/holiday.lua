@@ -24,6 +24,7 @@ local holiday = {}
 holiday.Sets = {
     christmas = {
         Label = 'Starlight Celebration',
+		Main  = { 'Dream Bell +1', 'Dream bell' },
         Head  = { 'Dream Hat +1', 'Dream Hat', 'Snowman Cap' },
         Body  = { 'Dream Robe +1', 'Dream Robe' },
         Hands = { 'Dream Mittens +1', 'Dream Mittens' },
@@ -34,7 +35,7 @@ holiday.Sets = {
     halloween = {
         Label = 'Harvest Festival',
         Head  = { 'Pumpkin Head II', 'Pumpkin Head', 'Horror Head II', 'Horror Head' },
-        Body  = { 'Goblin Suit', { Name = 'Eerie Cloak', Blocks = 'Head' } },
+                Body  = { { Name = 'Goblin Suit', Blocks = { 'Head', 'Feet' } }, { Name = 'Eerie Cloak', Blocks = 'Head' } },
     },
     easter = {
         Label = 'Egg Hunt Egg-stravaganza',
@@ -81,7 +82,7 @@ holiday.Commands = { 'christmas', 'halloween', 'thanksgiving', 'easter', 'summer
 -- Global so the chosen holiday survives a job change. nil = off.
 gcHoliday = gcHoliday
 
-local SlotOrder = { 'Head', 'Neck', 'Ear1', 'Ear2', 'Hands', 'Ring1', 'Ring2', 'Back', 'Waist', 'Legs', 'Feet', 'Body' }
+local SlotOrder = { 'Main', 'Head', 'Neck', 'Ear1', 'Ear2', 'Hands', 'Ring1', 'Ring2', 'Back', 'Waist', 'Legs', 'Feet', 'Body' }
 local Containers = { 0, 8, 10, 11, 12, 13, 14, 15, 16 } -- inventory + wardrobes 1-8
 
 local ownedIds, ownedAt = nil, -100
@@ -136,9 +137,14 @@ function holiday.BuildSet()
             if (slot == 'Body') then
                 for _, entry in ipairs(list) do
                     local e = (type(entry) == 'table') and entry or { Name = entry }
-                    if (Owns(e.Name) and (e.Blocks == nil or out[e.Blocks] == nil)) then
+                    local blocks = (type(e.Blocks) == 'table') and e.Blocks or { e.Blocks }
+                    local free = true
+                    for _, s in ipairs(blocks) do
+                        if (out[s] ~= nil) then free = false end
+                    end
+                    if (free and Owns(e.Name)) then
                         out.Body = e.Name
-                        if (e.Blocks ~= nil) then out[e.Blocks] = 'remove' end
+                        for _, s in ipairs(blocks) do out[s] = 'displaced' end
                         break
                     end
                 end
@@ -148,6 +154,7 @@ function holiday.BuildSet()
             end
         end
     end
+    if (out.Main ~= nil) then out.Sub = 'remove' end -- bell is one-handed, so no grip
     return out
 end
 
@@ -156,6 +163,7 @@ function holiday.Apply()
     if (gcHoliday == nil) then return end
     local player = gData.GetPlayer()
     if (player == nil or player.Status ~= 'Idle') then return end
+	    if (gData.GetPetAction() ~= nil) then return end -- leave Blood Pact gear alone
     local set = holiday.BuildSet()
     if (set ~= nil and next(set) ~= nil) then
         gFunc.EquipSet(set)
