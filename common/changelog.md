@@ -714,3 +714,9 @@
 - All jobs - New common\resting.lua: HP / MP recovery gear while resting; your job's own sets.Resting still wins
 - All jobs - Removed Rank from gear entries; list order (top = best) decides
 - Included manual edits to holiday sets, gcinclude, NIN and DRG
+
+## v3.3.1
+
+- All jobs - removed the job Resting sets and their equip code; common\resting.lua is now the only place resting gear is handled
+- Removed the 16 second resting equip delay
+- NIN / SAM - Cmp. Eye Circlet now preferred over Ryl.Ftm. Bandana

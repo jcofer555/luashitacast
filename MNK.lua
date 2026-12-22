@@ -320,36 +320,6 @@ local sets = {
             { Name = 'Jelly Ring', Level = 1 },
         },
     },
-    Resting = {
-        Head = {
-            { Name = 'Temple Crown +1', Level = 74, Priority = 60 },
-            { Name = 'Tpl. Crown +1', Level = 74, Priority = 60 },
-            { Name = 'Temple Crown', Level = 56, Priority = 60 },
-        },
-        Neck = {
-            { Name = 'Paisley Scarf', Level = 1, Priority = 60 },
-        },
-        Ear2 = {
-            { Name = 'Sanative Earring', Level = 1 },
-        },
-        Body = {
-            { Name = 'Melee Cyclas +1', Level = 75, Priority = 60 },
-            { Name = 'Mel. Cyclas +1', Level = 75, Priority = 60 },
-            { Name = 'Melee Cyclas', Level = 74, Priority = 60 },
-        },
-        Hands = {
-            { Name = 'Nomad\'s Gloves', Level = 1 },
-        },
-        Back = {
-            { Name = 'Melee Cape', Level = 1 },
-        },
-        Legs = {
-            { Name = 'Nomad\'s Hose', Level = 1 },
-        },
-        Feet = {
-            { Name = 'Nomad\'s Boots', Level = 1 },
-        },
-    },
     Town = {},
     Movement = {
         Feet = {

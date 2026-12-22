@@ -214,26 +214,6 @@ local sets = {
     -- Same rules as Idle_Priority, layered on top of it when the Alternate idle set is selected.
     -- Only list slots that differ; none are defined, so Alternate uses the Idle_Priority pieces.
     IdleALT_Priority = {},
-    Resting = {
-        Neck = {
-            { Name = 'Paisley Scarf', Level = 1, Priority = 60 },
-        },
-        Ear1 = {
-            { Name = 'Sanative Earring', Level = 1 },
-        },
-        Body = {
-            { Name = 'Nomad\'s Tunica', Level = 1 },
-        },
-        Hands = {
-            { Name = 'Nomad\'s Gloves', Level = 1 },
-        },
-        Legs = {
-            { Name = 'Nomad\'s Hose', Level = 1 },
-        },
-        Feet = {
-            { Name = 'Nomad\'s Boots', Level = 1 },
-        },
-    },
     Town = {},
     Movement = {
         Legs = {
@@ -1490,12 +1470,7 @@ profile.HandleDefault = function()
     -- DoDefaultOverride equips Weapon_Loadout_N on top of the idle set
     gcmelee.DoDefaultOverride()
 
-    -- Equip Resting immediately (in addition to the delayed equip inside
-    -- gcinclude.DoDefaultOverride) so it doesn't wait ~16 seconds to land.
     local player = gData.GetPlayer()
-    if (player.Status == 'Resting') then
-        gFunc.EquipSet('Resting')
-    end
 
     -- Re-apply last so nothing above can replace them:
     --  * Neck/Ear2 in normal idle

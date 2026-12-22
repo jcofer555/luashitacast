@@ -271,6 +271,7 @@ local sets = {
             { Name = 'Beetle Mask', Level = 21 },
             { Name = 'Bone Mask +1', Level = 16 },
             { Name = 'Bone Mask', Level = 16 },
+            { Name = 'Cmp. Eye Circlet', Level = 9 },
             { Name = 'Ryl.Ftm. Bandana', Level = 10 },
         },
         Neck = {
@@ -369,29 +370,6 @@ local sets = {
     },
     IdleDT = {},
     IdleALTDT = {},
-    Resting = {
-        Neck = {
-            { Name = 'Pch. Collar', Level = 1, Priority = 70 },
-        },
-        Ear1 = {
-            { Name = 'Sanative Earring', Level = 1 },
-        },
-        Ear2 = {
-            { Name = 'Relaxing Earring', Level = 1 },
-        },
-        Body = {
-            { Name = 'Nomad\'s Tunica', Level = 1 },
-        },
-        Hands = {
-            { Name = 'Nomad\'s Gloves', Level = 1 },
-        },
-        Legs = {
-            { Name = 'Nomad\'s Hose', Level = 1 },
-        },
-        Feet = {
-            { Name = 'Nomad\'s Boots', Level = 1 },
-        },
-    },
     Town = {},
     Movement = {},
     Movement_TP = {

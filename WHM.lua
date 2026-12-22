@@ -448,26 +448,6 @@ local sets = {
 
     IdleMaxMP = {},
 
-    Resting = {
-        Main = {
-            { Name = 'Pluto\'s Staff', Level = 1 },
-            { Name = 'Dark Staff', Level = 1 },
-        },
-        Neck = {
-            { Name = 'Beak Necklace', Level = 1 },
-        },
-        Body = {
-            { Name = 'Seer\'s Tunic +1', Level = 29 },
-            { Name = 'Seer\'s Tunic', Level = 29 },
-        },
-        Waist = {
-            { Name = 'Mohbwa Sash +1', Level = 20 },
-            { Name = 'Mohbwa Sash', Level = 20 },
-        },
-        Legs = {
-            { Name = 'Baron\'s Slops', Level = 20 },
-        },
-    },
 
     Town = {},
     Movement = {},
@@ -2103,12 +2083,6 @@ profile.HandleDefault = function()
     end
 
     gcmage.DoDefaultOverride()
-
-    -- Equip Resting immediately (in addition to the delayed equip inside
-    -- gcinclude.DoDefaultOverride) so it doesn't wait ~16 seconds to land.
-    if (player.Status == 'Resting') then
-        gFunc.EquipSet('Resting')
-    end
 
     -- Re-apply last so nothing above can replace them:
     --  * Neck/Ear2 in normal idle, except for slots that IdleMaxMP / Town / republic_gold_medal / medicine_earring

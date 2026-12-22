@@ -222,26 +222,6 @@ local sets = {
             { Name = 'Jelly Ring', Level = 1 },
         },
     },
-    Resting = {
-        Neck = {
-            { Name = 'Paisley Scarf', Level = 1, Priority = 60 },
-        },
-        Ear1 = {
-            { Name = 'Sanative Earring', Level = 1 },
-        },
-        Body = {
-            { Name = 'Nomad\'s Tunica', Level = 1 },
-        },
-        Hands = {
-            { Name = 'Nomad\'s Gloves', Level = 1 },
-        },
-        Legs = {
-            { Name = 'Nomad\'s Hose', Level = 1 },
-        },
-        Feet = {
-            { Name = 'Nomad\'s Boots', Level = 1 },
-        },
-    },
     Town = {},
     Movement = {
         Feet = {
@@ -1811,12 +1791,6 @@ profile.HandleDefault = function()
 
     if (gcdisplay.IdleSet == 'MDT' and conquest:GetOutsideControl()) then
         gFunc.EquipSet('resentment_cape_override')
-    end
-
-    -- Equip Resting immediately (in addition to the delayed equip inside
-    -- gcinclude.DoDefaultOverride) so it doesn't wait ~16 seconds to land.
-    if (player.Status == 'Resting') then
-        gFunc.EquipSet('Resting')
     end
 
     -- Re-apply so nothing above can replace them:

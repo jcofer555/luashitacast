@@ -3,7 +3,7 @@
 --   * HP not full:  resting.HP (HP recovered while healing) - any job.
 --   * MP below 95%: resting.MP (MP recovered while healing) - jobs that have MP; wins over HP gear.
 --   * MP 95%+ on a mage: MP gear is dropped so the job's full-MP gear can take over.
---   * Your job file's own sets.Resting is put on top, so what you list there always wins.
+--   * This is the only place resting gear lives; job files have no Resting set.
 -- Lists are best first: the first item you own, can wear and are high enough level for is used.
 -- Main is only used by resting.MP. With the weapon lock on, weapons are never swapped while you have TP.
 
@@ -36,7 +36,7 @@ resting.HP = {
     Feet = { 'Chl. Slippers +1', 'Amir Boots', 'Nomad\'s Boots', 'Vagabond\'s Boots' },
 }
 
-function resting.Apply(profile, build)
+function resting.Apply(build)
     local player = gData.GetPlayer()
     if (player == nil or player.Status ~= 'Resting') then return end
 
@@ -52,8 +52,6 @@ function resting.Apply(profile, build)
     if (next(set) == nil) then return end
 
     gFunc.EquipSet(set)
-    local own = profile and profile.Sets and profile.Sets.Resting
-    if (own ~= nil) then gFunc.EquipSet(own) end
 end
 
 return resting

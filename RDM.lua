@@ -382,22 +382,6 @@ local sets = {
 
     IdleMaxMP = {},
 
-    Resting = {
-        Main = {
-            { Name = 'Pluto\'s Staff', Level = 1 },
-            { Name = 'Dark Staff', Level = 1 },
-        },
-        Neck = {
-            { Name = 'Beak Necklace', Level = 1 },
-        },
-        Waist = {
-            { Name = 'Mohbwa Sash +1', Level = 1 },
-            { Name = 'Mohbwa Sash', Level = 1 },
-        },
-        Legs = {
-            { Name = 'Baron\'s Slops', Level = 1 },
-        },
-    },
 
     Town = {},
     Movement = {},
@@ -2808,12 +2792,6 @@ profile.HandleDefault = function()
 
     if (gcdisplay.IdleSet == 'MDT' and conquest:GetOutsideControl()) then
         gFunc.EquipSet('resentment_cape_override')
-    end
-
-    -- Equip Resting immediately (in addition to the delayed equip inside
-    -- gcinclude.DoDefaultOverride) so it doesn't wait ~16 seconds to land.
-    if (player.Status == 'Resting') then
-        gFunc.EquipSet('Resting')
     end
 
     -- Re-apply last so nothing above can replace them:

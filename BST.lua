@@ -197,30 +197,6 @@ local sets = {
             { Name = 'Scale Cuisses', Level = 10 },
         },
     },
-    Resting = {
-        Neck = {
-            { Name = 'Pch. Collar', Level = 50, Priority = 70 },
-        },
-        Ear1 = {
-            { Name = 'Relaxing Earring', Level = 50 },
-        },
-        Ear2 = {
-            { Name = 'Sanative Earring', Level = 50 },
-        },
-        Body = {
-            { Name = 'Nomad\'s Tunica', Level = 50 },
-        },
-        Hands = {
-            { Name = 'Shep. Bracers', Level = 50 },
-        },
-        Legs = {
-            { Name = 'Mst. Trousers +1', Level = 50 },
-            { Name = 'Mst. Trousers', Level = 50 },
-        },
-        Feet = {
-            { Name = 'Nomad\'s Boots', Level = 50 },
-        },
-    },
     Town = {},
     Movement = {},
     Movement_TP = {
@@ -1205,12 +1181,6 @@ profile.HandleDefault = function()
 
     -- DoDefaultOverride equips Weapon_Loadout_N on top of the idle set
     gcmelee.DoDefaultOverride()
-
-    -- Equip Resting immediately (in addition to the delayed equip inside
-    -- gcinclude.DoDefaultOverride) so it doesn't wait ~16 seconds to land.
-    if (player.Status == 'Resting') then
-        gFunc.EquipSet('Resting')
-    end
 
     -- Re-apply last so nothing above can replace them:
     --  * Neck/Ear2 in normal idle

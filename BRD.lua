@@ -417,51 +417,6 @@ local sets = {
             { Name = 'Rostrum Pumps', Level = 1, Priority = 10 },
         },
     },
-    Resting = {
-        Main = {
-            { Name = 'Pluto\'s Staff', Level = 1 },
-            { Name = 'Dark Staff', Level = 1 },
-        },
-        Ammo = {
-            { Name = 'Hedgehog Bomb', Level = 1, Priority = 50 },
-        },
-        Head = {
-            { Name = 'Hydra Beret', Level = 1 },
-        },
-        Neck = {
-            { Name = 'Pch. Collar', Level = 1, Priority = 70 },
-        },
-        Ear1 = {
-            { Name = 'Relaxing Earring', Level = 1 },
-        },
-        Ear2 = {
-            { Name = 'Magnetic Earring', Level = 1, Priority = 50 },
-        },
-        Body = {
-            { Name = 'Mahatma Hpl.', Level = 1 },
-        },
-        Hands = {
-            { Name = 'Hydra Gloves', Level = 1 },
-        },
-        Ring1 = {
-            { Name = 'Serene Ring', Level = 1, Priority = 10 },
-        },
-        Ring2 = {
-            { Name = 'Serene Ring', Level = 1, Priority = 10 },
-        },
-        Back = {
-            { Name = 'Mahatma Cape', Level = 1, Priority = 50 },
-        },
-        Waist = {
-            { Name = 'Powerful Rope', Level = 1, Priority = 70 },
-        },
-        Legs = {
-            { Name = 'Hydra Brais', Level = 1 },
-        },
-        Feet = {
-            { Name = 'Hydra Gaiters', Level = 1 },
-        },
-    },
     Town = {},
     Movement = {},
     Movement_TP = {
@@ -2104,12 +2059,6 @@ profile.HandleDefault = function()
     end
 
     gcmage.DoDefaultOverride()
-
-    -- Equip Resting immediately (in addition to the delayed equip inside
-    -- gcinclude.DoDefaultOverride) so it doesn't wait ~16 seconds to land.
-    if (player.Status == 'Resting') then
-        gFunc.EquipSet('Resting')
-    end
 
     -- Re-apply last so nothing above can replace them:
     --  * Neck/Ear2 in normal idle, except for slots that IdleMaxMP / Town deliberately use

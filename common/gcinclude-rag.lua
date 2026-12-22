@@ -25,12 +25,6 @@ local weapon_lock_default = true
 local setStylistToBlinkSelf = false -- Forces blinks on visible equipment changes.
 local toggleDisplayHeadOnAbility = false -- Forces blinks on JA usage. Set to false so abilities no longer blink or drop lock-on.
 
--- Seconds the player must be continuously Resting (uninterrupted) before
--- this shared code path auto-equips the 'Resting' set. Some profiles
--- (WHM/BLM/SMN) also equip 'Resting' immediately themselves, on top of
--- this delayed equip, so this value mainly matters for profiles that don't.
-local restEquipDelay = 16
-
 -- Comment out the equipment within these sets if you do not have them or do not wish to use them
 -- Resentment Cape: level 40, no HQ version exists on Horizon.
 local resentment_cape = {
@@ -223,7 +217,7 @@ local function WrapHandlersForWeaponLock()
                 original(...)
                 if (name == 'HandleDefault' and holiday ~= nil) then
                     holiday.ApplyHealing(gProfile)
-                    if (resting ~= nil) then resting.Apply(gProfile, holiday.Build) end
+                    if (resting ~= nil) then resting.Apply(holiday.Build) end
                     holiday.Apply()
                 end
                 gcinclude.KeepWeapons(blockWhileEngaged)
@@ -466,8 +460,6 @@ function gcinclude.DoDefaultIdle()
     if (gcdisplay.IdleSet == 'Alternate') then gFunc.EquipSet('IdleALT') end
 end
 
-local restTimestamp = 0
-local restTimestampRecorded = false
 
 function gcinclude.DoDefaultOverride(isMelee)
     local now = os.clock()
@@ -562,17 +554,6 @@ function gcinclude.DoDefaultOverride(isMelee)
     if (gcdisplay.IdleSet == 'WaterRes') then gFunc.EquipSet('WaterRes') end
     if (gcdisplay.GetToggle('Kite') == true) then gFunc.EquipSet('Movement') end
 
-    if (player.Status == 'Resting') then
-        if (not restTimestampRecorded) then
-            restTimestamp = os.clock() + restEquipDelay
-            restTimestampRecorded = true
-        end
-        if (os.clock() > restTimestamp) then
-            gFunc.EquipSet('Resting')
-        end
-    else
-        restTimestampRecorded = false
-    end
 
     if (gData.GetBuffCount('Sleep') > 0 and not horizon_legal_mode) then
         if (isMelee or (player.MainJob ~= 'BLM' and gcdisplay.GetCycle('TP') ~= 'Off')) then

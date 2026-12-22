@@ -313,36 +313,6 @@ local sets = {
             { Name = 'Jelly Ring', Level = 1 },
         },
     },
-    Resting = {
-        Main = {
-            { Name = 'Pluto\'s Staff', Level = 1 },
-            { Name = 'Dark Staff', Level = 1 },
-        },
-        Sub = {
-            { Name = 'displaced', Level = 1 },
-        },
-        Neck = {
-            { Name = 'Pch. Collar', Level = 1, Priority = 70 },
-        },
-        Ear1 = {
-            { Name = 'Relaxing Earring', Level = 1 },
-        },
-        Ear2 = {
-            { Name = 'Magnetic Earring', Level = 1, Priority = 50 },
-        },
-        Body = {
-            { Name = 'Nomad\'s Tunica', Level = 1 },
-        },
-        Hands = {
-            { Name = 'Nomad\'s Gloves', Level = 1 },
-        },
-        Legs = {
-            { Name = 'Nomad\'s Hose', Level = 1 },
-        },
-        Feet = {
-            { Name = 'Nomad\'s Boots', Level = 1 },
-        },
-    },
     Town = {},
     Movement = {
         Legs = {
@@ -1862,12 +1832,6 @@ profile.HandleDefault = function()
     local environment = gData.GetEnvironment()
     if (gcdisplay.IdleSet == 'Evasion' and (environment.Time >= 6 and environment.Time < 18)) then
         gFunc.EquipSet('fenrirs_stone')
-    end
-
-    -- Equip Resting immediately (in addition to the delayed equip inside
-    -- gcinclude.DoDefaultOverride) so it doesn't wait ~16 seconds to land.
-    if (player.Status == 'Resting') then
-        gFunc.EquipSet('Resting')
     end
 
     -- Re-apply last so nothing above can replace them:
