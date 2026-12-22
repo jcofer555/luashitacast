@@ -32,11 +32,11 @@ TIERED SETS (read this once)
 Every gear slot in every set below is a LIST of entries instead of a single item:
 
     Head = {
-        { Name = 'Hecatomb Cap +1', Level = 1, Rank = 100, Priority = 60 },
-        { Name = 'Hecatomb Cap',    Level = 1, Rank = 99, Priority = 60 },
+        { Name = 'Hecatomb Cap +1', Level = 1, Priority = 60 },
+        { Name = 'Hecatomb Cap',    Level = 1, Priority = 60 },
     },
 
-  * The highest Rank that you OWN wins (HQ above NQ, artifact/relic families ranked per slot).
+  * Lists are best first: the first entry you OWN and can use wins (HQ above NQ).
   * Level is only an eligibility threshold. In addition, the item's real equip level from the game
     is checked (and that your main job can wear it), so an item above your (level-synced) main job
     level is skipped automatically.
@@ -55,7 +55,7 @@ local sets = {
     IdleALT = {},
     -- Level-aware idle gear, built by BuildLevelSet (see HandleDefault). Left empty in this
     -- placeholder so nothing is equipped. To use it, fill it in the tiered format: per slot a list
-    -- of { Name = '...', Level = N, Rank = N } entries, best (highest Rank) first. An entry wins
+    -- of { Name = '...', Level = N } entries, best first. An entry wins
     -- if its Level and the item's real equip level are <= your (level-synced) main job level,
     -- your job can wear it, and you own it. Main/Sub are used below weapon_override_below_level.
     Idle_Priority = {},
@@ -119,6 +119,9 @@ Everything below can be ignored.
 ]]
 
 gcmelee = gFunc.LoadFile('common\\gcmelee.lua')
+
+-- Lv1-9 idle gear shared by every job (see common\starting.lua)
+gFunc.LoadFile('common\\starting.lua').Attach(sets)
 
 -- Pull every list-style (tiered) slot out of the plain sets. The plain set is left empty and is
 -- refilled from your bags by RefreshTierSets. Idle_Priority / IdleALT_Priority / WS_Priority are handled by

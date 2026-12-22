@@ -705,3 +705,12 @@
 ## v3.2.5
 
 - New `common/holiday.lua`, loaded by gcinclude so it works on every job. Holiday idle gear: `/christmas` (Starlight Celebration), `/halloween` and `/thanksgiving` (Harvest Festival), `/easter` (Egg Hunt Egg-stravaganza), `/summer` or `/sunbreeze` (Sunbreeze swimwear), `/yukata` (Sunbreeze yukata). Same command again turns it off; `/holiday` shows the active one and `/holiday off` turns it off. While on, the first owned item per slot replaces your idle gear when idle (not engaged/resting/casting); weapons are never touched. The choice survives job changes. Gear lists come from the HorizonXI wiki event pages and are easy to edit at the top of holiday.lua.
+
+## v3.3.0
+
+- All jobs - New common\starting.lua: level 1-9 idle gear (all slots except Main/Sub/Range/Ammo), moved out of each job's Idle_Priority. Also the fallback at Lv10+ when a job has nothing for a slot
+- All jobs - common\holiday.lua is now common\sets.lua; /xmas added; style lock is turned off when a holiday set is turned on
+- All jobs - /healing gear moved from BLM/SMN into common\sets.lua and works on every job
+- All jobs - New common\resting.lua: HP / MP recovery gear while resting; your job's own sets.Resting still wins
+- All jobs - Removed Rank from gear entries; list order (top = best) decides
+- Included manual edits to holiday sets, gcinclude, NIN and DRG

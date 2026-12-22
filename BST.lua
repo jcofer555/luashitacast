@@ -24,11 +24,11 @@ TIERED SETS (read this once)
 Every gear slot in every set below is now a LIST of entries instead of a single item:
 
     Head = {
-        { Name = 'Monster Helm +1', Level = 75, Rank = 100 },
-        { Name = 'Monster Helm',    Level = 71, Rank = 99 },
+        { Name = 'Monster Helm +1', Level = 75 },
+        { Name = 'Monster Helm',    Level = 71 },
     },
 
-  * The highest Rank that you OWN and are high enough level for wins (HQ above NQ).
+  * Lists are best first: the first entry you OWN and can use wins (HQ above NQ).
   * Level is only an eligibility threshold (don't try the item below this level).
   * Priority = <n> on an entry is passed straight through to LuAshitacast.
   * Names that don't exist on the server are skipped automatically, so extra
@@ -45,7 +45,7 @@ Set each one to the item's real equip level.
 -- Comment out the equipment within these sets if you do not have them or do not wish to use them
 local gaudy_harness = {
     Body = {
-        { Name = 'Gaudy Harness', Level = 1, Rank = 99 },
+        { Name = 'Gaudy Harness', Level = 1 },
     },
 }
 
@@ -76,276 +76,230 @@ local sets = {
     -- Main/Sub are only used below weapon_override_below_level; Range is intentionally omitted.
     Idle_Priority = {
         Main = {
-            { Name = 'Viking Axe', Level = 48, Rank = 100 },
-            { Name = 'Barbaroi Axe', Level = 40, Rank = 98 },
-            { Name = 'Warrior\'s Axe', Level = 32, Rank = 97 },
-            { Name = 'Tomahawk', Level = 25, Rank = 96 },
-            { Name = 'Battleaxe +1', Level = 20, Rank = 95 },
-            { Name = 'Battleaxe', Level = 20, Rank = 94 },
-            { Name = 'Republic Axe', Level = 15, Rank = 93 },
-            { Name = 'Bastokan Axe', Level = 15, Rank = 92 },
-            { Name = 'Legionnaire\'s Axe', Level = 10, Rank = 91 },
-            { Name = 'Brass Axe +1', Level = 8, Rank = 90 },
-            { Name = 'Brass Axe', Level = 8, Rank = 89 },
-            { Name = 'Orcish Axe', Level = 5, Rank = 88 },
-            { Name = 'Bronze Axe +1', Level = 1, Rank = 87 },
-            { Name = 'Bronze Axe', Level = 1, Rank = 86 },
+            { Name = 'Viking Axe', Level = 48 },
+            { Name = 'Barbaroi Axe', Level = 40 },
+            { Name = 'Warrior\'s Axe', Level = 32 },
+            { Name = 'Tomahawk', Level = 25 },
+            { Name = 'Battleaxe +1', Level = 20 },
+            { Name = 'Battleaxe', Level = 20 },
+            { Name = 'Republic Axe', Level = 15 },
+            { Name = 'Bastokan Axe', Level = 15 },
+            { Name = 'Legionnaire\'s Axe', Level = 10 },
+            { Name = 'Brass Axe +1', Level = 8 },
+            { Name = 'Brass Axe', Level = 8 },
+            { Name = 'Orcish Axe', Level = 5 },
+            { Name = 'Bronze Axe +1', Level = 1 },
+            { Name = 'Bronze Axe', Level = 1 },
         },
         Sub = {
-            { Name = 'Viking Axe', Level = 48, Rank = 100 },
-            { Name = 'Barbaroi Axe', Level = 40, Rank = 98 },
-            { Name = 'Warrior\'s Axe', Level = 32, Rank = 97 },
-            { Name = 'Tomahawk', Level = 25, Rank = 96 },
-            { Name = 'Battleaxe +1', Level = 20, Rank = 95 },
-            { Name = 'Battleaxe', Level = 20, Rank = 94 },
-            { Name = 'Fish Scale Shield', Level = 14, Rank = 92 },
-            { Name = 'Maple Shield', Level = 8, Rank = 91 },
-            { Name = 'Lauan Shield', Level = 1, Rank = 90 },
+            { Name = 'Viking Axe', Level = 48 },
+            { Name = 'Barbaroi Axe', Level = 40 },
+            { Name = 'Warrior\'s Axe', Level = 32 },
+            { Name = 'Tomahawk', Level = 25 },
+            { Name = 'Battleaxe +1', Level = 20 },
+            { Name = 'Battleaxe', Level = 20 },
+            { Name = 'Fish Scale Shield', Level = 14 },
+            { Name = 'Maple Shield', Level = 8 },
+            { Name = 'Lauan Shield', Level = 1 },
             { Name = 'displaced', Level = 1 },
         },
         Head = {
-            { Name = 'Emperor Hairpin', Level = 24, Rank = 100 },
-            { Name = 'Beetle Mask +1', Level = 21, Rank = 99 },
-            { Name = 'Beetle Mask', Level = 21, Rank = 98 },
-            { Name = 'Bone Mask +1', Level = 16, Rank = 97 },
-            { Name = 'Bone Mask', Level = 16, Rank = 96 },
-            { Name = 'Ryl.Ftm. Bandana', Level = 10, Rank = 95 },
+            { Name = 'Emperor Hairpin', Level = 24 },
+            { Name = 'Beetle Mask +1', Level = 21 },
+            { Name = 'Beetle Mask', Level = 21 },
+            { Name = 'Bone Mask +1', Level = 16 },
+            { Name = 'Bone Mask', Level = 16 },
+            { Name = 'Ryl.Ftm. Bandana', Level = 10 },
         },
         Neck = {
-            { Name = 'Peacock Charm', Level = 33, Rank = 100 },
-            { Name = 'Peacock Amulet', Level = 33, Rank = 99 },
-            { Name = 'Ryl.Grd. Collar', Level = 55, Rank = 98 },
-            { Name = 'Ryl.Sqr. Collar', Level = 30, Rank = 97 },
-            { Name = 'Spike Necklace', Level = 21, Rank = 95 },
-            { Name = 'Justice Badge', Level = 7, Rank = 94 },
+            { Name = 'Peacock Charm', Level = 33 },
+            { Name = 'Peacock Amulet', Level = 33 },
+            { Name = 'Ryl.Grd. Collar', Level = 55 },
+            { Name = 'Ryl.Sqr. Collar', Level = 30 },
+            { Name = 'Spike Necklace', Level = 21 },
         },
         Ear1 = {
-            { Name = 'Spike Earring', Level = 55, Rank = 102 },
-            { Name = 'Fang Earring', Level = 55, Rank = 101 },
-            { Name = 'Beetle Earring +1', Level = 21, Rank = 100 },
-            { Name = 'Beetle Earring', Level = 21, Rank = 99 },
-            { Name = 'Bone Earring +1', Level = 16, Rank = 98 },
-            { Name = 'Bone Earring', Level = 16, Rank = 97 },
-            { Name = 'Hope Earring +1', Level = 10, Rank = 96 },
-            { Name = 'Hope Earring', Level = 10, Rank = 95 },
+            { Name = 'Spike Earring', Level = 55 },
+            { Name = 'Fang Earring', Level = 55 },
+            { Name = 'Beetle Earring +1', Level = 21 },
+            { Name = 'Beetle Earring', Level = 21 },
+            { Name = 'Bone Earring +1', Level = 16 },
+            { Name = 'Bone Earring', Level = 16 },
+            { Name = 'Hope Earring +1', Level = 10 },
+            { Name = 'Hope Earring', Level = 10 },
         },
         Ear2 = {
-            { Name = 'Spike Earring', Level = 55, Rank = 102 },
-            { Name = 'Fang Earring', Level = 55, Rank = 101 },
-            { Name = 'Beetle Earring +1', Level = 21, Rank = 100 },
-            { Name = 'Beetle Earring', Level = 21, Rank = 99 },
-            { Name = 'Bone Earring +1', Level = 16, Rank = 98 },
-            { Name = 'Bone Earring', Level = 16, Rank = 97 },
-            { Name = 'Hope Earring +1', Level = 10, Rank = 96 },
-            { Name = 'Hope Earring', Level = 10, Rank = 95 },
+            { Name = 'Spike Earring', Level = 55 },
+            { Name = 'Fang Earring', Level = 55 },
+            { Name = 'Beetle Earring +1', Level = 21 },
+            { Name = 'Beetle Earring', Level = 21 },
+            { Name = 'Bone Earring +1', Level = 16 },
+            { Name = 'Bone Earring', Level = 16 },
+            { Name = 'Hope Earring +1', Level = 10 },
+            { Name = 'Hope Earring', Level = 10 },
         },
         Body = {
-            { Name = 'Haubergeon +1', Level = 59, Rank = 103 },
-            { Name = 'Haubergeon', Level = 59, Rank = 102 },
-            { Name = 'Scorpion Harness +1', Level = 57, Rank = 101 },
-            { Name = 'Scorpion Harness', Level = 57, Rank = 100 },
-            { Name = 'Ryl.Sqr. Chainmail', Level = 40, Rank = 99 },
-            { Name = 'Mrc.Cpt. Doublet', Level = 30, Rank = 98 },
-            { Name = 'Beetle Harness +1', Level = 21, Rank = 97 },
-            { Name = 'Beetle Harness', Level = 21, Rank = 96 },
-            { Name = 'Bone Harness +1', Level = 16, Rank = 95 },
-            { Name = 'Bone Harness', Level = 16, Rank = 94 },
-            { Name = 'Doublet +1', Level = 11, Rank = 93 },
-            { Name = 'Doublet', Level = 11, Rank = 92 },
-            { Name = 'Lgn. Harness', Level = 10, Rank = 91 },
-            { Name = 'Fsh. Tunica', Level = 1, Rank = 90 },
-            { Name = 'Hume Tunic', Level = 1, Rank = 89 },
-            { Name = 'Hume Vest', Level = 1, Rank = 88 },
-            { Name = 'Elvaan Jerkin', Level = 1, Rank = 87 },
-            { Name = 'Elvaan Bodice', Level = 1, Rank = 86 },
-            { Name = 'Tarutaru Kaftan', Level = 1, Rank = 85 },
-            { Name = 'Mithran Separates', Level = 1, Rank = 84 },
-            { Name = 'Galkan Surcoat', Level = 1, Rank = 83 },
+            { Name = 'Haubergeon +1', Level = 59 },
+            { Name = 'Haubergeon', Level = 59 },
+            { Name = 'Scorpion Harness +1', Level = 57 },
+            { Name = 'Scorpion Harness', Level = 57 },
+            { Name = 'Ryl.Sqr. Chainmail', Level = 40 },
+            { Name = 'Mrc.Cpt. Doublet', Level = 30 },
+            { Name = 'Beetle Harness +1', Level = 21 },
+            { Name = 'Beetle Harness', Level = 21 },
+            { Name = 'Bone Harness +1', Level = 16 },
+            { Name = 'Bone Harness', Level = 16 },
+            { Name = 'Doublet +1', Level = 11 },
+            { Name = 'Doublet', Level = 11 },
+            { Name = 'Lgn. Harness', Level = 10 },
         },
         Hands = {
-            { Name = 'Battle Gloves', Level = 14, Rank = 99 },
-            { Name = 'Ryl.Ftm. Gloves', Level = 10, Rank = 98 },
-            { Name = 'Fsh. Gloves', Level = 1, Rank = 97 },
-            { Name = 'Hume M Gloves', Level = 1, Rank = 96 },
-            { Name = 'Hume F Gloves', Level = 1, Rank = 95 },
-            { Name = 'Elvaan Gloves', Level = 1, Rank = 94 },
-            { Name = 'Elvaan Gauntlets', Level = 1, Rank = 93 },
-            { Name = 'Tarutaru Mitts', Level = 1, Rank = 92 },
-            { Name = 'Mithran Gauntlets', Level = 1, Rank = 91 },
-            { Name = 'Galkan Bracers', Level = 1, Rank = 90 },
+            { Name = 'Battle Gloves', Level = 14 },
+            { Name = 'Ryl.Ftm. Gloves', Level = 10 },
         },
         Ring1 = {
-            { Name = 'Sniper\'s Ring +1', Level = 40, Rank = 98 },
-            { Name = 'Sniper\'s Ring', Level = 40, Rank = 97 },
-            { Name = 'Venerer Ring', Level = 34, Rank = 95 },
-            { Name = 'Balance Ring +1', Level = 14, Rank = 94 },
-            { Name = 'Balance Ring', Level = 14, Rank = 93 },
-            { Name = 'Bastokan Ring', Level = 1, Rank = 92 },
-            { Name = 'San d\'Orian Ring', Level = 1, Rank = 91 },
-            { Name = 'Windurstian Ring', Level = 1, Rank = 90 },
+            { Name = 'Sniper\'s Ring +1', Level = 40 },
+            { Name = 'Sniper\'s Ring', Level = 40 },
+            { Name = 'Venerer Ring', Level = 34 },
+            { Name = 'Balance Ring +1', Level = 14 },
+            { Name = 'Balance Ring', Level = 14 },
         },
         Ring2 = {
-            { Name = 'Toreador\'s Ring', Level = 57, Rank = 97 },
-            { Name = 'Woodsman Ring', Level = 40, Rank = 95 },
-            { Name = 'Balance Ring +1', Level = 14, Rank = 94 },
-            { Name = 'Balance Ring', Level = 14, Rank = 93 },
-            { Name = 'Safeguard Ring', Level = 10, Rank = 91 },
+            { Name = 'Toreador\'s Ring', Level = 57 },
+            { Name = 'Woodsman Ring', Level = 40 },
+            { Name = 'Balance Ring +1', Level = 14 },
+            { Name = 'Balance Ring', Level = 14 },
+            { Name = 'Safeguard Ring', Level = 10 },
         },
         Back = {
-            { Name = 'Jaguar Mantle', Level = 47, Rank = 100 },
-            { Name = 'Nomad\'s Mantle', Level = 24, Rank = 99 },
-            { Name = 'Traveler\'s Mantle', Level = 12, Rank = 98 },
-            { Name = 'Rabbit Mantle +1', Level = 4, Rank = 97 },
-            { Name = 'Rabbit Mantle', Level = 4, Rank = 96 },
+            { Name = 'Jaguar Mantle', Level = 47 },
+            { Name = 'Nomad\'s Mantle', Level = 24 },
+            { Name = 'Traveler\'s Mantle', Level = 12 },
         },
         Waist = {
-            { Name = 'Life Belt', Level = 48, Rank = 100 },
-            { Name = 'Tilt Belt', Level = 40, Rank = 99 },
-            { Name = 'Brave Belt', Level = 18, Rank = 98 },
-            { Name = 'Warrior\'s Belt +1', Level = 15, Rank = 97 },
-            { Name = 'Warrior\'s Belt', Level = 15, Rank = 96 },
-            { Name = 'Leather Belt +1', Level = 7, Rank = 95 },
-            { Name = 'Leather Belt', Level = 7, Rank = 94 },
+            { Name = 'Life Belt', Level = 48 },
+            { Name = 'Tilt Belt', Level = 40 },
+            { Name = 'Brave Belt', Level = 18 },
+            { Name = 'Warrior\'s Belt +1', Level = 15 },
+            { Name = 'Warrior\'s Belt', Level = 15 },
         },
         Legs = {
-            { Name = 'Ryl.Kgt. Breeches', Level = 55, Rank = 100 },
-            { Name = 'Ryl.Sqr. Breeches', Level = 40, Rank = 99 },
-            { Name = 'Republic Subligar', Level = 25, Rank = 98 },
-            { Name = 'Beetle Subligar +1', Level = 21, Rank = 97 },
-            { Name = 'Beetle Subligar', Level = 21, Rank = 96 },
-            { Name = 'Bone Subligar +1', Level = 16, Rank = 95 },
-            { Name = 'Bone Subligar', Level = 16, Rank = 94 },
-            { Name = 'Brass Subligar +1', Level = 11, Rank = 93 },
-            { Name = 'Brass Subligar', Level = 11, Rank = 92 },
-            { Name = 'Solid Cuisses', Level = 10, Rank = 91 },
-            { Name = 'Scale Cuisses', Level = 10, Rank = 90 },
-            { Name = 'Leather Trousers +1', Level = 7, Rank = 89 },
-            { Name = 'Leather Trousers', Level = 7, Rank = 88 },
-            { Name = 'Fisherman\'s Hose', Level = 1, Rank = 87 },
-            { Name = 'Hume Slacks', Level = 1, Rank = 86 },
-            { Name = 'Hume Pants', Level = 1, Rank = 85 },
-            { Name = 'Elvaan M Chausses', Level = 1, Rank = 84 },
-            { Name = 'Elvaan F Chausses', Level = 1, Rank = 83 },
-            { Name = 'Tarutaru Braccae', Level = 1, Rank = 82 },
-            { Name = 'Mithran Loincloth', Level = 1, Rank = 81 },
-            { Name = 'Galkan Braguette', Level = 1, Rank = 80 },
-        },
-        Feet = {
-            { Name = 'Leaping Boots', Level = 7, Rank = 100 },
-            { Name = 'Bounding Boots', Level = 7, Rank = 99 },
-            { Name = 'Fisherman\'s Boots', Level = 1, Rank = 98 },
-            { Name = 'Hume M Boots', Level = 1, Rank = 97 },
-            { Name = 'Hume F Boots', Level = 1, Rank = 96 },
-            { Name = 'Elvaan M Ledelsens', Level = 1, Rank = 95 },
-            { Name = 'Elvaan F Ledelsens', Level = 1, Rank = 94 },
-            { Name = 'Tarutaru Clomps', Level = 1, Rank = 93 },
-            { Name = 'Mithran Gaiters', Level = 1, Rank = 92 },
-            { Name = 'Galkan Sandals', Level = 1, Rank = 91 },
+            { Name = 'Ryl.Kgt. Breeches', Level = 55 },
+            { Name = 'Ryl.Sqr. Breeches', Level = 40 },
+            { Name = 'Republic Subligar', Level = 25 },
+            { Name = 'Beetle Subligar +1', Level = 21 },
+            { Name = 'Beetle Subligar', Level = 21 },
+            { Name = 'Bone Subligar +1', Level = 16 },
+            { Name = 'Bone Subligar', Level = 16 },
+            { Name = 'Brass Subligar +1', Level = 11 },
+            { Name = 'Brass Subligar', Level = 11 },
+            { Name = 'Solid Cuisses', Level = 10 },
+            { Name = 'Scale Cuisses', Level = 10 },
         },
     },
     Resting = {
         Neck = {
-            { Name = 'Pch. Collar', Level = 50, Rank = 99, Priority = 70 },
+            { Name = 'Pch. Collar', Level = 50, Priority = 70 },
         },
         Ear1 = {
-            { Name = 'Relaxing Earring', Level = 50, Rank = 99 },
+            { Name = 'Relaxing Earring', Level = 50 },
         },
         Ear2 = {
-            { Name = 'Sanative Earring', Level = 50, Rank = 99 },
+            { Name = 'Sanative Earring', Level = 50 },
         },
         Body = {
-            { Name = 'Nomad\'s Tunica', Level = 50, Rank = 99 },
+            { Name = 'Nomad\'s Tunica', Level = 50 },
         },
         Hands = {
-            { Name = 'Shep. Bracers', Level = 50, Rank = 99 },
+            { Name = 'Shep. Bracers', Level = 50 },
         },
         Legs = {
-            { Name = 'Mst. Trousers +1', Level = 50, Rank = 100 },
-            { Name = 'Mst. Trousers', Level = 50, Rank = 99 },
+            { Name = 'Mst. Trousers +1', Level = 50 },
+            { Name = 'Mst. Trousers', Level = 50 },
         },
         Feet = {
-            { Name = 'Nomad\'s Boots', Level = 50, Rank = 99 },
+            { Name = 'Nomad\'s Boots', Level = 50 },
         },
     },
     Town = {},
     Movement = {},
     Movement_TP = {
         Hands = {
-            { Name = 'Alkyoneus\'s Brc.', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Alkyoneus\'s Brc.', Level = 50, Priority = 60 },
         },
         Feet = {
-            { Name = 'Ogre Ledelsens +1', Level = 50, Rank = 100, Priority = 50 },
-            { Name = 'Ogre Ledelsens', Level = 50, Rank = 99, Priority = 50 },
+            { Name = 'Ogre Ledelsens +1', Level = 50, Priority = 50 },
+            { Name = 'Ogre Ledelsens', Level = 50, Priority = 50 },
         },
     },
 
     DT = {
         Head = {
-            { Name = 'Darksteel Cap +1', Level = 50, Rank = 100 },
-            { Name = 'Darksteel Cap', Level = 50, Rank = 99 },
+            { Name = 'Darksteel Cap +1', Level = 50 },
+            { Name = 'Darksteel Cap', Level = 50 },
         },
         Body = {
-            { Name = 'Dst. Harness +1', Level = 50, Rank = 100 },
-            { Name = 'Dst. Harness', Level = 50, Rank = 99 },
+            { Name = 'Dst. Harness +1', Level = 50 },
+            { Name = 'Dst. Harness', Level = 50 },
         },
         Hands = {
-            { Name = 'Dst. Mittens +1', Level = 50, Rank = 100 },
-            { Name = 'Dst. Mittens', Level = 50, Rank = 99 },
+            { Name = 'Dst. Mittens +1', Level = 50 },
+            { Name = 'Dst. Mittens', Level = 50 },
         },
         Ring1 = {
-            { Name = 'Jelly Ring', Level = 50, Rank = 99 },
+            { Name = 'Jelly Ring', Level = 50 },
         },
         Ring2 = {
-            { Name = 'Sattva Ring', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Sattva Ring', Level = 50, Priority = 60 },
         },
         Back = {
-            { Name = 'Shadow Mantle', Level = 50, Rank = 99 },
+            { Name = 'Shadow Mantle', Level = 50 },
         },
         Legs = {
-            { Name = 'Dst. Subligar +1', Level = 50, Rank = 100 },
-            { Name = 'Dst. Subligar', Level = 50, Rank = 99 },
+            { Name = 'Dst. Subligar +1', Level = 50 },
+            { Name = 'Dst. Subligar', Level = 50 },
         },
         Feet = {
-            { Name = 'Dst. Leggings +1', Level = 50, Rank = 100 },
-            { Name = 'Dst. Leggings', Level = 50, Rank = 99 },
+            { Name = 'Dst. Leggings +1', Level = 50 },
+            { Name = 'Dst. Leggings', Level = 50 },
         },
     },
     MDT = {
         Head = {
-            { Name = 'Coral Visor +1', Level = 50, Rank = 100 },
-            { Name = 'Coral Visor', Level = 50, Rank = 99 },
+            { Name = 'Coral Visor +1', Level = 50 },
+            { Name = 'Coral Visor', Level = 50 },
         },
         Neck = {
-            { Name = 'Jeweled Collar +1', Level = 50, Rank = 100 },
-            { Name = 'Jeweled Collar', Level = 50, Rank = 99 },
+            { Name = 'Jeweled Collar +1', Level = 50 },
+            { Name = 'Jeweled Collar', Level = 50 },
         },
         Ear1 = {
-            { Name = 'Merman\'s Earring', Level = 50, Rank = 99 },
+            { Name = 'Merman\'s Earring', Level = 50 },
         },
         Ear2 = {
-            { Name = 'Merman\'s Earring', Level = 50, Rank = 99 },
+            { Name = 'Merman\'s Earring', Level = 50 },
         },
         Body = {
-            { Name = 'Cor. Scale Mail +1', Level = 50, Rank = 100 },
-            { Name = 'Cor. Scale Mail', Level = 50, Rank = 99 },
+            { Name = 'Cor. Scale Mail +1', Level = 50 },
+            { Name = 'Cor. Scale Mail', Level = 50 },
         },
         Hands = {
-            { Name = 'Coral Fng. Gnt. +1', Level = 50, Rank = 100 },
-            { Name = 'Coral Fng. Gnt.', Level = 50, Rank = 99 },
+            { Name = 'Coral Fng. Gnt. +1', Level = 50 },
+            { Name = 'Coral Fng. Gnt.', Level = 50 },
         },
         Ring1 = {
-            { Name = 'Shadow Ring', Level = 50, Rank = 99 },
+            { Name = 'Shadow Ring', Level = 50 },
         },
         Ring2 = {
-            { Name = 'Merman\'s Ring', Level = 50, Rank = 99 },
+            { Name = 'Merman\'s Ring', Level = 50 },
         },
         Legs = {
-            { Name = 'Coral Cuisses +1', Level = 50, Rank = 100 },
-            { Name = 'Coral Cuisses', Level = 50, Rank = 99 },
+            { Name = 'Coral Cuisses +1', Level = 50 },
+            { Name = 'Coral Cuisses', Level = 50 },
         },
         Feet = {
-            { Name = 'Coral Greaves +1', Level = 50, Rank = 100 },
-            { Name = 'Coral Greaves', Level = 50, Rank = 99 },
+            { Name = 'Coral Greaves +1', Level = 50 },
+            { Name = 'Coral Greaves', Level = 50 },
         },
     },
     FireRes = {},
@@ -359,429 +313,429 @@ local sets = {
     Evasion = {},
     Override = { -- An additional override set explicitly to be used for sets such as crafting, HELM, fishing, or any other special sets such as DRK 2HR, MNK Counter etc. n.b. Any unused Resist or Evasion set can be used similarly.
         Body = {
-            { Name = 'Field Tunica', Level = 1, Rank = 99 },
+            { Name = 'Field Tunica', Level = 1 },
         },
         Hands = {
-            { Name = 'Field Gloves', Level = 1, Rank = 99 },
+            { Name = 'Field Gloves', Level = 1 },
         },
         Legs = {
-            { Name = 'Field Hose', Level = 1, Rank = 99 },
+            { Name = 'Field Hose', Level = 1 },
         },
         Feet = {
-            { Name = 'Field Boots', Level = 1, Rank = 99 },
+            { Name = 'Field Boots', Level = 1 },
         },
     },
 
     Precast = {
         Ear1 = {
-            { Name = 'Loquac. Earring', Level = 50, Rank = 99, Priority = 50 },
+            { Name = 'Loquac. Earring', Level = 50, Priority = 50 },
         },
     },
     SIRD = { -- Override sets (Resistance / Evasion) take precedence if in use.
         Head = {
-            { Name = 'Darksteel Cap +1', Level = 50, Rank = 100 },
-            { Name = 'Darksteel Cap', Level = 50, Rank = 99 },
+            { Name = 'Darksteel Cap +1', Level = 50 },
+            { Name = 'Darksteel Cap', Level = 50 },
         },
         Neck = { -- 5
-            { Name = 'Willpower Torque', Level = 50, Rank = 99 },
+            { Name = 'Willpower Torque', Level = 50 },
         },
         Ear1 = {
-            { Name = 'Merman\'s Earring', Level = 50, Rank = 99 },
+            { Name = 'Merman\'s Earring', Level = 50 },
         },
         Ear2 = { -- 8
-            { Name = 'Magnetic Earring', Level = 50, Rank = 99, Priority = 50 },
+            { Name = 'Magnetic Earring', Level = 50, Priority = 50 },
         },
         Body = {
-            { Name = 'Dst. Harness +1', Level = 50, Rank = 100 },
-            { Name = 'Dst. Harness', Level = 50, Rank = 99 },
+            { Name = 'Dst. Harness +1', Level = 50 },
+            { Name = 'Dst. Harness', Level = 50 },
         },
         Hands = {
-            { Name = 'Dst. Mittens +1', Level = 50, Rank = 100 },
-            { Name = 'Dst. Mittens', Level = 50, Rank = 99 },
+            { Name = 'Dst. Mittens +1', Level = 50 },
+            { Name = 'Dst. Mittens', Level = 50 },
         },
         Ring1 = {
-            { Name = 'Shadow Ring', Level = 50, Rank = 99 },
+            { Name = 'Shadow Ring', Level = 50 },
         },
         Ring2 = {
-            { Name = 'Sattva Ring', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Sattva Ring', Level = 50, Priority = 60 },
         },
         Back = {
-            { Name = 'Shadow Mantle', Level = 50, Rank = 99 },
+            { Name = 'Shadow Mantle', Level = 50 },
         },
         Waist = {
-            { Name = 'Powerful Rope', Level = 50, Rank = 99, Priority = 70 },
+            { Name = 'Powerful Rope', Level = 50, Priority = 70 },
         },
         Legs = {
-            { Name = 'Dst. Subligar +1', Level = 50, Rank = 100 },
-            { Name = 'Dst. Subligar', Level = 50, Rank = 99 },
+            { Name = 'Dst. Subligar +1', Level = 50 },
+            { Name = 'Dst. Subligar', Level = 50 },
         },
         Feet = { -- 5
-            { Name = 'Mountain Gaiters', Level = 50, Rank = 99 },
+            { Name = 'Mountain Gaiters', Level = 50 },
         },
     },
     Haste = {
         Head = {
-            { Name = 'Panther Mask +1', Level = 50, Rank = 100 },
-            { Name = 'Panther Mask', Level = 50, Rank = 99 },
+            { Name = 'Panther Mask +1', Level = 50 },
+            { Name = 'Panther Mask', Level = 50 },
         },
         Ear1 = {
-            { Name = 'Loquac. Earring', Level = 50, Rank = 99, Priority = 50 },
+            { Name = 'Loquac. Earring', Level = 50, Priority = 50 },
         },
         Hands = {
-            { Name = 'Dusk Gloves +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Dusk Gloves', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Dusk Gloves +1', Level = 50, Priority = 60 },
+            { Name = 'Dusk Gloves', Level = 50, Priority = 60 },
         },
         Ring2 = {
-            { Name = 'Blitz Ring', Level = 50, Rank = 99 },
+            { Name = 'Blitz Ring', Level = 50 },
         },
         Back = {
-            { Name = 'Shadow Mantle', Level = 50, Rank = 99 },
+            { Name = 'Shadow Mantle', Level = 50 },
         },
         Waist = {
-            { Name = 'Sonic Belt +1', Level = 50, Rank = 100 },
-            { Name = 'Sonic Belt', Level = 50, Rank = 99 },
+            { Name = 'Sonic Belt +1', Level = 50 },
+            { Name = 'Sonic Belt', Level = 50 },
         },
         Legs = {
-            { Name = 'Byakko\'s Haidate', Level = 50, Rank = 99 },
+            { Name = 'Byakko\'s Haidate', Level = 50 },
         },
         Feet = {
-            { Name = 'Dusk Ledelsens +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Dusk Ledelsens', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Dusk Ledelsens +1', Level = 50, Priority = 60 },
+            { Name = 'Dusk Ledelsens', Level = 50, Priority = 60 },
         },
     },
 
     TP_LowAcc = {
         Head = {
-            { Name = 'Panther Mask +1', Level = 50, Rank = 100 },
-            { Name = 'Panther Mask', Level = 50, Rank = 99 },
+            { Name = 'Panther Mask +1', Level = 50 },
+            { Name = 'Panther Mask', Level = 50 },
         },
         Neck = {
-            { Name = 'Temp. Torque', Level = 50, Rank = 99 },
+            { Name = 'Temp. Torque', Level = 50 },
         },
         Ear1 = {
-            { Name = 'Brutal Earring', Level = 50, Rank = 99 },
+            { Name = 'Brutal Earring', Level = 50 },
         },
         Ear2 = {
-            { Name = 'Assault Earring', Level = 50, Rank = 99 },
+            { Name = 'Assault Earring', Level = 50 },
         },
         Body = {
-            { Name = 'Armada Hauberk', Level = 50, Rank = 99 },
+            { Name = 'Armada Hauberk', Level = 50 },
         },
         Hands = {
-            { Name = 'Dusk Gloves +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Dusk Gloves', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Dusk Gloves +1', Level = 50, Priority = 60 },
+            { Name = 'Dusk Gloves', Level = 50, Priority = 60 },
         },
         Ring1 = {
-            { Name = 'Flame Ring', Level = 50, Rank = 99 },
+            { Name = 'Flame Ring', Level = 50 },
         },
         Ring2 = {
-            { Name = 'Blitz Ring', Level = 50, Rank = 99 },
+            { Name = 'Blitz Ring', Level = 50 },
         },
         Back = {
-            { Name = 'Forager\'s Mantle', Level = 50, Rank = 99 },
+            { Name = 'Forager\'s Mantle', Level = 50 },
         },
         Waist = {
-            { Name = 'Sonic Belt +1', Level = 50, Rank = 100 },
-            { Name = 'Sonic Belt', Level = 50, Rank = 99 },
+            { Name = 'Sonic Belt +1', Level = 50 },
+            { Name = 'Sonic Belt', Level = 50 },
         },
         Legs = {
-            { Name = 'Byakko\'s Haidate', Level = 50, Rank = 99 },
+            { Name = 'Byakko\'s Haidate', Level = 50 },
         },
         Feet = {
-            { Name = 'Dusk Ledelsens +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Dusk Ledelsens', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Dusk Ledelsens +1', Level = 50, Priority = 60 },
+            { Name = 'Dusk Ledelsens', Level = 50, Priority = 60 },
         },
     },
     TP_Aftermath = {},
     TP_Mjollnir_Haste = {
         Hands = {
-            { Name = 'Armada Mufflers', Level = 50, Rank = 99 },
+            { Name = 'Armada Mufflers', Level = 50 },
         },
     },
     TP_HighAcc = {
         Head = {
-            { Name = 'Optical Hat', Level = 50, Rank = 99 },
+            { Name = 'Optical Hat', Level = 50 },
         },
         Neck = {
-            { Name = 'Peacock Charm', Level = 33, Rank = 100 },
-            { Name = 'Peacock Amulet', Level = 33, Rank = 99 },
+            { Name = 'Peacock Charm', Level = 33 },
+            { Name = 'Peacock Amulet', Level = 33 },
         },
         Hands = {
-            { Name = 'Armada Mufflers', Level = 50, Rank = 99 },
+            { Name = 'Armada Mufflers', Level = 50 },
         },
         Ring1 = {
-            { Name = 'Toreador\'s Ring', Level = 57, Rank = 99, Priority = 60 },
+            { Name = 'Toreador\'s Ring', Level = 57, Priority = 60 },
         },
         Ring2 = {
-            { Name = 'Toreador\'s Ring', Level = 57, Rank = 99, Priority = 60 },
+            { Name = 'Toreador\'s Ring', Level = 57, Priority = 60 },
         },
         Back = {
-            { Name = 'Settler\'s Cape', Level = 50, Rank = 99 },
+            { Name = 'Settler\'s Cape', Level = 50 },
         },
         Waist = {
-            { Name = 'Life Belt', Level = 48, Rank = 99 },
+            { Name = 'Life Belt', Level = 48 },
         },
         Feet = {
-            { Name = 'Armada Sollerets', Level = 50, Rank = 99 },
+            { Name = 'Armada Sollerets', Level = 50 },
         },
     },
     TP_NIN = { -- Equips iff using 1h weapon in Sub
         Ear2 = {
-            { Name = 'Stealth Earring', Level = 50, Rank = 99 },
+            { Name = 'Stealth Earring', Level = 50 },
         },
     },
 
     Weapon_Loadout_1 = {
         Main = {
-            { Name = 'Martial Axe', Level = 50, Rank = 99 },
+            { Name = 'Martial Axe', Level = 50 },
         },
         Sub = {
-            { Name = 'Maneater', Level = 50, Rank = 99 },
+            { Name = 'Maneater', Level = 50 },
         },
         Ammo = {
-            { Name = 'Tiphia Sting', Level = 1, Rank = 99, Priority = -20 },
+            { Name = 'Tiphia Sting', Level = 1, Priority = -20 },
         },
     },
     Weapon_Loadout_2 = {
         Main = {
-            { Name = 'Maneater', Level = 50, Rank = 99 },
+            { Name = 'Maneater', Level = 50 },
         },
         Sub = {
-            { Name = 'Temperance Axe', Level = 50, Rank = 99 },
+            { Name = 'Temperance Axe', Level = 50 },
         },
         Ammo = {
-            { Name = 'Virtue Stone', Level = 1, Rank = 99 },
+            { Name = 'Virtue Stone', Level = 1 },
         },
     },
     Weapon_Loadout_3 = {
         Main = {
-            { Name = 'Maneater', Level = 50, Rank = 99 },
+            { Name = 'Maneater', Level = 50 },
         },
         Sub = {
-            { Name = 'Tatami Shield', Level = 50, Rank = 99 },
+            { Name = 'Tatami Shield', Level = 50 },
         },
         Ammo = {
-            { Name = 'Tiphia Sting', Level = 1, Rank = 99, Priority = -20 },
+            { Name = 'Tiphia Sting', Level = 1, Priority = -20 },
         },
     },
 
     WS = {},
     WS_Priority = {
         Head = {
-            { Name = 'Mrc.Cpt. Headgear', Level = 30, Rank = 99 },
+            { Name = 'Mrc.Cpt. Headgear', Level = 30 },
         },
         Neck = {
-            { Name = 'Spike Necklace', Level = 21, Rank = 99 },
+            { Name = 'Spike Necklace', Level = 21 },
         },
         Ring1 = {
-            { Name = 'Victory Ring +1', Level = 54, Rank = 101 },
-            { Name = 'Victory Ring', Level = 54, Rank = 100 },
-            { Name = 'Sun Ring', Level = 54, Rank = 99 },
-            { Name = 'Puissance Ring +1', Level = 36, Rank = 98 },
-            { Name = 'Puissance Ring', Level = 36, Rank = 97 },
-            { Name = 'Courage Ring +1', Level = 14, Rank = 96 },
-            { Name = 'Courage Ring', Level = 14, Rank = 95 },
+            { Name = 'Victory Ring +1', Level = 54 },
+            { Name = 'Victory Ring', Level = 54 },
+            { Name = 'Sun Ring', Level = 54 },
+            { Name = 'Puissance Ring +1', Level = 36 },
+            { Name = 'Puissance Ring', Level = 36 },
+            { Name = 'Courage Ring +1', Level = 14 },
+            { Name = 'Courage Ring', Level = 14 },
         },
         Ring2 = {
-            { Name = 'Victory Ring +1', Level = 54, Rank = 101 },
-            { Name = 'Victory Ring', Level = 54, Rank = 100 },
-            { Name = 'Sun Ring', Level = 54, Rank = 99 },
-            { Name = 'Puissance Ring +1', Level = 36, Rank = 98 },
-            { Name = 'Puissance Ring', Level = 36, Rank = 97 },
-            { Name = 'Courage Ring +1', Level = 14, Rank = 96 },
-            { Name = 'Courage Ring', Level = 14, Rank = 95 },
+            { Name = 'Victory Ring +1', Level = 54 },
+            { Name = 'Victory Ring', Level = 54 },
+            { Name = 'Sun Ring', Level = 54 },
+            { Name = 'Puissance Ring +1', Level = 36 },
+            { Name = 'Puissance Ring', Level = 36 },
+            { Name = 'Courage Ring +1', Level = 14 },
+            { Name = 'Courage Ring', Level = 14 },
         },
         Waist = {
-            { Name = 'Swordbelt +1', Level = 43, Rank = 100 },
-            { Name = 'Swordbelt', Level = 43, Rank = 99 },
-            { Name = 'Brave Belt', Level = 18, Rank = 98 },
+            { Name = 'Swordbelt +1', Level = 43 },
+            { Name = 'Swordbelt', Level = 43 },
+            { Name = 'Brave Belt', Level = 18 },
         },
         Legs = {
-            { Name = 'Ryl.Kgt. Breeches', Level = 55, Rank = 100 },
-            { Name = 'Republic Subligar', Level = 25, Rank = 99 },
+            { Name = 'Ryl.Kgt. Breeches', Level = 55 },
+            { Name = 'Republic Subligar', Level = 25 },
         },
     },
 
     WS_HighAcc = {
         Ring1 = {
-            { Name = 'Toreador\'s Ring', Level = 57, Rank = 99, Priority = 60 },
+            { Name = 'Toreador\'s Ring', Level = 57, Priority = 60 },
         },
         Ring2 = {
-            { Name = 'Toreador\'s Ring', Level = 57, Rank = 99, Priority = 60 },
+            { Name = 'Toreador\'s Ring', Level = 57, Priority = 60 },
         },
         Legs = {
-            { Name = 'Byakko\'s Haidate', Level = 50, Rank = 99 },
+            { Name = 'Byakko\'s Haidate', Level = 50 },
         },
     },
     WS_Rampage = {
         Legs = {
-            { Name = 'Byakko\'s Haidate', Level = 50, Rank = 99 },
+            { Name = 'Byakko\'s Haidate', Level = 50 },
         },
     },
     WS_Decimation = {
         Hands = {
-            { Name = 'Alkyoneus\'s Brc.', Level = 50, Rank = 99 },
+            { Name = 'Alkyoneus\'s Brc.', Level = 50 },
         },
         Legs = { -- BST artifact: Beast Trousers (+1 = level 74).
-            { Name = 'Beast Trousers +1', Level = 74, Rank = 99, Priority = 60 },
-            { Name = 'Beast Trousers', Level = 60, Rank = 97, Priority = 60 },
+            { Name = 'Beast Trousers +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Trousers', Level = 60, Priority = 60 },
         },
     },
 
     Charm = {
         Head = { -- relic Monster Helm (+1 L75) > artifact Beast Helm (+1 L74)
-            { Name = 'Monster Helm +1', Level = 75, Rank = 100, Priority = 70 },
-            { Name = 'Monster Helm', Level = 71, Rank = 99, Priority = 70 },
-            { Name = 'Beast Helm +1', Level = 74, Rank = 97, Priority = 70 },
-            { Name = 'Beast Helm', Level = 56, Rank = 95, Priority = 70 },
+            { Name = 'Monster Helm +1', Level = 75, Priority = 70 },
+            { Name = 'Monster Helm', Level = 71, Priority = 70 },
+            { Name = 'Beast Helm +1', Level = 74, Priority = 70 },
+            { Name = 'Beast Helm', Level = 56, Priority = 70 },
         },
         Neck = {
-            { Name = 'Temp. Torque', Level = 50, Rank = 99 },
+            { Name = 'Temp. Torque', Level = 50 },
         },
         Ear1 = {
-            { Name = 'Melody Earring +1', Level = 50, Rank = 100 },
-            { Name = 'Melody Earring', Level = 50, Rank = 99 },
+            { Name = 'Melody Earring +1', Level = 50 },
+            { Name = 'Melody Earring', Level = 50 },
         },
         Ear2 = {
-            { Name = 'Melody Earring +1', Level = 50, Rank = 100 },
-            { Name = 'Melody Earring', Level = 50, Rank = 99 },
+            { Name = 'Melody Earring +1', Level = 50 },
+            { Name = 'Melody Earring', Level = 50 },
         },
         Body = { -- relic Monster Jackcoat > artifact Beast Jackcoat
-            { Name = 'Monster Jackcoat +1', Level = 75, Rank = 100, Priority = 60 },
-            { Name = 'Monster Jackcoat', Level = 72, Rank = 99, Priority = 60 },
-            { Name = 'Beast Jackcoat +1', Level = 74, Rank = 97, Priority = 60 },
-            { Name = 'Beast Jackcoat', Level = 58, Rank = 95, Priority = 60 },
+            { Name = 'Monster Jackcoat +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Jackcoat', Level = 72, Priority = 60 },
+            { Name = 'Beast Jackcoat +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Jackcoat', Level = 58, Priority = 60 },
         },
         Hands = { -- relic Monster Gloves > artifact Beast Gloves
-            { Name = 'Monster Gloves +1', Level = 75, Rank = 100, Priority = 60 },
-            { Name = 'Monster Gloves', Level = 75, Rank = 99, Priority = 60 },
-            { Name = 'Beast Gloves +1', Level = 74, Rank = 97, Priority = 60 },
-            { Name = 'Beast Gloves', Level = 54, Rank = 95, Priority = 60 },
+            { Name = 'Monster Gloves +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Gloves', Level = 75, Priority = 60 },
+            { Name = 'Beast Gloves +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Gloves', Level = 54, Priority = 60 },
         },
         Ring1 = {
-            { Name = 'Heavens Ring +1', Level = 50, Rank = 100 },
-            { Name = 'Heavens Ring', Level = 50, Rank = 99 },
+            { Name = 'Heavens Ring +1', Level = 50 },
+            { Name = 'Heavens Ring', Level = 50 },
         },
         Ring2 = {
-            { Name = 'Heavens Ring +1', Level = 50, Rank = 100 },
-            { Name = 'Heavens Ring', Level = 50, Rank = 99 },
+            { Name = 'Heavens Ring +1', Level = 50 },
+            { Name = 'Heavens Ring', Level = 50 },
         },
         Waist = { -- relic Monster Belt (L70, CHR+6) first, then the Royal Knight's Belt
-            { Name = 'Monster Belt', Level = 70, Rank = 101 },
-            { Name = 'Ryl.Kgt. Belt +1', Level = 50, Rank = 100 },
-            { Name = 'Ryl.Kgt. Belt', Level = 50, Rank = 99 },
+            { Name = 'Monster Belt', Level = 70 },
+            { Name = 'Ryl.Kgt. Belt +1', Level = 50 },
+            { Name = 'Ryl.Kgt. Belt', Level = 50 },
         },
         Legs = { -- artifact Beast Trousers have Charm+6, relic Monster Trousers only Charm+2, so artifact goes first here
-            { Name = 'Beast Trousers +1', Level = 74, Rank = 99, Priority = 60 },
-            { Name = 'Beast Trousers', Level = 60, Rank = 97, Priority = 60 },
-            { Name = 'Monster Trousers +1', Level = 75, Rank = 96, Priority = 60 },
-            { Name = 'Monster Trousers', Level = 73, Rank = 95, Priority = 60 },
+            { Name = 'Beast Trousers +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Trousers', Level = 60, Priority = 60 },
+            { Name = 'Monster Trousers +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Trousers', Level = 73, Priority = 60 },
         },
         Feet = { -- relic Monster Gaiters > artifact Beast Gaiters
-            { Name = 'Monster Gaiters +1', Level = 75, Rank = 100, Priority = 60 },
-            { Name = 'Monster Gaiters', Level = 74, Rank = 99, Priority = 60 },
-            { Name = 'Beast Gaiters +1', Level = 74, Rank = 97, Priority = 60 },
-            { Name = 'Beast Gaiters', Level = 52, Rank = 95, Priority = 60 },
+            { Name = 'Monster Gaiters +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Gaiters', Level = 74, Priority = 60 },
+            { Name = 'Beast Gaiters +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Gaiters', Level = 52, Priority = 60 },
         },
     },
     Reward = {
         Head = {
-            { Name = 'Brave\'s Warbonnet', Level = 50, Rank = 99, Priority = 50 },
-            { Name = 'Bison Warbonnet', Level = 50, Rank = 98, Priority = 50 },
+            { Name = 'Brave\'s Warbonnet', Level = 50, Priority = 50 },
+            { Name = 'Bison Warbonnet', Level = 50, Priority = 50 },
         },
         Neck = {
-            { Name = 'Justice Badge', Level = 7, Rank = 100 },
+            { Name = 'Justice Badge', Level = 7 },
         },
         Ear1 = {
-            { Name = 'Cmn. Earring +1', Level = 50, Rank = 100 },
-            { Name = 'Cmn. Earring', Level = 50, Rank = 99 },
+            { Name = 'Cmn. Earring +1', Level = 50 },
+            { Name = 'Cmn. Earring', Level = 50 },
         },
         Ear2 = {
-            { Name = 'Cmn. Earring +1', Level = 50, Rank = 100 },
-            { Name = 'Cmn. Earring', Level = 50, Rank = 99 },
+            { Name = 'Cmn. Earring +1', Level = 50 },
+            { Name = 'Cmn. Earring', Level = 50 },
         },
         Body = {
-            { Name = 'Kirin\'s Osode', Level = 50, Rank = 99, Priority = 50 },
+            { Name = 'Kirin\'s Osode', Level = 50, Priority = 50 },
         },
         Hands = {
-            { Name = 'Ogre Gloves +1', Level = 50, Rank = 100, Priority = 50 },
-            { Name = 'Ogre Gloves', Level = 50, Rank = 99, Priority = 50 },
+            { Name = 'Ogre Gloves +1', Level = 50, Priority = 50 },
+            { Name = 'Ogre Gloves', Level = 50, Priority = 50 },
         },
         Ring1 = {
-            { Name = 'Aqua Ring', Level = 50, Rank = 99 },
+            { Name = 'Aqua Ring', Level = 50 },
         },
         Ring2 = {
-            { Name = 'Communion Ring +1', Level = 50, Rank = 100 },
-            { Name = 'Communion Ring', Level = 50, Rank = 99 },
+            { Name = 'Communion Ring +1', Level = 50 },
+            { Name = 'Communion Ring', Level = 50 },
         },
         Back = {
-            { Name = 'Ryl. Army Mantle', Level = 28, Rank = 100 },
+            { Name = 'Ryl. Army Mantle', Level = 28 },
         },
         Waist = { -- relic Monster Belt (L70, CHR+6) first, then the Royal Knight's Belt
-            { Name = 'Monster Belt', Level = 70, Rank = 101 },
-            { Name = 'Ryl.Kgt. Belt +1', Level = 50, Rank = 100 },
-            { Name = 'Ryl.Kgt. Belt', Level = 50, Rank = 99 },
+            { Name = 'Monster Belt', Level = 70 },
+            { Name = 'Ryl.Kgt. Belt +1', Level = 50 },
+            { Name = 'Ryl.Kgt. Belt', Level = 50 },
         },
         Legs = {
-            { Name = 'Magic Cuisses', Level = 50, Rank = 99 },
+            { Name = 'Magic Cuisses', Level = 50 },
         },
         Feet = { -- relic Monster Gaiters (Reward effect II) > artifact Beast Gaiters (Reward effect)
-            { Name = 'Monster Gaiters +1', Level = 75, Rank = 100, Priority = 60 },
-            { Name = 'Monster Gaiters', Level = 74, Rank = 99, Priority = 60 },
-            { Name = 'Beast Gaiters +1', Level = 74, Rank = 97, Priority = 60 },
-            { Name = 'Beast Gaiters', Level = 52, Rank = 95, Priority = 60 },
+            { Name = 'Monster Gaiters +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Gaiters', Level = 74, Priority = 60 },
+            { Name = 'Beast Gaiters +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Gaiters', Level = 52, Priority = 60 },
         },
     },
     Reward_Status_1 = { -- Paralyze, Poison, Blind
         Body = { -- Beast Jackcoat (artifact) removes Paralyze/Poison/Blind, so artifact first
-            { Name = 'Beast Jackcoat +1', Level = 74, Rank = 99, Priority = 60 },
-            { Name = 'Beast Jackcoat', Level = 58, Rank = 97, Priority = 60 },
-            { Name = 'Monster Jackcoat +1', Level = 75, Rank = 96, Priority = 60 },
-            { Name = 'Monster Jackcoat', Level = 72, Rank = 95, Priority = 60 },
+            { Name = 'Beast Jackcoat +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Jackcoat', Level = 58, Priority = 60 },
+            { Name = 'Monster Jackcoat +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Jackcoat', Level = 72, Priority = 60 },
         },
     },
     Reward_Status_2 = { -- Weight, Slow, Silence
         Body = { -- Monster Jackcoat (relic, Reward II) removes Weight/Slow/Silence, so relic first
-            { Name = 'Monster Jackcoat +1', Level = 75, Rank = 100, Priority = 60 },
-            { Name = 'Monster Jackcoat', Level = 72, Rank = 99, Priority = 60 },
-            { Name = 'Beast Jackcoat +1', Level = 74, Rank = 97, Priority = 60 },
-            { Name = 'Beast Jackcoat', Level = 58, Rank = 95, Priority = 60 },
+            { Name = 'Monster Jackcoat +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Jackcoat', Level = 72, Priority = 60 },
+            { Name = 'Beast Jackcoat +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Jackcoat', Level = 58, Priority = 60 },
         },
     },
     Ready_Physical = {
         Head = {
-            { Name = 'Shep. Bonnet', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Shep. Bonnet', Level = 50, Priority = 60 },
         },
         Body = {
-            { Name = 'Shep. Doublet', Level = 50, Rank = 99 },
+            { Name = 'Shep. Doublet', Level = 50 },
         },
         Feet = {
-            { Name = 'Shep. Boots', Level = 50, Rank = 99 },
+            { Name = 'Shep. Boots', Level = 50 },
         },
     },
     Ready_Magic = {
         Head = { -- artifact Beast Helm (+1 = level 74)
-            { Name = 'Beast Helm +1', Level = 74, Rank = 99, Priority = 60 },
-            { Name = 'Beast Helm', Level = 56, Rank = 97, Priority = 60 },
+            { Name = 'Beast Helm +1', Level = 74, Priority = 60 },
+            { Name = 'Beast Helm', Level = 56, Priority = 60 },
         },
         Body = {
-            { Name = 'Shep. Doublet', Level = 50, Rank = 99 },
+            { Name = 'Shep. Doublet', Level = 50 },
         },
         Feet = {
-            { Name = 'Shep. Boots', Level = 50, Rank = 99 },
+            { Name = 'Shep. Boots', Level = 50 },
         },
     },
     Call_Beast = {
         Hands = { -- relic Monster Gloves (+1 = level 75)
-            { Name = 'Monster Gloves +1', Level = 75, Rank = 100, Priority = 60 },
-            { Name = 'Monster Gloves', Level = 75, Rank = 99, Priority = 60 },
+            { Name = 'Monster Gloves +1', Level = 75, Priority = 60 },
+            { Name = 'Monster Gloves', Level = 75, Priority = 60 },
         },
     },
 
     Preshot = {}, -- This set is pointless until ToAU+ when Snapshot on equipment is available
     Ranged = {
         Ammo = {
-            { Name = 'Pebble', Level = 1, Rank = 100 },
+            { Name = 'Pebble', Level = 1 },
         },
     },
 
@@ -791,52 +745,52 @@ local sets = {
 
     VileElixir = {
         Head = {
-            { Name = 'Genbu\'s Kabuto', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Genbu\'s Kabuto', Level = 50, Priority = 60 },
         },
         Neck = {
-            { Name = 'Shield Pendant', Level = 50, Rank = 99, Priority = 20 },
+            { Name = 'Shield Pendant', Level = 50, Priority = 20 },
         },
         Ear1 = {
-            { Name = 'Pigeon Earring +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Pigeon Earring', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Pigeon Earring +1', Level = 50, Priority = 60 },
+            { Name = 'Pigeon Earring', Level = 50, Priority = 60 },
         },
         Ear2 = {
-            { Name = 'Pigeon Earring +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Pigeon Earring', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Pigeon Earring +1', Level = 50, Priority = 60 },
+            { Name = 'Pigeon Earring', Level = 50, Priority = 60 },
         },
         Body = {
-            { Name = 'Ogre Jerkin +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Ogre Jerkin', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Ogre Jerkin +1', Level = 50, Priority = 60 },
+            { Name = 'Ogre Jerkin', Level = 50, Priority = 60 },
         },
         Hands = {
-            { Name = 'Seiryu\'s Kote', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Seiryu\'s Kote', Level = 50, Priority = 60 },
         },
         Ring1 = {
-            { Name = 'Bomb Queen Ring', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Bomb Queen Ring', Level = 50, Priority = 60 },
         },
         Ring2 = {
-            { Name = 'Bloodbead Ring', Level = 50, Rank = 99, Priority = 40 },
+            { Name = 'Bloodbead Ring', Level = 50, Priority = 40 },
         },
         Back = {
-            { Name = 'Gigant Mantle', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Gigant Mantle', Level = 50, Priority = 60 },
         },
         Waist = {
-            { Name = 'Powerful Rope', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Powerful Rope', Level = 50, Priority = 60 },
         },
         Legs = {
-            { Name = 'Dusk Trousers +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Dusk Trousers', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Dusk Trousers +1', Level = 50, Priority = 60 },
+            { Name = 'Dusk Trousers', Level = 50, Priority = 60 },
         },
         Feet = {
-            { Name = 'Dusk Ledelsens +1', Level = 50, Rank = 100, Priority = 60 },
-            { Name = 'Dusk Ledelsens', Level = 50, Rank = 99, Priority = 60 },
+            { Name = 'Dusk Ledelsens +1', Level = 50, Priority = 60 },
+            { Name = 'Dusk Ledelsens', Level = 50, Priority = 60 },
         },
     },
 
     WeaponBash = {
         Main = { -- Terra's Staff is the HQ of Earth Staff
-            { Name = 'Terra\'s Staff', Level = 51, Rank = 100 },
-            { Name = 'Earth Staff', Level = 51, Rank = 99 },
+            { Name = 'Terra\'s Staff', Level = 51 },
+            { Name = 'Earth Staff', Level = 51 },
         },
     },
 }
@@ -855,6 +809,9 @@ Everything below can be ignored.
 gcmelee = gFunc.LoadFile('common\\gcmelee.lua')
 
 sets.gaudy_harness = gaudy_harness
+
+-- Lv1-9 idle gear shared by every job (see common\starting.lua)
+gFunc.LoadFile('common\\starting.lua').Attach(sets)
 
 -- Pull every list-style (tiered) slot out of the plain sets. The plain set is left
 -- empty and is refilled from your bags by RefreshTierSets. Idle_Priority and

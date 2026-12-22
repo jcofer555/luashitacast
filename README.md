@@ -8,6 +8,8 @@ LuAshitacast job files for the addon on HorizonXI.
 | --- | --- |
 | `*.lua` (job files + `settings.lua`) | the character folder you pick, e.g. `LuAshitacast\Jcofer_177316` |
 | `common\` | `LuAshitacast\common` (always) |
+
+Shared files in `common\`: `starting.lua` (Lv1-9 gear), `sets.lua` (holiday and /healing gear), `resting.lua` (gear while resting).
 | `tools\` | not copied (validator and syntax checker used while editing) |
 
 ## Copying into the game

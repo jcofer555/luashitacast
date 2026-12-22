@@ -52,7 +52,7 @@ local ducal_aketon = {
 
 -- Dream Boots / Dream Mittens have a lower (NQ) and a higher (+1) tier on Horizon, both level 1.
 -- These two sets start empty and are filled by gcinclude.RefreshTierSets (see TierDefs below)
--- with the highest Rank item you own whenever an item such as Silent Oil / Prism Powder is used.
+-- with the best item you own whenever an item such as Silent Oil / Prism Powder is used.
 -- Note: only the +1 versions carry the Sneak / Invisible enchantment; the NQ versions are plain DEF 1 fallbacks.
 local dream_boots = {}
 local dream_mittens = {}
@@ -72,18 +72,18 @@ local opo_opo_necklace = {
 }
 
 -- Tier lists for the sets above that have more than one tier.
--- Highest Rank that you own and are high enough level for wins.
+-- Best first: the first one you own and are high enough level for wins.
 local TierDefs = {
     dream_boots = {
         Feet = {
-            { Name = 'Dream Boots +1', Level = 1, Rank = 100 },
-            { Name = 'Dream Boots', Level = 1, Rank = 99 },
+            { Name = 'Dream Boots +1', Level = 1 },
+            { Name = 'Dream Boots', Level = 1 },
         },
     },
     dream_mittens = {
         Hands = {
-            { Name = 'Dream Mittens +1', Level = 1, Rank = 100 },
-            { Name = 'Dream Mittens', Level = 1, Rank = 99 },
+            { Name = 'Dream Mittens +1', Level = 1 },
+            { Name = 'Dream Mittens', Level = 1 },
         },
     },
 }
@@ -123,7 +123,8 @@ Everything below can be ignored.
 
 gcdisplay = gFunc.LoadFile('common\\gcdisplay-rag.lua')
 conquest = gFunc.LoadFile('common\\conquest.lua')
-holiday = gFunc.LoadFile('common\\holiday.lua') -- /christmas, /halloween, ... idle gear (see holiday.lua)
+holiday = gFunc.LoadFile('common\\sets.lua') -- holiday idle gear and /healing (see sets.lua)
+resting = gFunc.LoadFile('common\\resting.lua') -- MP / HP gear while resting (see resting.lua)
 
 local gcinclude = {}
 
@@ -205,7 +206,7 @@ function gcinclude.KeepWeapons(blockWhileEngaged)
 end
 
 -- Wraps the job profile's handlers once per load so KeepWeapons runs after each of them
--- (and holiday.Apply after HandleDefault),
+-- (and the shared /healing, resting and holiday gear after HandleDefault),
 -- for every job, without editing each job file.
 local function WrapHandlersForWeaponLock()
     if (gProfile == nil or gProfile.gcWeaponLockWrapped) then return end
@@ -220,7 +221,11 @@ local function WrapHandlersForWeaponLock()
         if (type(original) == 'function') then
             gProfile[name] = function(...)
                 original(...)
-                if (name == 'HandleDefault' and holiday ~= nil) then holiday.Apply() end
+                if (name == 'HandleDefault' and holiday ~= nil) then
+                    holiday.ApplyHealing(gProfile)
+                    if (resting ~= nil) then resting.Apply(gProfile, holiday.Build) end
+                    holiday.Apply()
+                end
                 gcinclude.KeepWeapons(blockWhileEngaged)
             end
         end
@@ -470,6 +475,11 @@ function gcinclude.DoDefaultOverride(isMelee)
         displayheadAt = nil
         AshitaCore:GetChatManager():QueueCommand(-1, '/displayhead on')
     end
+    -- A holiday set is on: keep style lock off so the gear shows.
+    if (gcHoliday ~= nil and lockstyleAt ~= nil and now >= lockstyleAt) then
+        lockstyleAt = nil
+        AshitaCore:GetChatManager():QueueCommand(-1, '/lockstyle off')
+    end
     if (lockstyleAt ~= nil and now >= lockstyleAt) then
         lockstyleAt = nil
         lockstyleTries = lockstyleTries + 1
@@ -596,7 +606,7 @@ local function CountOwned(name)
 end
 
 -- Fills the tiered sets (dream_boots, dream_mittens) in place from TierDefs: for each slot
--- the highest Rank entry that you own and meet the Level of wins. If you own none of the
+-- the first entry that you own and meet the Level of wins. If you own none of the
 -- entries the slot is left empty so nothing is equipped. Called when an item is used.
 function gcinclude.RefreshTierSets()
     local level = gData.GetPlayer().MainJobSync or 99

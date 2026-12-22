@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Structural validator for tiered LuAshitacast job files (NIN/BST format).
 usage: python3 -I validate_job.py JOB.lua
-Checks: syntax (luaparse), every gear slot is a ranked list, ranks strictly descending per slot,
-Name/Level/Rank present, required engine pieces present."""
+Checks: syntax (luaparse), every gear slot is a list, any optional ranks strictly descending per slot,
+Name/Level present, required engine pieces present."""
 import re, subprocess, sys
 path = sys.argv[1]
 src = open(path, encoding='utf-8').read()
@@ -37,13 +37,13 @@ for i, ln in enumerate(lines, 1):
             n_entries += 1; name, rest = m.group(1), m.group(2)
             lv = re.search(r'Level\s*=\s*(-?\d+)', rest); rk = re.search(r'Rank\s*=\s*(-?\d+)', rest)
             if not lv: errs.append(f'{i}: [{set_name}.{slot}] {name}: missing Level')
-            if not rk: errs.append(f'{i}: [{set_name}.{slot}] {name}: missing Rank'); continue
+            if not rk: continue
             rk = int(rk.group(1))
             if last_rank is not None and rk >= last_rank: errs.append(f'{i}: [{set_name}.{slot}] {name}: Rank {rk} not < previous {last_rank}')
             last_rank = rk
         elif re.match(r'^\s*\},?\s*(--.*)?$', s): slot = None
         elif s.strip() and not s.strip().startswith('--'): warns.append(f'{i}: [{set_name}.{slot}] unrecognised line: {s.strip()[:60]}')
-REQ = ['RefreshTierSets', 'BuildLevelSet', 'weapon_override_below_level', 'GetLevelWeaponSet', 'Idle_Priority', 'tierDefs', 'GetResource', 'CountOwned', 'resource.Level', 'Rank']
+REQ = ['RefreshTierSets', 'BuildLevelSet', 'weapon_override_below_level', 'GetLevelWeaponSet', 'Idle_Priority', 'tierDefs', 'GetResource', 'CountOwned', 'resource.Level']
 for k in REQ:
     if k not in src: errs.append(f'engine: missing "{k}"')
 if 'RefreshTierSets(true)' not in src: errs.append('engine: OnLoad must call RefreshTierSets(true)')
