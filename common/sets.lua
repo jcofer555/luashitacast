@@ -88,6 +88,15 @@ holiday.Commands = { 'christmas', 'xmas', 'halloween', 'thanksgiving', 'easter',
 -- Global so the chosen holiday survives a job change. nil = off.
 gcHoliday = gcHoliday
 
+-- Name shown by gcdisplay while a holiday is on, or nil when off.
+local DisplayNames = {
+    christmas = 'Christmas', xmas = 'Christmas', halloween = 'Halloween', thanksgiving = 'Thanksgiving',
+    easter = 'Easter', summer = 'Summer', sunbreeze = 'Summer', yukata = 'Yukata',
+}
+function holiday.DisplayName()
+    return gcHoliday and DisplayNames[gcHoliday] or nil
+end
+
 local SlotOrder = { 'Main', 'Head', 'Neck', 'Ear1', 'Ear2', 'Hands', 'Ring1', 'Ring2', 'Back', 'Waist', 'Legs', 'Feet', 'Body' }
 local Containers = { 0, 8, 10, 11, 12, 13, 14, 15, 16 } -- inventory + wardrobes 1-8
 

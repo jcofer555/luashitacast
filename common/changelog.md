@@ -720,3 +720,7 @@
 - All jobs - removed the job Resting sets and their equip code; common\resting.lua is now the only place resting gear is handled
 - Removed the 16 second resting equip delay
 - NIN / SAM - Cmp. Eye Circlet now preferred over Ryl.Ftm. Bandana
+
+## v3.3.2
+
+- gcdisplay shows the holiday name in place of IdleSet while a holiday set is on

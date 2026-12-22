@@ -228,7 +228,14 @@ function gcdisplay.Load()
                 display = display .. '   ' .. key .. ': ' .. '|cFF5FFF5F|' .. value.Array[value.Index] .. '|r'
             end
         end
-        display = display .. '   ' .. 'IdleSet' .. ': ' .. '|cFF5FFF5F|' .. gcdisplay.IdleSet .. '|r' .. ' '
+        -- While a holiday set is on (see sets.lua), show its name here instead of IdleSet.
+        -- gcdisplay.IdleSet is not changed, so it comes back when the holiday is turned off.
+        local holidayName = (holiday ~= nil and holiday.DisplayName ~= nil) and holiday.DisplayName() or nil
+        if (holidayName ~= nil) then
+            display = display .. '   ' .. 'IdleSet' .. ': ' .. '|cFFFFD700|' .. holidayName .. '|r' .. ' '
+        else
+            display = display .. '   ' .. 'IdleSet' .. ': ' .. '|cFF5FFF5F|' .. gcdisplay.IdleSet .. '|r' .. ' '
+        end
 
         -- Zone and region, always shown to the right of IdleSet.
         local zoneName, regionName = GetZoneAndRegion()
