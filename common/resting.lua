@@ -4,6 +4,8 @@
 --   * MP below 95%: resting.MP (MP recovered while healing) - jobs that have MP; wins over HP gear.
 --   * MP 95%+ on a mage: MP gear is dropped so the job's full-MP gear can take over.
 --   * This is the only place resting gear lives; job files have no Resting set.
+-- Once HP or MP tops up, its gear stays off until you stand up, so gear that changes your max
+-- HP / MP can't make it swap back and forth.
 -- Lists are best first: the first item you own, can wear and are high enough level for is used.
 -- Main is only used by resting.MP. With the weapon lock on, weapons are never swapped while you have TP.
 
@@ -36,15 +38,23 @@ resting.HP = {
     Feet = { 'Chl. Slippers +1', 'Amir Boots', 'Nomad\'s Boots', 'Vagabond\'s Boots' },
 }
 
+local hpFull, mpFull = false, false -- topped up during this rest
+
 function resting.Apply(build)
     local player = gData.GetPlayer()
-    if (player == nil or player.Status ~= 'Resting') then return end
+    if (player == nil) then return end
+    if (player.Status ~= 'Resting') then
+        hpFull, mpFull = false, false
+        return
+    end
+    if (player.HPP >= 100) then hpFull = true end
+    if (player.MPP >= 95) then mpFull = true end
 
     local set = {}
-    if (player.HPP < 100) then
+    if (not hpFull) then
         set = build(resting.HP)
     end
-    if ((player.MaxMP or 0) > 0 and player.MPP < 95) then
+    if ((player.MaxMP or 0) > 0 and not mpFull) then
         local mp = build(resting.MP)
         for slot, item in pairs(mp) do set[slot] = item end
         if (mp.Main ~= nil) then set.Sub = 'displaced' end -- staff

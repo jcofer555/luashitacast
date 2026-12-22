@@ -724,3 +724,7 @@
 ## v3.3.2
 
 - gcdisplay shows the holiday name in place of IdleSet while a holiday set is on
+
+## v3.3.3
+
+- Resting: HP / MP gear stays off once topped up, until you stand up (stops gear swapping back and forth)
