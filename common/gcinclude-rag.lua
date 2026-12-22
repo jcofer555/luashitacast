@@ -15,11 +15,11 @@ local displayhead_on_load = true -- Set to true to run /displayhead on when a jo
 local displayhead_delay = 2 -- Seconds to wait after the profile loads
 
 -- Weapon lock: changing Main, Sub or Range resets your TP to 0. While the lock is on:
---   * no set swaps those slots once you have any TP
---   * spells, abilities, items and weapon skills never swap them while you are engaged
--- With 0 TP and not engaged, weapons still change as before (idle/level-sync weapons, loadouts).
+--   * no set swaps those slots while you have more than weapon_lock_tp TP
+-- At weapon_lock_tp TP or less, weapons change freely (engaged or not), even though that resets the TP.
 -- Toggle in game with /weaponlock (or /weaponlock on|off). The choice survives job changes.
 local weapon_lock_default = true
+local weapon_lock_tp = 150 -- swaps are only blocked above this much TP
 
 -- The following 2 settings force your character model to blink on every spell cast or ability usage for the purposes of animation cancelling.
 local setStylistToBlinkSelf = false -- Forces blinks on visible equipment changes.
@@ -188,12 +188,13 @@ if (gcWeaponLock == nil) then gcWeaponLock = weapon_lock_default end
 
 -- Called after every handler (see WrapHandlersForWeaponLock). 'ignore' cancels any Main/Sub/Range
 -- equip queued earlier in the same handler, so the weapons you have on stay on.
-function gcinclude.KeepWeapons(blockWhileEngaged)
+gcinclude.WeaponLockTP = weapon_lock_tp -- also used by gcmage.lua
+
+function gcinclude.KeepWeapons()
     if (not gcWeaponLock) then return end
     local player = gData.GetPlayer()
     if (player == nil) then return end
-    local hasTP = (player.TP ~= nil and player.TP > 0)
-    if (hasTP or (blockWhileEngaged and player.Status == 'Engaged')) then
+    if (player.TP ~= nil and player.TP > weapon_lock_tp) then
         gFunc.EquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
         gFunc.InterimEquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
     end
@@ -206,11 +207,10 @@ local function WrapHandlersForWeaponLock()
     if (gProfile == nil or gProfile.gcWeaponLockWrapped) then return end
     gProfile.gcWeaponLockWrapped = true
     local handlers = {
-        HandleDefault = false, -- idle/engaged sets: only blocked once you have TP
-        HandlePrecast = true, HandleMidcast = true, HandleAbility = true, HandleItem = true,
-        HandlePreshot = true, HandleMidshot = true, HandleWeaponskill = true,
+        'HandleDefault', 'HandlePrecast', 'HandleMidcast', 'HandleAbility', 'HandleItem',
+        'HandlePreshot', 'HandleMidshot', 'HandleWeaponskill',
     }
-    for name, blockWhileEngaged in pairs(handlers) do
+    for _, name in ipairs(handlers) do
         local original = gProfile[name]
         if (type(original) == 'function') then
             gProfile[name] = function(...)
@@ -220,7 +220,7 @@ local function WrapHandlersForWeaponLock()
                     if (resting ~= nil) then resting.Apply(holiday.Build) end
                     holiday.Apply()
                 end
-                gcinclude.KeepWeapons(blockWhileEngaged)
+                gcinclude.KeepWeapons()
             end
         end
     end

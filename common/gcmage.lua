@@ -612,7 +612,7 @@ function gcmage.DoPrecast(sets, fastCastValue, cureCastMeritValue)
             end
 
             if (whmYellow) then
-                if (gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > 0)) then
+                if (gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > gcinclude.WeaponLockTP)) then
                     local weapon = sets['Weapon_Loadout_' .. gcdisplay.GetCycle('Weapon Loadout')]
                     yellow = gFunc.Combine(yellow, weapon)
                 end
@@ -687,7 +687,7 @@ function gcmage.SetupMidcastDelay(sets, fastCastValue, cureCastMeritValue)
                     local hpDownC4 = sets.Cheat_C4HPDown
                     local hpUp = sets.Cheat_HPUp
 
-                    if (player.MainJob ~= 'BLM' and gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > 0)) then
+                    if (player.MainJob ~= 'BLM' and gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > gcinclude.WeaponLockTP)) then
                         local weapon = sets['Weapon_Loadout_' .. gcdisplay.GetCycle('Weapon Loadout')]
                         hpDownC3 = gFunc.Combine(hpDownC3, weapon)
                         hpDownC4 = gFunc.Combine(hpDownC4, weapon)
@@ -738,7 +738,7 @@ function gcmage.SetupMidcastDelay(sets, fastCastValue, cureCastMeritValue)
             end
 
             if (whmYellow) then
-                if (gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > 0)) then
+                if (gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > gcinclude.WeaponLockTP)) then
                     local weapon = sets['Weapon_Loadout_' .. gcdisplay.GetCycle('Weapon Loadout')]
                     yellow = gFunc.Combine(yellow, weapon)
                 end
@@ -864,7 +864,7 @@ end
 
 function gcmage.EquipWeaponLoadout()
     local player = gData.GetPlayer()
-    if (player.MainJob ~= 'BLM' and gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > 0)) then
+    if (player.MainJob ~= 'BLM' and gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > gcinclude.WeaponLockTP)) then
         local loadout = gcdisplay.GetCycle('Weapon Loadout')
         if (loadout ~= 'Unknown') then
             gFunc.EquipSet('Weapon_Loadout_' .. loadout)
@@ -1024,7 +1024,7 @@ function gcmage.SetupInterimEquipSet(sets, isRanged)
     if (gcdisplay.IdleSet == 'Evasion') then interimSet = sets.Evasion end
     if (gcdisplay.IdleSet == 'Override') then interimSet = sets.Override end
 
-    if (player.MainJob ~= 'BLM' and gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > 0)) then
+    if (player.MainJob ~= 'BLM' and gcdisplay.GetCycle('TP') ~= 'Off' and (player.Status == 'Engaged' or player.TP > gcinclude.WeaponLockTP)) then
         interimSet = gFunc.Combine(interimSet, sets['Weapon_Loadout_' .. gcdisplay.GetCycle('Weapon Loadout')])
     end
 

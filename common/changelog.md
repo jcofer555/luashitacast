@@ -728,3 +728,7 @@
 ## v3.3.3
 
 - Resting: HP / MP gear stays off once topped up, until you stand up (stops gear swapping back and forth)
+
+## v3.3.4
+
+- Weapon lock: weapons may now be swapped at 150 TP or less, engaged or not

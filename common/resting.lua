@@ -7,7 +7,7 @@
 -- Once HP or MP tops up, its gear stays off until you stand up, so gear that changes your max
 -- HP / MP can't make it swap back and forth.
 -- Lists are best first: the first item you own, can wear and are high enough level for is used.
--- Main is only used by resting.MP. With the weapon lock on, weapons are never swapped while you have TP.
+-- Main is only used by resting.MP. With the weapon lock on, weapons are not swapped above 150 TP.
 
 local resting = {}
 
