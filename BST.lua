@@ -1193,6 +1193,12 @@ profile.HandleDefault = function()
     for slot, item in pairs(GetLevelWeaponSet(myLevel)) do
         final[slot] = item
     end
+    -- Pebble stays in the ammo slot (Call Beast and Reward still put their broth / pet food on).
+    -- Temperance Axe needs the loadout's Virtue Stone, so it is left alone then.
+    local sub = gData.GetEquipment().Sub
+    if (sub == nil or sub.Name ~= 'Temperance Axe') then
+        final.Ammo = 'Pebble'
+    end
     gFunc.EquipSet(final)
 
     local petAction = gData.GetPetAction()

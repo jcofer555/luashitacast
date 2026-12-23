@@ -732,3 +732,8 @@
 ## v3.3.4
 
 - Weapon lock: weapons may now be swapped at 150 TP or less, engaged or not
+
+## v3.3.5
+
+- /equip of Dream Boots or Dream Mittens (xmacro Sneak / Invisible) is no longer swapped off before it can be used
+- BST: Pebble stays in the ammo slot

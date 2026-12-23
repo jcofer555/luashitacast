@@ -200,6 +200,40 @@ function gcinclude.KeepWeapons()
     end
 end
 
+-- Dream gear hold: when a macro (xmacro Sneak / Invisible) or you /equip Dream Boots or Dream Mittens,
+-- that slot is left alone so no set swaps them off during the 30s equip delay. The hold ends when the
+-- slot is taken off (/equip feet, /equip hands), something else is /equip'd there, or after the hold time.
+-- The same hold covers a broth or pet food you /equip as ammo, so the idle ammo doesn't replace it first.
+local HeldGear = {
+    feet = { slot = 'Feet', seconds = 75, names = { 'dream boots' } },
+    hands = { slot = 'Hands', seconds = 75, names = { 'dream mittens' } },
+    ammo = { slot = 'Ammo', seconds = 5, names = { 'broth', 'pet food', 'pet fd', 'alchemist water' } },
+}
+gcDreamHold = gcDreamHold or {} -- Global so a job change keeps a hold that is running
+
+local function HandleDreamEquip(e)
+    local slot, item = e.command:lower():match('^/equip%s+(%a+)(.*)$')
+    local gear = slot and HeldGear[slot]
+    if (gear == nil) then return end
+    gcDreamHold[gear.slot] = nil
+    for _, name in ipairs(gear.names) do
+        if (item:find(name, 1, true)) then
+            gcDreamHold[gear.slot] = os.clock() + gear.seconds
+        end
+    end
+end
+
+function gcinclude.KeepDreamGear()
+    for slot, untilTime in pairs(gcDreamHold) do
+        if (os.clock() < untilTime) then
+            gFunc.EquipSet({ [slot] = 'ignore' })
+            gFunc.InterimEquipSet({ [slot] = 'ignore' })
+        else
+            gcDreamHold[slot] = nil
+        end
+    end
+end
+
 -- Wraps the job profile's handlers once per load so KeepWeapons runs after each of them
 -- (and the shared /healing, resting and holiday gear after HandleDefault),
 -- for every job, without editing each job file.
@@ -221,6 +255,7 @@ local function WrapHandlersForWeaponLock()
                     holiday.Apply()
                 end
                 gcinclude.KeepWeapons()
+                gcinclude.KeepDreamGear()
             end
         end
     end
@@ -349,6 +384,7 @@ function gcinclude.Unload()
     if (holiday ~= nil) then gcinclude.ClearAlias(holiday.Commands) end
     gcdisplay.Unload()
     ashita.events.unregister('text_in', 'gcinclude_lockstyle_cb')
+    ashita.events.unregister('command', 'gcinclude_dreamgear_cb')
 end
 
 -- Shortcuts such as /dt are handled here instead of with /alias, so nothing is
@@ -373,6 +409,8 @@ function gcinclude.SetAlias(aliasList)
     end
     ashita.events.unregister('command', 'gcinclude_shortcut_cb')
     ashita.events.register('command', 'gcinclude_shortcut_cb', HandleShortcut)
+    ashita.events.unregister('command', 'gcinclude_dreamgear_cb')
+    ashita.events.register('command', 'gcinclude_dreamgear_cb', HandleDreamEquip)
 end
 
 function gcinclude.ClearAlias(aliasList)
