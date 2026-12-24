@@ -737,3 +737,7 @@
 
 - /equip of Dream Boots or Dream Mittens (xmacro Sneak / Invisible) is no longer swapped off before it can be used
 - BST: Pebble stays in the ammo slot
+
+## v3.3.6
+
+- gcdisplay bar moved down to sit just below the addon buttons (positionOnLoad_y)

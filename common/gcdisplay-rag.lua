@@ -1,6 +1,6 @@
 local visibilityOnLoad = true -- Default visibility of the UI element on loading the game / switching jobs.
 local positionOnLoad_x = 0 -- Default X position of the UI element. Ignored while centerOnScreen is true.
-local positionOnLoad_y = 0 -- Default Y position of the UI element on loading the game / switching jobs.
+local positionOnLoad_y = 30 -- Pixels from the top of the screen (30 = just below the row of addon buttons, 0 = very top).
 local centerOnScreen = true -- Keeps the UI element centered horizontally.
 local centerOffset_x = 0 -- Pixels to nudge the centered element right (positive) or left (negative).
 
