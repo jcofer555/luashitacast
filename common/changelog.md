@@ -754,3 +754,7 @@
 ## v3.3.9
 
 - PLD: cures swap in Holy Maul (+1) at 150 TP or less; above that the weapon stays on
+
+## v3.4.0
+
+- PLD: self Cure III / IV use their own weapons again; Main, Sub, Range and Ammo all swap on cures at 150 TP or less and stay on above that

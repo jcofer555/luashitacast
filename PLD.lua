@@ -2,7 +2,7 @@
 local profile = {}
 
 local fastCastValue = 0.07 -- 7% from gear listed in Precast set
-local use_cure_set = true -- false = don't wear the Cure set (or the Cheat_C3/C4 self-cure sets) when casting cures. The Cure set's Main is only used at 150 TP or less.
+local use_cure_set = true -- false = don't wear the Cure set (or the Cheat_C3/C4 self-cure sets) when casting cures. Their weapons are only used at 150 TP or less.
 local snapShotValue = 0.00 -- 0% from gear listed in Preshot set
 
 -- The following is provided as a convenient saved setting over using the /sethp command. HP will fluctuate with SJ and usage of the command for this is required.
@@ -1992,10 +1992,13 @@ profile.HandleDefault = function()
     gFunc.EquipSet(gcinclude.BuildLockableSet(gData.GetEquipment()))
 end
 
--- Changing Main, Sub or Range resets TP to 0, so cures only ever change Main, and only at 150 TP or
--- less (weapon_lock_tp in gcinclude-rag.lua). The self-cure sets below are
--- force-equipped on a delay, which the weapon lock in gcinclude can't stop, so their weapon slots are
--- left out here (Ammo too: it is only there to go with the Range item).
+-- Cures swap Main, Sub, Range and Ammo like the rest of the gear at 150 TP or less (weapon_lock_tp in
+-- gcinclude-rag.lua). Above that all four stay on, since changing weapons resets TP to 0. The self-cure
+-- sets are force-equipped on a delay, which the weapon lock in gcinclude can't stop, so they are checked here.
+local function KeepCureWeapons()
+    return gcWeaponLock and gData.GetPlayer().TP > gcinclude.WeaponLockTP
+end
+
 local function WithoutWeapons(set)
     local out = {}
     for slot, item in pairs(set) do
@@ -2023,13 +2026,19 @@ profile.HandlePrecast = function()
 
     local function delayCheat()
         if (use_cure_set and target.Name == me) then
+            local down, up
             if (action.Name == 'Cure III') then
-                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C3HPDown))
-                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C3HPUp))
+                down, up = sets.Cheat_C3HPDown, sets.Cheat_C3HPUp
             elseif (action.Name == 'Cure IV') then
-                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C4HPDown))
-                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C4HPUp))
+                down, up = sets.Cheat_C4HPDown, sets.Cheat_C4HPUp
+            else
+                return
             end
+            if (KeepCureWeapons()) then
+                down, up = WithoutWeapons(down), WithoutWeapons(up)
+            end
+            gFunc.ForceEquipSet(down)
+            gFunc.ForceEquipSet(up)
         end
     end
 
@@ -2060,20 +2069,18 @@ profile.HandleMidcast = function()
 
         if (use_cure_set and target.Name == me) then
             if (action.Name == 'Cure III') then
-                gFunc.EquipSet(WithoutWeapons(sets.Cheat_C3HPUp))
+                gFunc.EquipSet(sets.Cheat_C3HPUp)
             elseif (action.Name == 'Cure IV') then
-                gFunc.EquipSet(WithoutWeapons(sets.Cheat_C4HPUp))
+                gFunc.EquipSet(sets.Cheat_C4HPUp)
             end
         end
 
-        -- Last, so it also cancels weapons from the Haste, Hate and SIRD / DT sets. The Cure set's Main
-        -- (Holy Maul) goes on when there is little TP to lose.
-        local cureMain = 'ignore'
-        if (use_cure_set and sets.Cure.Main and gData.GetPlayer().TP <= gcinclude.WeaponLockTP) then
-            cureMain = sets.Cure.Main
+        -- Last, so it also cancels weapons from the Haste, Hate, Cure and SIRD / DT sets.
+        if (KeepCureWeapons()) then
+            local keep = { Main = 'ignore', Sub = 'ignore', Range = 'ignore', Ammo = 'ignore' }
+            gFunc.EquipSet(keep)
+            gFunc.InterimEquipSet(keep)
         end
-        gFunc.EquipSet({ Main = cureMain, Sub = 'ignore', Range = 'ignore' })
-        gFunc.InterimEquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
     elseif (action.Skill == 'Divine Magic') then
         if (action.Name == 'Flash') then
             gFunc.EquipSet(sets.Hate)
