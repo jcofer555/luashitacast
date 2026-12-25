@@ -2,6 +2,7 @@
 local profile = {}
 
 local fastCastValue = 0.07 -- 7% from gear listed in Precast set
+local use_cure_set = false -- true = wear the Cure set (and the Cheat_C3/C4 self-cure sets) when casting cures
 local snapShotValue = 0.00 -- 0% from gear listed in Preshot set
 
 -- The following is provided as a convenient saved setting over using the /sethp command. HP will fluctuate with SJ and usage of the command for this is required.
@@ -2006,7 +2007,7 @@ profile.HandlePrecast = function()
     end
 
     local function delayCheat()
-        if (target.Name == me) then
+        if (use_cure_set and target.Name == me) then
             if (action.Name == 'Cure III') then
                 gFunc.ForceEquipSet(sets.Cheat_C3HPDown)
                 gFunc.ForceEquipSet(sets.Cheat_C3HPUp)
@@ -2038,9 +2039,11 @@ profile.HandleMidcast = function()
 
     if (action.Skill == 'Healing Magic') then
         gFunc.EquipSet(sets.Hate)
-        gFunc.EquipSet(sets.Cure)
+        if (use_cure_set) then
+            gFunc.EquipSet(sets.Cure)
+        end
 
-        if (target.Name == me) then
+        if (use_cure_set and target.Name == me) then
             if (action.Name == 'Cure III') then
                 gFunc.EquipSet(sets.Cheat_C3HPUp)
             elseif (action.Name == 'Cure IV') then

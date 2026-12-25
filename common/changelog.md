@@ -741,3 +741,7 @@
 ## v3.3.6
 
 - gcdisplay bar moved down to sit just below the addon buttons (positionOnLoad_y)
+
+## v3.3.7
+
+- PLD: Cure set and Cure III / IV self-cure sets turned off (use_cure_set in PLD.lua)
