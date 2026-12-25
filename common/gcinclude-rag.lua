@@ -234,6 +234,43 @@ function gcinclude.KeepDreamGear()
     end
 end
 
+-- Re-check after you change gear by hand. LuAshitacast only checks your gear when the game sends a
+-- packet, so while standing still the last item you changed stayed on until you changed another one.
+-- After an equip you make yourself (menu, /equip, /equipset), the idle/engaged gear is checked again at
+-- these times (seconds after the last change). It never runs on its own.
+local recheck_delays = { 0.7, 1.5, 3.0 }
+local recheckFrom, recheckNext = nil, 1
+
+local function RecheckPacketOut(e)
+    if (not e.injected and (e.id == 0x50 or e.id == 0x51)) then
+        recheckFrom, recheckNext = os.clock(), 1
+    end
+end
+
+local function RecheckPresent()
+    if (recheckFrom == nil or os.clock() < recheckFrom + recheck_delays[recheckNext]) then return end
+    if (gState == nil) then return end
+    if (gState.PlayerAction ~= nil) then -- casting or using something: start counting again when it's done
+        recheckFrom, recheckNext = os.clock(), 1
+        return
+    end
+    recheckNext = recheckNext + 1
+    if (recheck_delays[recheckNext] == nil) then recheckFrom = nil end
+    gState.HandleEquipEvent('HandleDefault', 'auto')
+end
+
+local function StopRecheck()
+    recheckFrom = nil
+    ashita.events.unregister('packet_out', 'gcinclude_recheck_packet_cb')
+    ashita.events.unregister('d3d_present', 'gcinclude_recheck_present_cb')
+end
+
+local function StartRecheck()
+    StopRecheck()
+    ashita.events.register('packet_out', 'gcinclude_recheck_packet_cb', RecheckPacketOut)
+    ashita.events.register('d3d_present', 'gcinclude_recheck_present_cb', RecheckPresent)
+end
+
 -- Wraps the job profile's handlers once per load so KeepWeapons runs after each of them
 -- (and the shared /healing, resting and holiday gear after HandleDefault),
 -- for every job, without editing each job file.
@@ -268,6 +305,7 @@ function gcinclude.Load(version)
     gcinclude.SetAlias(Overrides)
     gcinclude.SetAlias(Commands)
     if (holiday ~= nil) then gcinclude.SetAlias(holiday.Commands) end
+    StartRecheck()
 
     gcdisplay.CreateToggle('Kite', false)
     gcdisplay.CreateToggle('Lock', false)
@@ -385,6 +423,7 @@ function gcinclude.Unload()
     gcdisplay.Unload()
     ashita.events.unregister('text_in', 'gcinclude_lockstyle_cb')
     ashita.events.unregister('command', 'gcinclude_dreamgear_cb')
+    StopRecheck()
 end
 
 -- Shortcuts such as /dt are handled here instead of with /alias, so nothing is

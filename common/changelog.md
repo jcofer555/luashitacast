@@ -758,3 +758,7 @@
 ## v3.4.0
 
 - PLD: self Cure III / IV use their own weapons again; Main, Sub, Range and Ammo all swap on cures at 150 TP or less and stay on above that
+
+## v3.4.1
+
+- Gear you change by hand is now put back even if it was the last thing you changed (all jobs)
