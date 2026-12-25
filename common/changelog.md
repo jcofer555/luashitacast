@@ -745,3 +745,8 @@
 ## v3.3.7
 
 - PLD: Cure set and Cure III / IV self-cure sets turned off (use_cure_set in PLD.lua)
+
+## v3.3.8
+
+- PLD: Cure sets are back on, but cures never change Main, Sub or Range (keeps TP)
+- PLD: the self-cure HP sets no longer get around the weapon lock

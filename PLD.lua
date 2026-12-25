@@ -2,7 +2,7 @@
 local profile = {}
 
 local fastCastValue = 0.07 -- 7% from gear listed in Precast set
-local use_cure_set = false -- true = wear the Cure set (and the Cheat_C3/C4 self-cure sets) when casting cures
+local use_cure_set = true -- false = don't wear the Cure set (or the Cheat_C3/C4 self-cure sets) when casting cures. Weapons are never swapped for cures either way.
 local snapShotValue = 0.00 -- 0% from gear listed in Preshot set
 
 -- The following is provided as a convenient saved setting over using the /sethp command. HP will fluctuate with SJ and usage of the command for this is required.
@@ -1991,6 +1991,19 @@ profile.HandleDefault = function()
     gFunc.EquipSet(gcinclude.BuildLockableSet(gData.GetEquipment()))
 end
 
+-- Cures never change Main, Sub or Range, because that resets TP to 0. The self-cure sets below are
+-- force-equipped on a delay, which the weapon lock in gcinclude can't stop, so their weapon slots are
+-- left out here (Ammo too: it is only there to go with the Range item).
+local function WithoutWeapons(set)
+    local out = {}
+    for slot, item in pairs(set) do
+        if (slot ~= 'Main' and slot ~= 'Sub' and slot ~= 'Range' and slot ~= 'Ammo') then
+            out[slot] = item
+        end
+    end
+    return out
+end
+
 profile.HandlePrecast = function()
     RefreshTierSets()
     local player = gData.GetPlayer()
@@ -2009,11 +2022,11 @@ profile.HandlePrecast = function()
     local function delayCheat()
         if (use_cure_set and target.Name == me) then
             if (action.Name == 'Cure III') then
-                gFunc.ForceEquipSet(sets.Cheat_C3HPDown)
-                gFunc.ForceEquipSet(sets.Cheat_C3HPUp)
+                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C3HPDown))
+                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C3HPUp))
             elseif (action.Name == 'Cure IV') then
-                gFunc.ForceEquipSet(sets.Cheat_C4HPDown)
-                gFunc.ForceEquipSet(sets.Cheat_C4HPUp)
+                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C4HPDown))
+                gFunc.ForceEquipSet(WithoutWeapons(sets.Cheat_C4HPUp))
             end
         end
     end
@@ -2045,11 +2058,15 @@ profile.HandleMidcast = function()
 
         if (use_cure_set and target.Name == me) then
             if (action.Name == 'Cure III') then
-                gFunc.EquipSet(sets.Cheat_C3HPUp)
+                gFunc.EquipSet(WithoutWeapons(sets.Cheat_C3HPUp))
             elseif (action.Name == 'Cure IV') then
-                gFunc.EquipSet(sets.Cheat_C4HPUp)
+                gFunc.EquipSet(WithoutWeapons(sets.Cheat_C4HPUp))
             end
         end
+
+        -- Last, so it also cancels weapons from the Haste, Hate, Cure and SIRD / DT sets, at any TP.
+        gFunc.EquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
+        gFunc.InterimEquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
     elseif (action.Skill == 'Divine Magic') then
         if (action.Name == 'Flash') then
             gFunc.EquipSet(sets.Hate)
