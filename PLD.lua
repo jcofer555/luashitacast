@@ -2,7 +2,7 @@
 local profile = {}
 
 local fastCastValue = 0.07 -- 7% from gear listed in Precast set
-local use_cure_set = true -- false = don't wear the Cure set (or the Cheat_C3/C4 self-cure sets) when casting cures. Weapons are never swapped for cures either way.
+local use_cure_set = true -- false = don't wear the Cure set (or the Cheat_C3/C4 self-cure sets) when casting cures. The Cure set's Main is only used at 150 TP or less.
 local snapShotValue = 0.00 -- 0% from gear listed in Preshot set
 
 -- The following is provided as a convenient saved setting over using the /sethp command. HP will fluctuate with SJ and usage of the command for this is required.
@@ -927,8 +927,9 @@ local sets = {
         },
     },
     Cure = { -- 1349
-        Main = {
-            { Name = 'Holy Maul +1', Level = 1 },
+        Main = { -- Only swapped in at 150 TP or less (see HandleMidcast)
+            { Name = 'Holy Maul +1', Level = 38 },
+            { Name = 'Holy Maul', Level = 38 },
         },
         Ring1 = {
             { Name = 'Solace Ring +1', Level = 1 },
@@ -1991,7 +1992,8 @@ profile.HandleDefault = function()
     gFunc.EquipSet(gcinclude.BuildLockableSet(gData.GetEquipment()))
 end
 
--- Cures never change Main, Sub or Range, because that resets TP to 0. The self-cure sets below are
+-- Changing Main, Sub or Range resets TP to 0, so cures only ever change Main, and only at 150 TP or
+-- less (weapon_lock_tp in gcinclude-rag.lua). The self-cure sets below are
 -- force-equipped on a delay, which the weapon lock in gcinclude can't stop, so their weapon slots are
 -- left out here (Ammo too: it is only there to go with the Range item).
 local function WithoutWeapons(set)
@@ -2064,8 +2066,13 @@ profile.HandleMidcast = function()
             end
         end
 
-        -- Last, so it also cancels weapons from the Haste, Hate, Cure and SIRD / DT sets, at any TP.
-        gFunc.EquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
+        -- Last, so it also cancels weapons from the Haste, Hate and SIRD / DT sets. The Cure set's Main
+        -- (Holy Maul) goes on when there is little TP to lose.
+        local cureMain = 'ignore'
+        if (use_cure_set and sets.Cure.Main and gData.GetPlayer().TP <= gcinclude.WeaponLockTP) then
+            cureMain = sets.Cure.Main
+        end
+        gFunc.EquipSet({ Main = cureMain, Sub = 'ignore', Range = 'ignore' })
         gFunc.InterimEquipSet({ Main = 'ignore', Sub = 'ignore', Range = 'ignore' })
     elseif (action.Skill == 'Divine Magic') then
         if (action.Name == 'Flash') then

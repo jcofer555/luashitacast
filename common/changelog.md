@@ -750,3 +750,7 @@
 
 - PLD: Cure sets are back on, but cures never change Main, Sub or Range (keeps TP)
 - PLD: the self-cure HP sets no longer get around the weapon lock
+
+## v3.3.9
+
+- PLD: cures swap in Holy Maul (+1) at 150 TP or less; above that the weapon stays on
