@@ -30,7 +30,7 @@ TIERED SETS (read this once)
 Every gear slot in every set below is a LIST of entries instead of a single item:
 
     Head = {
-        { Name = 'Evoker\'s Horn +1', Level = 60 },
+        { Name = 'Evk. Horn +1', Level = 60 },
         { Name = 'Evoker\'s Horn',    Level = 60 },
     },
 

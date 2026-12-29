@@ -244,11 +244,11 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -261,7 +261,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 1 },
@@ -678,7 +678,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Drn. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Drn. Leggings', Level = 1, Priority = 60 },
+            { Name = 'Dragon Leggings', Level = 1, Priority = 60 },
         },
     },
 
@@ -726,7 +726,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     WS_HighAcc = {
@@ -751,7 +751,7 @@ local sets = {
     WS_SharkBite = {
         Feet = {
             { Name = 'Drn. Leggings +1', Level = 1 },
-            { Name = 'Drn. Leggings', Level = 1 },
+            { Name = 'Dragon Leggings', Level = 1 },
         },
     },
     WS_MercyStroke = {
@@ -812,7 +812,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     WS_SA_SharkBite = {
@@ -821,7 +821,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Drn. Leggings +1', Level = 1 },
-            { Name = 'Drn. Leggings', Level = 1 },
+            { Name = 'Dragon Leggings', Level = 1 },
         },
     },
     WS_SA_MercyStroke = {
@@ -854,7 +854,7 @@ local sets = {
     WS_TA = {
         Feet = {
             { Name = 'Drn. Leggings +1', Level = 1 },
-            { Name = 'Drn. Leggings', Level = 1 },
+            { Name = 'Dragon Leggings', Level = 1 },
         },
     },
     WS_TA_SharkBite = {
@@ -938,7 +938,7 @@ local sets = {
             { Name = 'Assassin\'s Cape', Level = 70 },
         },
         Waist = {
-            { Name = 'Ryl.Kgt. Belt +1', Level = 1 },
+            { Name = 'R.K. Belt +1', Level = 1 },
             { Name = 'Ryl.Kgt. Belt', Level = 1 },
         },
         Legs = {
@@ -949,19 +949,19 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
 
     Flee = {
         Feet = {
-            { Name = 'Rogue\'s Poulaines +1', Level = 74 },
+            { Name = 'Rog. Poulaines +1', Level = 74 },
             { Name = 'Rogue\'s Poulaines', Level = 60 },
         },
     },
     Hide = {
         Body = {
-            { Name = 'Rogue\'s Vest +1', Level = 74, Priority = 60 },
+            { Name = 'Rog. Vest +1', Level = 74, Priority = 60 },
             { Name = 'Rogue\'s Vest', Level = 58, Priority = 60 },
         },
     },
@@ -1076,7 +1076,7 @@ local sets = {
             { Name = 'Asn. Culottes', Level = 74, Priority = 60 },
         },
         Feet = {
-            { Name = 'Rogue\'s Poulaines +1', Level = 74, Priority = 60 },
+            { Name = 'Rog. Poulaines +1', Level = 74, Priority = 60 },
             { Name = 'Rogue\'s Poulaines', Level = 60, Priority = 60 },
         },
     },
@@ -1159,7 +1159,7 @@ local sets = {
             { Name = 'Fed. Army Mantle', Level = 1, Priority = 50 },
         },
         Waist = {
-            { Name = 'Ryl.Kgt. Belt +1', Level = 1 },
+            { Name = 'R.K. Belt +1', Level = 1 },
             { Name = 'Ryl.Kgt. Belt', Level = 1 },
         },
         Feet = {
@@ -1265,7 +1265,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     LockSet2 = {},

@@ -27,7 +27,7 @@ TIERED SETS (read this once)
 Every gear slot in every set below is a LIST of entries instead of a single item:
 
     Head = {
-        { Name = 'Healer\'s Cap +1', Level = 74 },
+        { Name = 'Hlr. Cap +1', Level = 74 },
         { Name = 'Healer\'s Cap',    Level = 54 },
     },
 
@@ -362,7 +362,7 @@ local sets = {
             { Name = 'Lauan Shield', Level = 1 },
         },
         Head = {
-            { Name = 'Healer\'s Cap +1', Level = 74 },
+            { Name = 'Hlr. Cap +1', Level = 74 },
             { Name = 'Healer\'s Cap', Level = 54 },
             { Name = 'Electrum Hairpin', Level = 40 },
             { Name = 'Seer\'s Crown +1', Level = 29 },
@@ -427,7 +427,6 @@ local sets = {
             { Name = 'Friar\'s Rope', Level = 14 },
         },
         Legs = {
-            { Name = 'Healer\'s Pantaln. +1', Level = 74 },
             { Name = 'Hlr. Pantaln. +1', Level = 74 },
             { Name = 'Healer\'s Pantaln.', Level = 56 },
             { Name = 'Seer\'s Slacks +1', Level = 29 },

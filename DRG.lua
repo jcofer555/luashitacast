@@ -87,7 +87,7 @@ local sets = {
         Main = {
             { Name = 'Cermet Lance +1', Level = 66 },
             { Name = 'Cermet Lance', Level = 66 },
-            { Name = 'Darksteel Lance +1', Level = 58 },
+            { Name = 'Dst. Lance +1', Level = 58 },
             { Name = 'Darksteel Lance', Level = 58 },
             { Name = 'Holy Lance +1', Level = 53 },
             { Name = 'Holy Lance', Level = 53 },
@@ -220,11 +220,11 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring2 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -258,11 +258,11 @@ local sets = {
         },
         Body = {
             { Name = 'Cor. Scale Mail +1', Level = 1 },
-            { Name = 'Cor. Scale Mail', Level = 1 },
+            { Name = 'Coral Scale Mail', Level = 1 },
         },
         Hands = {
             { Name = 'Gavial Fng.Gnt. +1', Level = 1 },
-            { Name = 'Gavial Fng.Gnt.', Level = 1 },
+            { Name = 'Gavial Fng. Gnt.', Level = 1 },
         },
         Ring1 = {
             { Name = 'Shadow Ring', Level = 1 },
@@ -523,7 +523,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     WS_HighAcc = {
@@ -597,7 +597,7 @@ local sets = {
     },
     HealingBreath_SteadyWing_SpiritLink = {
         Head = {
-            { Name = 'Wyrm Armet +1', Level = 1, Priority = 60 },
+            { Name = 'Wym. Armet +1', Level = 1, Priority = 60 },
             { Name = 'Wyrm Armet', Level = 1, Priority = 60 },
         },
         Body = {
@@ -744,7 +744,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     HighJump_Accuracy = {

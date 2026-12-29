@@ -24,7 +24,7 @@ TIERED SETS (read this once)
 Every gear slot in every set below is now a LIST of entries instead of a single item:
 
     Head = {
-        { Name = 'Monster Helm +1', Level = 75 },
+        { Name = 'Mst. Helm +1', Level = 75 },
         { Name = 'Monster Helm',    Level = 71 },
     },
 
@@ -141,7 +141,7 @@ local sets = {
         Body = {
             { Name = 'Haubergeon +1', Level = 59 },
             { Name = 'Haubergeon', Level = 59 },
-            { Name = 'Scorpion Harness +1', Level = 57 },
+            { Name = 'Scp. Harness +1', Level = 57 },
             { Name = 'Scorpion Harness', Level = 57 },
             { Name = 'Ryl.Sqr. Chainmail', Level = 40 },
             { Name = 'Mrc.Cpt. Doublet', Level = 30 },
@@ -216,11 +216,11 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 50 },
-            { Name = 'Dst. Harness', Level = 50 },
+            { Name = 'Darksteel Harness', Level = 50 },
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 50 },
-            { Name = 'Dst. Mittens', Level = 50 },
+            { Name = 'Darksteel Mittens', Level = 50 },
         },
         Ring1 = {
             { Name = 'Jelly Ring', Level = 50 },
@@ -233,7 +233,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 50 },
-            { Name = 'Dst. Subligar', Level = 50 },
+            { Name = 'Darksteel Subligar', Level = 50 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 50 },
@@ -257,7 +257,7 @@ local sets = {
         },
         Body = {
             { Name = 'Cor. Scale Mail +1', Level = 50 },
-            { Name = 'Cor. Scale Mail', Level = 50 },
+            { Name = 'Coral Scale Mail', Level = 50 },
         },
         Hands = {
             { Name = 'Coral Fng. Gnt. +1', Level = 50 },
@@ -323,11 +323,11 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 50 },
-            { Name = 'Dst. Harness', Level = 50 },
+            { Name = 'Darksteel Harness', Level = 50 },
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 50 },
-            { Name = 'Dst. Mittens', Level = 50 },
+            { Name = 'Darksteel Mittens', Level = 50 },
         },
         Ring1 = {
             { Name = 'Shadow Ring', Level = 50 },
@@ -343,7 +343,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 50 },
-            { Name = 'Dst. Subligar', Level = 50 },
+            { Name = 'Darksteel Subligar', Level = 50 },
         },
         Feet = { -- 5
             { Name = 'Mountain Gaiters', Level = 50 },
@@ -553,16 +553,16 @@ local sets = {
             { Name = 'Alkyoneus\'s Brc.', Level = 50 },
         },
         Legs = { -- BST artifact: Beast Trousers (+1 = level 74).
-            { Name = 'Beast Trousers +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Trousers +1', Level = 74, Priority = 60 },
             { Name = 'Beast Trousers', Level = 60, Priority = 60 },
         },
     },
 
     Charm = {
         Head = { -- relic Monster Helm (+1 L75) > artifact Beast Helm (+1 L74)
-            { Name = 'Monster Helm +1', Level = 75, Priority = 70 },
+            { Name = 'Mst. Helm +1', Level = 75, Priority = 70 },
             { Name = 'Monster Helm', Level = 71, Priority = 70 },
-            { Name = 'Beast Helm +1', Level = 74, Priority = 70 },
+            { Name = 'Bst. Helm +1', Level = 74, Priority = 70 },
             { Name = 'Beast Helm', Level = 56, Priority = 70 },
         },
         Neck = {
@@ -577,15 +577,15 @@ local sets = {
             { Name = 'Melody Earring', Level = 50 },
         },
         Body = { -- relic Monster Jackcoat > artifact Beast Jackcoat
-            { Name = 'Monster Jackcoat +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Jackcoat +1', Level = 75, Priority = 60 },
             { Name = 'Monster Jackcoat', Level = 72, Priority = 60 },
-            { Name = 'Beast Jackcoat +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Jackcoat +1', Level = 74, Priority = 60 },
             { Name = 'Beast Jackcoat', Level = 58, Priority = 60 },
         },
         Hands = { -- relic Monster Gloves > artifact Beast Gloves
-            { Name = 'Monster Gloves +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Gloves +1', Level = 75, Priority = 60 },
             { Name = 'Monster Gloves', Level = 75, Priority = 60 },
-            { Name = 'Beast Gloves +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Gloves +1', Level = 74, Priority = 60 },
             { Name = 'Beast Gloves', Level = 54, Priority = 60 },
         },
         Ring1 = {
@@ -598,25 +598,25 @@ local sets = {
         },
         Waist = { -- relic Monster Belt (L70, CHR+6) first, then the Royal Knight's Belt
             { Name = 'Monster Belt', Level = 70 },
-            { Name = 'Ryl.Kgt. Belt +1', Level = 50 },
+            { Name = 'R.K. Belt +1', Level = 50 },
             { Name = 'Ryl.Kgt. Belt', Level = 50 },
         },
         Legs = { -- artifact Beast Trousers have Charm+6, relic Monster Trousers only Charm+2, so artifact goes first here
-            { Name = 'Beast Trousers +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Trousers +1', Level = 74, Priority = 60 },
             { Name = 'Beast Trousers', Level = 60, Priority = 60 },
-            { Name = 'Monster Trousers +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Trousers +1', Level = 75, Priority = 60 },
             { Name = 'Monster Trousers', Level = 73, Priority = 60 },
         },
         Feet = { -- relic Monster Gaiters > artifact Beast Gaiters
-            { Name = 'Monster Gaiters +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Gaiters +1', Level = 75, Priority = 60 },
             { Name = 'Monster Gaiters', Level = 74, Priority = 60 },
-            { Name = 'Beast Gaiters +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Gaiters +1', Level = 74, Priority = 60 },
             { Name = 'Beast Gaiters', Level = 52, Priority = 60 },
         },
     },
     Reward = {
         Head = {
-            { Name = 'Brave\'s Warbonnet', Level = 50, Priority = 50 },
+            { Name = 'Brv. Warbonnet', Level = 50, Priority = 50 },
             { Name = 'Bison Warbonnet', Level = 50, Priority = 50 },
         },
         Neck = {
@@ -641,7 +641,7 @@ local sets = {
             { Name = 'Aqua Ring', Level = 50 },
         },
         Ring2 = {
-            { Name = 'Communion Ring +1', Level = 50 },
+            { Name = 'Cmn. Ring +1', Level = 50 },
             { Name = 'Communion Ring', Level = 50 },
         },
         Back = {
@@ -649,32 +649,32 @@ local sets = {
         },
         Waist = { -- relic Monster Belt (L70, CHR+6) first, then the Royal Knight's Belt
             { Name = 'Monster Belt', Level = 70 },
-            { Name = 'Ryl.Kgt. Belt +1', Level = 50 },
+            { Name = 'R.K. Belt +1', Level = 50 },
             { Name = 'Ryl.Kgt. Belt', Level = 50 },
         },
         Legs = {
             { Name = 'Magic Cuisses', Level = 50 },
         },
         Feet = { -- relic Monster Gaiters (Reward effect II) > artifact Beast Gaiters (Reward effect)
-            { Name = 'Monster Gaiters +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Gaiters +1', Level = 75, Priority = 60 },
             { Name = 'Monster Gaiters', Level = 74, Priority = 60 },
-            { Name = 'Beast Gaiters +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Gaiters +1', Level = 74, Priority = 60 },
             { Name = 'Beast Gaiters', Level = 52, Priority = 60 },
         },
     },
     Reward_Status_1 = { -- Paralyze, Poison, Blind
         Body = { -- Beast Jackcoat (artifact) removes Paralyze/Poison/Blind, so artifact first
-            { Name = 'Beast Jackcoat +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Jackcoat +1', Level = 74, Priority = 60 },
             { Name = 'Beast Jackcoat', Level = 58, Priority = 60 },
-            { Name = 'Monster Jackcoat +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Jackcoat +1', Level = 75, Priority = 60 },
             { Name = 'Monster Jackcoat', Level = 72, Priority = 60 },
         },
     },
     Reward_Status_2 = { -- Weight, Slow, Silence
         Body = { -- Monster Jackcoat (relic, Reward II) removes Weight/Slow/Silence, so relic first
-            { Name = 'Monster Jackcoat +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Jackcoat +1', Level = 75, Priority = 60 },
             { Name = 'Monster Jackcoat', Level = 72, Priority = 60 },
-            { Name = 'Beast Jackcoat +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Jackcoat +1', Level = 74, Priority = 60 },
             { Name = 'Beast Jackcoat', Level = 58, Priority = 60 },
         },
     },
@@ -691,7 +691,7 @@ local sets = {
     },
     Ready_Magic = {
         Head = { -- artifact Beast Helm (+1 = level 74)
-            { Name = 'Beast Helm +1', Level = 74, Priority = 60 },
+            { Name = 'Bst. Helm +1', Level = 74, Priority = 60 },
             { Name = 'Beast Helm', Level = 56, Priority = 60 },
         },
         Body = {
@@ -703,7 +703,7 @@ local sets = {
     },
     Call_Beast = {
         Hands = { -- relic Monster Gloves (+1 = level 75)
-            { Name = 'Monster Gloves +1', Level = 75, Priority = 60 },
+            { Name = 'Mst. Gloves +1', Level = 75, Priority = 60 },
             { Name = 'Monster Gloves', Level = 75, Priority = 60 },
         },
     },
@@ -873,6 +873,13 @@ local function CanUseInSub(name)
     return gData.GetPlayer().SubJob == 'NIN'
 end
 
+-- Whether your main job can wear the item (job bit mask from the game data).
+local function JobCanWear(resource)
+    if (resource == nil or resource.Jobs == nil) then return true end
+    local job = AshitaCore:GetMemoryManager():GetPlayer():GetMainJob()
+    return bit.band(resource.Jobs, bit.lshift(1, job)) ~= 0
+end
+
 -- skipWeaponsAtLevel: true only for Idle_Priority (see weapon_override_below_level).
 local function BuildLevelSet(priority, level, skipWeaponsAtLevel)
     local out, used = {}, {}
@@ -900,8 +907,11 @@ local function BuildLevelSet(priority, level, skipWeaponsAtLevel)
             end
 
             for _, e in ipairs(ordered) do
-                if (e.Level <= level) then
-                    local placeholder = PlaceholderNames[string.lower(e.Name)]
+                local placeholder = PlaceholderNames[string.lower(e.Name)]
+                -- Level is the threshold from the list; the item's real equip level is checked too.
+                local resource = (not placeholder) and GetResource(e.Name) or nil
+                local levelOK = (e.Level <= level) and (resource == nil or (resource.Level <= level and JobCanWear(resource)))
+                if (levelOK) then
                     local owned = CountOwned(e.Name)
                     if (placeholder or (owned > (used[e.Name] or 0) and (slot ~= 'Sub' or CanUseInSub(e.Name)))) then
                         if (not placeholder) then used[e.Name] = (used[e.Name] or 0) + 1 end

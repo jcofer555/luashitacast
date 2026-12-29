@@ -22,7 +22,7 @@ TIERED SETS (read this once)
 Every gear slot in every set below is a LIST of entries instead of a single item:
 
     Head = {
-        { Name = 'Ninja Hatsuburi +1', Level = 74 },
+        { Name = 'Nin. Hatsuburi +1', Level = 74 },
         { Name = 'Ninja Hatsuburi',    Level = 56 },
     },
 
@@ -271,7 +271,6 @@ local sets = {
             { Name = 'Beetle Mask', Level = 21 },
             { Name = 'Bone Mask +1', Level = 16 },
             { Name = 'Bone Mask', Level = 16 },
-            { Name = 'Cmp. Eye Circlet', Level = 9 },
             { Name = 'Ryl.Ftm. Bandana', Level = 10 },
         },
         Neck = {
@@ -394,7 +393,7 @@ local sets = {
             { Name = 'displaced', Level = 1 },
         },
         Head = {
-            { Name = 'Arhat\'s Jinpachi +1', Level = 1 },
+            { Name = 'Arh. Jinpachi +1', Level = 1 },
             { Name = 'Arhat\'s Jinpachi', Level = 1 },
         },
         Body = {
@@ -403,7 +402,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -416,7 +415,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Ninja Kyahan +1', Level = 74, Priority = 60 },
@@ -442,7 +441,7 @@ local sets = {
             { Name = 'Phtm. Tathlum', Level = 1 },
         },
         Head = {
-            { Name = 'Arhat\'s Jinpachi +1', Level = 1 },
+            { Name = 'Arh. Jinpachi +1', Level = 1 },
             { Name = 'Arhat\'s Jinpachi', Level = 1 },
         },
         Neck = {
@@ -461,7 +460,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Shadow Ring', Level = 1 },
@@ -477,7 +476,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 1 },
@@ -563,7 +562,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Hailst. Tekko +1', Level = 1 },
-            { Name = 'Hailst. Tekko', Level = 1 },
+            { Name = 'Hailstorm Tekko', Level = 1 },
         },
         Ring1 = {
             { Name = 'Omniscient Ring', Level = 1 },
@@ -786,11 +785,11 @@ local sets = {
         },
         Body = {
             { Name = 'Scp. Harness +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Harness', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Harness', Level = 1, Priority = 60 },
         },
         Hands = {
             { Name = 'Scp. Mittens +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Mittens', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Mittens', Level = 1, Priority = 60 },
         },
         Ring1 = {
             { Name = 'Communion Ring', Level = 1 },
@@ -807,11 +806,11 @@ local sets = {
         },
         Legs = {
             { Name = 'Scp. Subligar +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Subligar', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Subligar', Level = 1, Priority = 60 },
         },
         Feet = {
             { Name = 'Scp. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Leggings', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Leggings', Level = 1, Priority = 60 },
         },
     },
     Evasion = {
@@ -847,7 +846,7 @@ local sets = {
         },
         Body = {
             { Name = 'Scp. Harness +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Harness', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Harness', Level = 1, Priority = 60 },
         },
         Hands = {
             { Name = 'Rasetsu Tekko +1', Level = 1 },
@@ -938,7 +937,7 @@ local sets = {
             { Name = 'Yasha Hakama', Level = 1, Priority = 60 },
         },
         Feet = {
-            { Name = 'Yasha Sune-Ate +1', Level = 1, Priority = 60 },
+            { Name = 'Ysh. Sune-Ate +1', Level = 1, Priority = 60 },
             { Name = 'Yasha Sune-Ate', Level = 1, Priority = 60 },
         },
     },
@@ -1017,7 +1016,7 @@ local sets = {
             { Name = 'Yasha Hakama', Level = 1, Priority = 60 },
         },
         Feet = {
-            { Name = 'Yasha Sune-Ate +1', Level = 1, Priority = 60 },
+            { Name = 'Ysh. Sune-Ate +1', Level = 1, Priority = 60 },
             { Name = 'Yasha Sune-Ate', Level = 1, Priority = 60 },
         },
     },
@@ -1042,7 +1041,7 @@ local sets = {
             { Name = 'Tiphia Sting', Level = 1, Priority = -20 },
         },
         Head = {
-            { Name = 'Arhat\'s Jinpachi +1', Level = 1 },
+            { Name = 'Arh. Jinpachi +1', Level = 1 },
             { Name = 'Arhat\'s Jinpachi', Level = 1 },
         },
         Neck = {
@@ -1061,7 +1060,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Shadow Ring', Level = 1 },
@@ -1077,11 +1076,11 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Shr. Sune-Ate +1', Level = 1, Priority = -20 },
-            { Name = 'Shr. Sune-Ate', Level = 1, Priority = -20 },
+            { Name = 'Shura Sune-Ate', Level = 1, Priority = -20 },
         },
     },
     Cheat_C3HPUp = {
@@ -1135,7 +1134,7 @@ local sets = {
             { Name = 'Yasha Hakama', Level = 1, Priority = 60 },
         },
         Feet = {
-            { Name = 'Yasha Sune-Ate +1', Level = 1, Priority = 60 },
+            { Name = 'Ysh. Sune-Ate +1', Level = 1, Priority = 60 },
             { Name = 'Yasha Sune-Ate', Level = 1, Priority = 60 },
         },
     },
@@ -1571,7 +1570,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Shr. Sune-Ate +1', Level = 1, Priority = -20 },
-            { Name = 'Shr. Sune-Ate', Level = 1, Priority = -20 },
+            { Name = 'Shura Sune-Ate', Level = 1, Priority = -20 },
         },
     },
     WS_HighAcc = {
@@ -1611,7 +1610,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Ether Ring', Level = 1, Priority = 10 },
@@ -1630,7 +1629,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Shr. Sune-Ate +1', Level = 1, Priority = -20 },
-            { Name = 'Shr. Sune-Ate', Level = 1, Priority = -20 },
+            { Name = 'Shura Sune-Ate', Level = 1, Priority = -20 },
         },
     },
     Preshot = {},
@@ -1655,7 +1654,7 @@ local sets = {
         },
         Body = {
             { Name = 'Scp. Harness +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Harness', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Harness', Level = 1, Priority = 60 },
         },
         Hands = {
             { Name = 'Seiryu\'s Kote', Level = 1, Priority = 60 },
@@ -1817,6 +1816,13 @@ local function CountOwned(name)
     return GetOwnedSnapshot()[resource.Id] or 0
 end
 
+-- Whether your main job can wear the item (job bit mask from the game data).
+local function JobCanWear(resource)
+    if (resource == nil or resource.Jobs == nil) then return true end
+    local job = AshitaCore:GetMemoryManager():GetPlayer():GetMainJob()
+    return bit.band(resource.Jobs, bit.lshift(1, job)) ~= 0
+end
+
 local function BuildLevelSet(priorityTable, level)
     local out, used = {}, {}
     if (priorityTable == nil) then
@@ -1848,7 +1854,7 @@ local function BuildLevelSet(priorityTable, level)
                 local placeholder = PlaceholderNames[string.lower(e.Name)]
                 -- Level is the threshold from the list; the item's real equip level is checked too.
                 local resource = (not placeholder) and GetResource(e.Name) or nil
-                local levelOK = (e.Level <= level) and (resource == nil or resource.Level <= level)
+                local levelOK = (e.Level <= level) and (resource == nil or (resource.Level <= level and JobCanWear(resource)))
                 if (levelOK) then
                     local owned = CountOwned(e.Name)
                     if (placeholder or owned > (used[e.Name] or 0)) then
@@ -2282,8 +2288,8 @@ profile.HandlePrecast = function()
     local function delayCheat()
         if (target.Name == me) then
             if (action.Name == 'Cure III') then
-                gFunc.ForceEquipSet(sets.Cheat_C3HPDown)
-                gFunc.ForceEquipSet(sets.Cheat_C3HPUp)
+                gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(sets.Cheat_C3HPDown))
+                gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(sets.Cheat_C3HPUp))
             end
         end
     end

@@ -140,7 +140,7 @@ local sets = {
     Idle_Priority = {
         Main = {
             { Name = 'Tredecim Scythe', Level = 74 },
-            { Name = 'Darksteel Scythe +1', Level = 65 },
+            { Name = 'Dst. Scythe +1', Level = 65 },
             { Name = 'Darksteel Scythe', Level = 65 },
             { Name = 'Smiting Scythe +1', Level = 54 },
             { Name = 'Smiting Scythe', Level = 54 },
@@ -159,7 +159,7 @@ local sets = {
             { Name = 'Serpette', Level = 12 },
             { Name = 'Brass Zaghnal +1', Level = 10 },
             { Name = 'Brass Zaghnal', Level = 10 },
-            { Name = 'Bronze Zaghnal +1', Level = 1 },
+            { Name = 'Brz. Zaghnal +1', Level = 1 },
             { Name = 'Bronze Zaghnal', Level = 1 },
         },
         Sub = {
@@ -259,7 +259,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
             { Name = 'Ryl.Sqr. Breeches', Level = 40 },
             { Name = 'Republic Subligar', Level = 25 },
             { Name = 'Beetle Subligar +1', Level = 21 },
@@ -291,7 +291,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Ring1 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -307,7 +307,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Ring1 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -350,7 +350,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Heavy Gauntlets', Level = 1 },
@@ -369,7 +369,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 1 },
@@ -393,7 +393,7 @@ local sets = {
         },
         Body = {
             { Name = 'Cor. Scale Mail +1', Level = 1 },
-            { Name = 'Cor. Scale Mail', Level = 1 },
+            { Name = 'Coral Scale Mail', Level = 1 },
         },
         Hands = {
             { Name = 'Coral Fng. Gnt. +1', Level = 1 },
@@ -730,7 +730,7 @@ local sets = {
         },
         Hands = { -- 7
             { Name = 'Scp. Mittens +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Mittens', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Mittens', Level = 1, Priority = 60 },
         },
         Ring1 = { -- 10
             { Name = 'Communion Ring', Level = 1 },
@@ -750,7 +750,7 @@ local sets = {
         },
         Feet = { -- 7
             { Name = 'Scp. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Scp. Leggings', Level = 1, Priority = 60 },
+            { Name = 'Scorpion Leggings', Level = 1, Priority = 60 },
         },
     },
     Evasion = { -- Currently using this as a set for 2H Zergs. See README.md
@@ -842,7 +842,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Back = {
             { Name = 'Shadow Mantle', Level = 1 },
@@ -869,7 +869,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Dusk Gloves +1', Level = 1, Priority = 60 },
@@ -1214,7 +1214,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     WS_Scourge = {
@@ -1291,7 +1291,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     HighJump = {

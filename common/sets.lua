@@ -60,7 +60,7 @@ holiday.Sets = {
             { Name = 'Hume Top +1', Blocks = 'Hands' }, { Name = 'Hume Gilet +1', Blocks = 'Hands' },
             { Name = 'Mithra Top +1', Blocks = 'Hands' }, { Name = 'Elvaan Top +1', Blocks = 'Hands' },
             { Name = 'Elvaan Gilet +1', Blocks = 'Hands' }, { Name = 'Galka Gilet +1', Blocks = 'Hands' },
-            { Name = 'Tarutaru Top +1', Blocks = 'Hands' }, { Name = 'Tarutaru Maillot +1', Blocks = 'Hands' },
+            { Name = 'Tarutaru Top +1', Blocks = 'Hands' }, { Name = 'Taru. Maillot +1', Blocks = 'Hands' },
             { Name = 'Hume Top', Blocks = 'Hands' }, { Name = 'Hume Gilet', Blocks = 'Hands' },
             { Name = 'Mithra Top', Blocks = 'Hands' }, { Name = 'Elvaan Top', Blocks = 'Hands' },
             { Name = 'Elvaan Gilet', Blocks = 'Hands' }, { Name = 'Galka Gilet', Blocks = 'Hands' },
@@ -68,7 +68,7 @@ holiday.Sets = {
         },
         Legs  = {
             'Hume Shorts +1', 'Hume Trunks +1', 'Mithra Shorts +1', 'Elvaan Shorts +1', 'Elvaan Trunks +1',
-            'Galka Trunks +1', 'Tarutaru Shorts +1', 'Tarutaru Trunks +1',
+            'Galka Trunks +1', 'Taru. Shorts +1', 'Taru. Trunks +1',
             'Hume Shorts', 'Hume Trunks', 'Mithra Shorts', 'Elvaan Shorts', 'Elvaan Trunks',
             'Galka Trunks', 'Tarutaru Shorts', 'Tarutaru Trunks',
         },

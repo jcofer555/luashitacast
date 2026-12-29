@@ -23,7 +23,7 @@ Every gear slot in every set below is a LIST of entries instead of a single item
 
     Head = {
         { Name = 'Brd. Roundlet +1', Level = 1, Priority = 60 },
-        { Name = 'Brd. Roundlet',      Level = 1, Priority = 60 },
+        { Name = 'Bard\'s Roundlet',      Level = 1, Priority = 60 },
     },
 
   * Lists are best first: the first entry you OWN and can use wins (HQ above NQ).
@@ -532,8 +532,7 @@ local sets = {
         Body = { -- 10
             { Name = 'Scorpion Breastplate +1', Level = 1 },
             { Name = 'Scp. Brstplate +1', Level = 1 },
-            { Name = 'Scorpion Breastplate', Level = 1 },
-            { Name = 'Scp. Brstplate', Level = 1 },
+            { Name = 'Scp. Breastplate', Level = 1 },
         },
         Hands = { -- 6
             { Name = 'Tarasque Mitts +1', Level = 1 },
@@ -1108,8 +1107,7 @@ local sets = {
         Body = {
             { Name = 'Choral Justaucorps +1', Level = 1, Priority = 60 },
             { Name = 'Chl. Jstcorps +1', Level = 1, Priority = 60 },
-            { Name = 'Choral Justaucorps', Level = 1, Priority = 60 },
-            { Name = 'Chl. Jstcorps', Level = 1, Priority = 60 },
+            { Name = 'Choral Jstcorps', Level = 1, Priority = 60 },
         },
         Legs = {
             { Name = 'Mahatma Slops', Level = 1 },
@@ -1125,8 +1123,7 @@ local sets = {
         Body = {
             { Name = 'Choral Justaucorps +1', Level = 1, Priority = 60 },
             { Name = 'Chl. Jstcorps +1', Level = 1, Priority = 60 },
-            { Name = 'Choral Justaucorps', Level = 1, Priority = 60 },
-            { Name = 'Chl. Jstcorps', Level = 1, Priority = 60 },
+            { Name = 'Choral Jstcorps', Level = 1, Priority = 60 },
         },
         Legs = {
             { Name = 'Mahatma Slops', Level = 1 },
@@ -1160,8 +1157,7 @@ local sets = {
         Body = {
             { Name = 'Choral Justaucorps +1', Level = 1, Priority = 60 },
             { Name = 'Chl. Jstcorps +1', Level = 1, Priority = 60 },
-            { Name = 'Choral Justaucorps', Level = 1, Priority = 60 },
-            { Name = 'Chl. Jstcorps', Level = 1, Priority = 60 },
+            { Name = 'Choral Jstcorps', Level = 1, Priority = 60 },
         },
         Legs = {
             { Name = 'Mahatma Slops', Level = 1 },
@@ -1202,8 +1198,7 @@ local sets = {
         Body = {
             { Name = 'Choral Justaucorps +1', Level = 1, Priority = 60 },
             { Name = 'Chl. Jstcorps +1', Level = 1, Priority = 60 },
-            { Name = 'Choral Justaucorps', Level = 1, Priority = 60 },
-            { Name = 'Chl. Jstcorps', Level = 1, Priority = 60 },
+            { Name = 'Choral Jstcorps', Level = 1, Priority = 60 },
         },
         Legs = {
             { Name = 'Mahatma Slops', Level = 1 },
@@ -1260,8 +1255,7 @@ local sets = {
         Body = {
             { Name = 'Choral Justaucorps +1', Level = 1, Priority = 60 },
             { Name = 'Chl. Jstcorps +1', Level = 1, Priority = 60 },
-            { Name = 'Choral Justaucorps', Level = 1, Priority = 60 },
-            { Name = 'Chl. Jstcorps', Level = 1, Priority = 60 },
+            { Name = 'Choral Jstcorps', Level = 1, Priority = 60 },
         },
         Legs = {
             { Name = 'Dusk Trousers +1', Level = 1, Priority = 60 },
@@ -1279,8 +1273,7 @@ local sets = {
         Body = {
             { Name = 'Choral Justaucorps +1', Level = 1, Priority = 60 },
             { Name = 'Chl. Jstcorps +1', Level = 1, Priority = 60 },
-            { Name = 'Choral Justaucorps', Level = 1, Priority = 60 },
-            { Name = 'Chl. Jstcorps', Level = 1, Priority = 60 },
+            { Name = 'Choral Jstcorps', Level = 1, Priority = 60 },
         },
         Legs = {
             { Name = 'Dusk Trousers +1', Level = 1, Priority = 60 },
@@ -1291,7 +1284,7 @@ local sets = {
         Range = { -- Cyt. Anglica is the fallback below the horn ("potentially an incredibly slim upgrade or massive downgrade depending on your server")
             { Name = 'Ryl.Spr. Horn', Level = 1 },
             { Name = 'Cyt. Anglica +1', Level = 1 },
-            { Name = 'Cyt. Anglica', Level = 1 },
+            { Name = 'Cythara Anglica', Level = 1 },
         },
         Neck = {
             { Name = 'String Torque', Level = 1 },
@@ -1299,8 +1292,7 @@ local sets = {
         Body = {
             { Name = 'Choral Justaucorps +1', Level = 1, Priority = 60 },
             { Name = 'Chl. Jstcorps +1', Level = 1, Priority = 60 },
-            { Name = 'Choral Justaucorps', Level = 1, Priority = 60 },
-            { Name = 'Chl. Jstcorps', Level = 1, Priority = 60 },
+            { Name = 'Choral Jstcorps', Level = 1, Priority = 60 },
         },
         Legs = {
             { Name = 'Mahatma Slops', Level = 1 },
@@ -1607,8 +1599,7 @@ local sets = {
         Body = {
             { Name = 'Bard\'s Justaucorps +1', Level = 1 },
             { Name = 'Brd. Jstcorps +1', Level = 1 },
-            { Name = 'Bard\'s Justaucorps', Level = 1 },
-            { Name = 'Brd. Jstcorps', Level = 1 },
+            { Name = 'Bard\'s Jstcorps', Level = 1 },
         },
         Hands = {
             { Name = 'Hecatomb Mittens +1', Level = 1, Priority = 60 },
@@ -1635,7 +1626,7 @@ local sets = {
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     WS_HighAcc = {},

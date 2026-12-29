@@ -39,7 +39,7 @@ Every gear slot in every set below is a LIST of entries instead of a single item
 local unicorn_leggings = {
     Feet = {
         { Name = 'Ucn. Leggings +1', Level = 1, Priority = 60 },
-        { Name = 'Ucn. Leggings', Level = 1, Priority = 60 },
+        { Name = 'Unicorn Leggings', Level = 1, Priority = 60 },
     },
 }
 
@@ -208,7 +208,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Heavy Gauntlets', Level = 1 },
@@ -221,7 +221,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 1 },
@@ -245,7 +245,7 @@ local sets = {
         },
         Body = {
             { Name = 'Cor. Scale Mail +1', Level = 1 },
-            { Name = 'Cor. Scale Mail', Level = 1 },
+            { Name = 'Coral Scale Mail', Level = 1 },
         },
         Hands = {
             { Name = 'Coral Fng. Gnt. +1', Level = 1 },
@@ -310,7 +310,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Heavy Gauntlets', Level = 1 },
@@ -329,7 +329,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = { -- 5
             { Name = 'Mountain Gaiters', Level = 1 },
@@ -549,12 +549,12 @@ local sets = {
         },
         Legs = {
             { Name = 'War. Cuisses +1', Level = 1 },
-            { Name = 'War. Cuisses', Level = 1 },
+            { Name = 'Warrior\'s Cuisses', Level = 1 },
         },
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     WS_HighAcc = {},
@@ -641,7 +641,7 @@ local sets = {
         },
         Legs = {
             { Name = 'War. Cuisses +1', Level = 1 },
-            { Name = 'War. Cuisses', Level = 1 },
+            { Name = 'Warrior\'s Cuisses', Level = 1 },
         },
     },
     WS_2H_RagingRush = {
@@ -656,7 +656,7 @@ local sets = {
     },
     Warcry = {
         Head = {
-            { Name = 'Warrior\'s Mask +1', Level = 1 },
+            { Name = 'War. Mask +1', Level = 1 },
             { Name = 'Warrior\'s Mask', Level = 1 },
             { Name = 'Warrior\'s Mask ', Level = 1 },
         },
@@ -697,12 +697,12 @@ local sets = {
         },
         Legs = {
             { Name = 'War. Cuisses +1', Level = 1 },
-            { Name = 'War. Cuisses', Level = 1 },
+            { Name = 'Warrior\'s Cuisses', Level = 1 },
         },
         Feet = {
             { Name = 'Hecatomb Leggings +1', Level = 1, Priority = 60 },
             { Name = 'Hct. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Hecatomb Leggings', Level = 1, Priority = 60 },
+            { Name = 'Hct. Leggings', Level = 1, Priority = 60 },
         },
     },
     HighJump = {
@@ -764,7 +764,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Ucn. Leggings +1', Level = 1, Priority = 60 },
-            { Name = 'Ucn. Leggings', Level = 1, Priority = 60 },
+            { Name = 'Unicorn Leggings', Level = 1, Priority = 60 },
         },
     },
     WeaponBash = {

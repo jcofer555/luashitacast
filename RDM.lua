@@ -417,11 +417,11 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -437,7 +437,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 1 },
@@ -519,7 +519,7 @@ local sets = {
         },
         Sub = { -- 15
             { Name = 'Nms. Shield +1', Level = 1 },
-            { Name = 'Nms. Shield', Level = 1 },
+            { Name = 'Numinous Shield', Level = 1 },
         },
         Range = {
             { Name = 'Arco de Velocidad', Level = 1, Priority = 60 },
@@ -543,8 +543,7 @@ local sets = {
         Body = { -- 10
             { Name = 'Scorpion Breastplate +1', Level = 1 },
             { Name = 'Scp. Brstplate +1', Level = 1 },
-            { Name = 'Scorpion Breastplate', Level = 1 },
-            { Name = 'Scp. Brstplate', Level = 1 },
+            { Name = 'Scp. Breastplate', Level = 1 },
         },
         Hands = { -- 6
             { Name = 'Tarasque Mitts +1', Level = 1 },
@@ -628,7 +627,7 @@ local sets = {
         },
         Sub = { -- 15
             { Name = 'Nms. Shield +1', Level = 1, Priority = 50 },
-            { Name = 'Nms. Shield', Level = 1, Priority = 50 },
+            { Name = 'Numinous Shield', Level = 1, Priority = 50 },
         },
         Range = { -- 7
             { Name = 'Lightning Bow +1', Level = 1 },
@@ -746,7 +745,7 @@ local sets = {
         },
         Sub = { -- 15
             { Name = 'Nms. Shield +1', Level = 1 },
-            { Name = 'Nms. Shield', Level = 1 },
+            { Name = 'Numinous Shield', Level = 1 },
         },
         Range = {
             { Name = 'Arco de Velocidad', Level = 1, Priority = 60 },
@@ -800,7 +799,7 @@ local sets = {
         },
         Sub = { -- 15
             { Name = 'Nms. Shield +1', Level = 1 },
-            { Name = 'Nms. Shield', Level = 1 },
+            { Name = 'Numinous Shield', Level = 1 },
         },
         Range = {
             { Name = 'Arco de Velocidad', Level = 1, Priority = 60 },
@@ -922,7 +921,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -938,7 +937,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = { -- 5
             { Name = 'Mountain Gaiters', Level = 1 },
@@ -1089,7 +1088,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring1 = {
             { Name = 'Shadow Ring', Level = 1 },
@@ -1105,7 +1104,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 1 },
@@ -1141,7 +1140,7 @@ local sets = {
         },
         Body = {
             { Name = 'Dst. Harness +1', Level = 1 },
-            { Name = 'Dst. Harness', Level = 1 },
+            { Name = 'Darksteel Harness', Level = 1 },
         },
         Hands = {
             { Name = 'Zenith Mitts +1', Level = 1, Priority = 10 },
@@ -1161,7 +1160,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Dst. Leggings +1', Level = 1 },
@@ -2312,7 +2311,7 @@ local sets = {
         },
         Legs = {
             { Name = 'Dst. Subligar +1', Level = 1 },
-            { Name = 'Dst. Subligar', Level = 1 },
+            { Name = 'Darksteel Subligar', Level = 1 },
         },
         Feet = {
             { Name = 'Mahatma Pigaches', Level = 1, Priority = 10 },

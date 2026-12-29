@@ -762,3 +762,15 @@
 ## v3.4.1
 
 - Gear you change by hand is now put back even if it was the last thing you changed (all jobs)
+
+## v3.4.2
+
+- All jobs - corrected 78 item names the game did not recognize, so those items can be equipped
+- /weaponlock and the holiday set now really are kept when you change jobs
+- NIN / RDM - self-cure gear no longer changes weapons above 150 TP
+- BST / NIN - items your job or synced level cannot use are skipped instead of leaving the slot empty
+- NIN / SAM - removed Cmp. Eye Circlet (those jobs cannot wear it)
+- PLD - Valor Leggings +1 moved from Legs to Feet so they are worn on Sentinel
+- /weapon with a bad number no longer causes errors
+- BST - Humus, saps, soil and waters are held like broths after /equip ammo
+- README and Commands updated; validate_job.py checks every file it is given

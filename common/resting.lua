@@ -14,7 +14,7 @@ local resting = {}
 resting.MP = {
     Main = { 'Pluto\'s Staff', 'Dark Staff', 'Pilgrim\'s Wand' },
     Head = { 'Hydra Beret', 'Healer\'s Cap +1', 'Wizard\'s Petasos +1', 'Hlr. Cap +1', 'Wzd. Petasos +1', 'Curate\'s Hat', 'Storm Turban', 'Sol Cap', 'Lunar Cap' },
-    Neck = { 'Gnole Torque', 'Grandiose Chain', 'Pch. Collar', 'Beak Necklace +1', 'Beak Necklace', 'Rep.Silver Medal' },
+    Neck = { 'Gnole Torque', 'Grandiose Chain', 'Pch. Collar', 'Beak Necklace +1', 'Beak Necklace', 'Rep. Silver Medal' },
     Ear1 = { 'Relaxing Earring', 'Magnetic Earring', 'Rapture Earring', 'Antivenom Earring', 'Boroka Earring' },
     Ear2 = { 'Relaxing Earring', 'Magnetic Earring', 'Rapture Earring', 'Antivenom Earring', 'Boroka Earring' },
     Body = { 'Mahatma Hpl.', 'Errant Hpl.', 'Yigit Gomlek', 'Wlk. Tabard +1', 'Hlr. Bliaut +1', 'Wzd. Coat +1', 'Evk. Doublet +1', 'Vivacity Coat +1', 'Vivacity Coat', 'Seer\'s Tunic +1', 'Seer\'s Tunic' },
@@ -27,7 +27,7 @@ resting.MP = {
 
 resting.HP = {
     Head = { 'Amir Puggaree', 'Tpl. Crown +1', 'Temple Crown +1', 'Temple Crown', 'Ftr. Mask +1', 'Sol Cap', 'Lunar Cap' },
-    Neck = { 'Grandiose Chain', 'Pch. Collar', 'Rep.Silver Medal', 'Paisley Scarf' },
+    Neck = { 'Grandiose Chain', 'Pch. Collar', 'Rep. Silver Medal', 'Paisley Scarf' },
     Ear1 = { 'Sanative Earring', 'Stoic Earring' },
     Ear2 = { 'Sanative Earring', 'Stoic Earring' },
     Body = { 'Melee Cyclas +1', 'Mel. Cyclas +1', 'Melee Cyclas', 'Pln. Khazagand', 'Nomad\'s Tunica', 'Vgd. Tunica' },

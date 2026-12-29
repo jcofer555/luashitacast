@@ -145,7 +145,7 @@ function gcdisplay.SetCycleIndex(name, index)
         return
     end
 
-    if (index <= #ctable.Array) then
+    if (type(index) == 'number' and ctable.Array[index] ~= nil) then
         ctable.Index = index
     end
 end

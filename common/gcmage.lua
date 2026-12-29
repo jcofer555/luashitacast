@@ -567,7 +567,7 @@ function gcmage.DoPrecast(sets, fastCastValue, cureCastMeritValue)
 
     gFunc.EquipSet('Precast')
     if (player.MainJob == 'BRD' and action.Type == 'Bard Song') then
-        gFunc.ForceEquipSet('Precast_Songs_HPDown')
+        gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons('Precast_Songs_HPDown'))
         gFunc.EquipSet('Precast_Songs')
     end
 
@@ -695,11 +695,11 @@ function gcmage.SetupMidcastDelay(sets, fastCastValue, cureCastMeritValue)
                     end
 
                     if (isC3) then
-                        gFunc.ForceEquipSet(hpDownC3)
-                        gFunc.ForceEquipSet(hpUp)
+                        gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(hpDownC3))
+                        gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(hpUp))
                     elseif (isC4) then
-                        gFunc.ForceEquipSet(hpDownC4)
-                        gFunc.ForceEquipSet(hpUp)
+                        gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(hpDownC4))
+                        gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(hpUp))
                     end
                 end
             end
@@ -745,16 +745,16 @@ function gcmage.SetupMidcastDelay(sets, fastCastValue, cureCastMeritValue)
             end
 
             local function delayYellow()
-                gFunc.ForceEquipSet(yellow)
+                gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(yellow))
                 if (gcdisplay.GetToggle('HNM') == true) then
-                    gFunc.ForceEquipSet(yellowHNM)
+                    gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(yellowHNM))
                 end
             end
             local yellowDelay = castDelay - (packetDelay * 2)
             if (yellowDelay <= 0) then
-                gFunc.ForceEquipSet(yellow)
+                gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(yellow))
                 if (gcdisplay.GetToggle('HNM') == true) then
-                    gFunc.ForceEquipSet(yellowHNM)
+                    gFunc.ForceEquipSet(gcinclude.WithoutLockedWeapons(yellowHNM))
                 end
             else
                 delayYellow:once(yellowDelay)

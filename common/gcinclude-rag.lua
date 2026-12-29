@@ -183,6 +183,14 @@ local lastIdleSet = 'Normal'
 
 local ver_loaded = nil
 
+-- LuAshitacast deletes every global a profile made when it switches jobs, except the ones listed in
+-- gPreservedGlobalKeys. Listing ours keeps them: weapon lock, holiday, dream gear hold, lockstyle timer.
+if (gPreservedGlobalKeys ~= nil) then
+    for _, key in ipairs({ 'gcWeaponLock', 'gcHoliday', 'gcDreamHold', 'gcLockstyleLastSent' }) do
+        gPreservedGlobalKeys[key] = true
+    end
+end
+
 -- Global so the /weaponlock choice survives a job change.
 if (gcWeaponLock == nil) then gcWeaponLock = weapon_lock_default end
 
@@ -200,6 +208,21 @@ function gcinclude.KeepWeapons()
     end
 end
 
+-- For ForceEquipSet, which the lock above can't stop: returns the set without weapons while they are
+-- locked, or the set itself when they may change. Ammo is dropped too when the set has a Range item.
+function gcinclude.WithoutLockedWeapons(set)
+    if (type(set) == 'string') then set = gProfile.Sets[set] end
+    local player = gData.GetPlayer()
+    if (set == nil or not gcWeaponLock or player == nil or (player.TP or 0) <= weapon_lock_tp) then return set end
+    local out = {}
+    for slot, item in pairs(set) do
+        if (slot ~= 'Main' and slot ~= 'Sub' and slot ~= 'Range' and (slot ~= 'Ammo' or set.Range == nil)) then
+            out[slot] = item
+        end
+    end
+    return out
+end
+
 -- Dream gear hold: when a macro (xmacro Sneak / Invisible) or you /equip Dream Boots or Dream Mittens,
 -- that slot is left alone so no set swaps them off during the 30s equip delay. The hold ends when the
 -- slot is taken off (/equip feet, /equip hands), something else is /equip'd there, or after the hold time.
@@ -207,7 +230,7 @@ end
 local HeldGear = {
     feet = { slot = 'Feet', seconds = 75, names = { 'dream boots' } },
     hands = { slot = 'Hands', seconds = 75, names = { 'dream mittens' } },
-    ammo = { slot = 'Ammo', seconds = 5, names = { 'broth', 'pet food', 'pet fd', 'alchemist water' } },
+    ammo = { slot = 'Ammo', seconds = 5, names = { 'broth', 'pet food', 'pet fd', 'alchemist water', 'sun water', 'humus', 'tree sap', 'scarlet sap', 'seedbed soil' } },
 }
 gcDreamHold = gcDreamHold or {} -- Global so a job change keeps a hold that is running
 

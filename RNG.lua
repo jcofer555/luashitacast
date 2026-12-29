@@ -143,7 +143,7 @@ local sets = {
             { Name = 'Hope Earring', Level = 10 },
         },
         Body = {
-            { Name = 'Coral Scale Mail +1', Level = 1 },
+            { Name = 'Cor. Scale Mail +1', Level = 1 },
             { Name = 'Coral Scale Mail', Level = 1 },
             { Name = 'Ryl.Sqr. Chainmail', Level = 40 },
             { Name = 'Beetle Harness +1', Level = 21 },
@@ -244,7 +244,7 @@ local sets = {
             { Name = 'Merman\'s Earring', Level = 1 },
         },
         Body = {
-            { Name = 'Coral Scale Mail +1', Level = 1 },
+            { Name = 'Cor. Scale Mail +1', Level = 1 },
             { Name = 'Coral Scale Mail', Level = 1 },
         },
         Hands = {

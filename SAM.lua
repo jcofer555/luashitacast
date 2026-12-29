@@ -84,7 +84,6 @@ local sets = {
             { Name = 'Beetle Mask', Level = 21 },
             { Name = 'Bone Mask +1', Level = 16 },
             { Name = 'Bone Mask', Level = 16 },
-            { Name = 'Cmp. Eye Circlet', Level = 9 },
             { Name = 'Ryl.Ftm. Bandana', Level = 10 },
         },
         Neck = {
@@ -186,7 +185,7 @@ local sets = {
     DT = {
         Head = {
             { Name = 'Arh. Jinpachi +1', Level = 1 },
-            { Name = 'Arh. Jinpachi', Level = 1 },
+            { Name = 'Arhat\'s Jinpachi', Level = 1 },
         },
         Body = {
             { Name = 'Arhat\'s Gi +1', Level = 1 },
@@ -194,7 +193,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Dst. Mittens +1', Level = 1 },
-            { Name = 'Dst. Mittens', Level = 1 },
+            { Name = 'Darksteel Mittens', Level = 1 },
         },
         Ring2 = {
             { Name = 'Jelly Ring', Level = 1 },
@@ -228,11 +227,11 @@ local sets = {
         },
         Body = {
             { Name = 'Cor. Scale Mail +1', Level = 1 },
-            { Name = 'Cor. Scale Mail', Level = 1 },
+            { Name = 'Coral Scale Mail', Level = 1 },
         },
         Hands = {
             { Name = 'Gavial Fng.Gnt. +1', Level = 1 },
-            { Name = 'Gavial Fng.Gnt.', Level = 1 },
+            { Name = 'Gavial Fng. Gnt.', Level = 1 },
         },
         Ring1 = {
             { Name = 'Shadow Ring', Level = 1 },
@@ -280,7 +279,7 @@ local sets = {
     SIRD = { -- Override sets (Resistance / Evasion) take precedence if in use.
         Head = {
             { Name = 'Arh. Jinpachi +1', Level = 1 },
-            { Name = 'Arh. Jinpachi', Level = 1 },
+            { Name = 'Arhat\'s Jinpachi', Level = 1 },
         },
         Neck = { -- 5
             { Name = 'Willpower Torque', Level = 1 },
@@ -297,7 +296,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Gavial Fng.Gnt. +1', Level = 1 },
-            { Name = 'Gavial Fng.Gnt.', Level = 1 },
+            { Name = 'Gavial Fng. Gnt.', Level = 1 },
         },
         Ring1 = {
             { Name = 'Shadow Ring', Level = 1 },
@@ -392,7 +391,7 @@ local sets = {
     TP_HighAcc = {
         Head = {
             { Name = 'Sao. Kabuto +1', Level = 1, Priority = 60 },
-            { Name = 'Sao. Kabuto', Level = 1, Priority = 60 },
+            { Name = 'Saotome Kabuto', Level = 1, Priority = 60 },
         },
         Neck = {
             { Name = 'Peacock Amulet', Level = 1 },
@@ -408,7 +407,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Shr. Sune-Ate +1', Level = 1, Priority = -20 },
-            { Name = 'Shr. Sune-Ate', Level = 1, Priority = -20 },
+            { Name = 'Shura Sune-Ate', Level = 1, Priority = -20 },
         },
     },
     TP_DRG = {
@@ -507,7 +506,7 @@ local sets = {
         },
         Body = {
             { Name = 'Hmn. Domaru +1', Level = 1 },
-            { Name = 'Hmn. Domaru', Level = 1 },
+            { Name = 'Hachiman Domaru', Level = 1 },
         },
         Hands = {
             { Name = 'Hachiman Kote +1', Level = 1 },
@@ -520,7 +519,7 @@ local sets = {
         },
         Body = {
             { Name = 'Hmn. Domaru +1', Level = 1 },
-            { Name = 'Hmn. Domaru', Level = 1 },
+            { Name = 'Hachiman Domaru', Level = 1 },
         },
         Hands = {
             { Name = 'Hachiman Kote +1', Level = 1 },
@@ -533,7 +532,7 @@ local sets = {
         },
         Body = {
             { Name = 'Hmn. Domaru +1', Level = 1 },
-            { Name = 'Hmn. Domaru', Level = 1 },
+            { Name = 'Hachiman Domaru', Level = 1 },
         },
         Hands = {
             { Name = 'Hachiman Kote +1', Level = 1 },
@@ -568,7 +567,7 @@ local sets = {
     WS_PentaThrust = {
         Head = {
             { Name = 'Sao. Kabuto +1', Level = 1, Priority = 60 },
-            { Name = 'Sao. Kabuto', Level = 1, Priority = 60 },
+            { Name = 'Saotome Kabuto', Level = 1, Priority = 60 },
         },
         Neck = {
             { Name = 'Love Torque', Level = 1 },
@@ -594,7 +593,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Sao. Sune-ate +1', Level = 1, Priority = 60 },
-            { Name = 'Sao. Sune-ate', Level = 1, Priority = 60 },
+            { Name = 'Saotome Sune-Ate', Level = 1, Priority = 60 },
         },
     },
     WS_NamasArrow = {
@@ -648,7 +647,7 @@ local sets = {
         },
         Feet = {
             { Name = 'Sao. Sune-ate +1', Level = 1, Priority = 60 },
-            { Name = 'Sao. Sune-ate', Level = 1, Priority = 60 },
+            { Name = 'Saotome Sune-Ate', Level = 1, Priority = 60 },
         },
     },
     WS_2H_NamasArrow = {
@@ -662,7 +661,7 @@ local sets = {
         },
         Hands = {
             { Name = 'Sao. Kote +1', Level = 1, Priority = 60 },
-            { Name = 'Sao. Kote', Level = 1, Priority = 60 },
+            { Name = 'Saotome Kote', Level = 1, Priority = 60 },
         },
     },
     WardingCircle = {

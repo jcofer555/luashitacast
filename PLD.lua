@@ -50,7 +50,7 @@ local hercules_ring = {
     },
 }
 local valor_leggings = {
-    Legs = {
+    Feet = {
         { Name = 'Vlr. Leggings +1', Level = 1, Priority = 60 },
     },
 }
@@ -91,7 +91,7 @@ local idle_weapons = { -- Original idle Main/Sub ladder. Equipped only at/above 
         { Name = 'Kaiser Shield', Level = 73 },
         { Name = 'Koenig Shield', Level = 73 },
         { Name = 'T.K. Shield +1', Level = 52 },
-        { Name = 'T.K. Shield', Level = 52 },
+        { Name = 'T.K. Army Shield', Level = 52 },
         { Name = 'Oak Shield +1', Level = 36 },
         { Name = 'Oak Shield', Level = 36 },
         { Name = 'Fish Scale Shield', Level = 14 },
@@ -144,7 +144,7 @@ local sets = {
             { Name = 'Kaiser Shield', Level = 73 },
             { Name = 'Koenig Shield', Level = 73 },
             { Name = 'T.K. Shield +1', Level = 52 },
-            { Name = 'T.K. Shield', Level = 52 },
+            { Name = 'T.K. Army Shield', Level = 52 },
             { Name = 'Oak Shield +1', Level = 36 },
             { Name = 'Oak Shield', Level = 36 },
             { Name = 'Fish Scale Shield', Level = 14 },
@@ -286,7 +286,7 @@ local sets = {
             { Name = 'Ryl.Sqr. Sollerets', Level = 40 },
             { Name = 'Kampfschuhs', Level = 29 },
             { Name = 'Eisenschuhs', Level = 29 },
-            { Name = 'Beetle Leggings +1', Level = 21 },
+            { Name = 'Btl. Leggings +1', Level = 21 },
             { Name = 'Beetle Leggings', Level = 21 },
             { Name = 'Bone Leggings +1', Level = 16 },
             { Name = 'Bone Leggings', Level = 16 },
