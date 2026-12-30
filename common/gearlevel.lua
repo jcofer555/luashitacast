@@ -6,7 +6,8 @@ Gear Level: limits every set to gear of a chosen level and below, as if you were
     idle gear underneath stays on instead.
   * While idle, engaged or resting, worn gear above the level comes off if the set has nothing
     lower for that slot. /lock and enchanted items you put on yourself are left alone.
-  * The weapon lock still applies: weapons only change at 150 TP or less.
+  * Changing the level swaps your weapons right away, even above 150 TP, and that resets your TP.
+    After that the weapon lock works as always.
 The choice is kept when you change jobs and starts turned off each time the game is started.
 ]]
 
@@ -39,11 +40,12 @@ function gearlevel.GetLevel()
     return level
 end
 
-local function IsLimiting()
+function gearlevel.IsLimiting()
     if (not gcGearLevel.On) then return false end
     local level = RealLevel()
     return level ~= nil and gcGearLevel.Level < level
 end
+local IsLimiting = gearlevel.IsLimiting
 
 -- ------------------------------------------------------------
 -- Filtering
@@ -171,11 +173,25 @@ end
 -- ------------------------------------------------------------
 -- Settings
 -- ------------------------------------------------------------
+-- Picking a level is a choice to change weapons too, so the weapon lock steps aside for a moment.
+local unlock_seconds = 4
+local unlockUntil = 0
+
+function gearlevel.WeaponsUnlocked()
+    return os.clock() < unlockUntil
+end
+
+function gearlevel.ExtendUnlock() -- while casting, so the swap still happens afterwards
+    if (gearlevel.WeaponsUnlocked()) then unlockUntil = os.clock() + unlock_seconds end
+end
+
 function gearlevel.Set(on, level)
+    local before = gearlevel.GetLevel()
     if (level ~= nil) then
         gcGearLevel.Level = math.max(1, math.min(gearlevel.Max, math.floor(level)))
     end
     if (on ~= nil) then gcGearLevel.On = on end
+    if (gearlevel.GetLevel() ~= before) then unlockUntil = os.clock() + unlock_seconds end
     if (gcinclude ~= nil and gcinclude.RequestRecheck ~= nil) then gcinclude.RequestRecheck() end
 end
 

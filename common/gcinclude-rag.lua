@@ -199,8 +199,9 @@ if (gcWeaponLock == nil) then gcWeaponLock = weapon_lock_default end
 -- equip queued earlier in the same handler, so the weapons you have on stay on.
 gcinclude.WeaponLockTP = weapon_lock_tp -- also used by gcmage.lua
 
-function gcinclude.KeepWeapons()
+function gcinclude.KeepWeapons(isDefault)
     if (not gcWeaponLock) then return end
+    if (isDefault and gearlevel.WeaponsUnlocked()) then return end -- a new Gear Lv was just picked
     local player = gData.GetPlayer()
     if (player == nil) then return end
     if (player.TP ~= nil and player.TP > weapon_lock_tp) then
@@ -276,6 +277,7 @@ local function RecheckPresent()
     if (gState == nil) then return end
     if (gState.PlayerAction ~= nil) then -- casting or using something: start counting again when it's done
         recheckFrom, recheckNext = os.clock(), 1
+        gearlevel.ExtendUnlock()
         return
     end
     recheckNext = recheckNext + 1
@@ -322,7 +324,7 @@ local function WrapHandlersForWeaponLock()
                     holiday.Apply()
                 end
                 if (name == 'HandleDefault') then gearlevel.EndDefault() end
-                gcinclude.KeepWeapons()
+                gcinclude.KeepWeapons(name == 'HandleDefault')
                 gcinclude.KeepDreamGear()
             end
         end

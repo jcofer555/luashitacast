@@ -779,3 +779,8 @@
 
 - New Gear Lv checkbox and 1-75 dropdown next to the bar, and /gearlevel (/glv): every set only uses gear of that level and below (common/gearlevel.lua)
 - DRG - real levels on the Brass and Bronze Spears
+
+## v3.5.1
+
+- Gear Lv: changing it now swaps Main and Sub right away, even above 150 TP (this resets TP); after that the weapon lock works as before
+- Gear Lv: when the weapon loadout is above the level, the best weapon from the idle list is used

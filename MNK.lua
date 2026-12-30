@@ -1080,7 +1080,7 @@ local function BuildLevelSet(priorityTable, level, skipWeaponsAtLevel)
     end
     for _, slot in ipairs(SlotOrder) do
         local entries = priorityTable[slot]
-        local skipWeapon = (skipWeaponsAtLevel and (slot == 'Main' or slot == 'Sub') and level >= weapon_override_below_level)
+        local skipWeapon = (skipWeaponsAtLevel and (slot == 'Main' or slot == 'Sub') and level >= weapon_override_below_level and not gearlevel.IsLimiting())
         if (entries ~= nil and not skipWeapon) then
             -- List order wins. Entries with a Rank are reordered among
             -- themselves (higher Rank first) but stay in the list positions
