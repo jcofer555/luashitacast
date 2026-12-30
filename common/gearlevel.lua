@@ -250,6 +250,14 @@ local function DrawButton(x, y, width, height)
     end
     imgui.PopStyleVar(2)
 
+    if (hovered) then
+        if (gcGearLevel.On) then
+            imgui.SetTooltip('Only using gear of level ' .. gcGearLevel.Level .. ' and below.\nClick to change the level.\nRight-click to turn off.')
+        else
+            imgui.SetTooltip('Limit your gear to a level.\nClick to pick a level.\nRight-click to turn on at level ' .. gcGearLevel.Level .. '.')
+        end
+    end
+
     if (open) then imgui.OpenPopup('##gcGearLevelList') end
     imgui.SetNextWindowPos({ x, y + height + 2 })
     imgui.SetNextWindowSizeConstraints({ 70, 0 }, { 70, 320 })

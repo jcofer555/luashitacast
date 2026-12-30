@@ -788,3 +788,7 @@
 ## v3.5.2
 
 - GearLv is now part of the bar text like the other entries. Click it for the list (Off, 1-75), right-click to turn it on/off
+
+## v3.5.3
+
+- GearLv shows a tooltip with what clicking does
