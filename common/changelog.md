@@ -784,3 +784,7 @@
 
 - Gear Lv: changing it now swaps Main and Sub right away, even above 150 TP (this resets TP); after that the weapon lock works as before
 - Gear Lv: when the weapon loadout is above the level, the best weapon from the idle list is used
+
+## v3.5.2
+
+- GearLv is now part of the bar text like the other entries. Click it for the list (Off, 1-75), right-click to turn it on/off

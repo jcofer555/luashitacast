@@ -1,7 +1,7 @@
 --[[
 Gear Level: limits every set to gear of a chosen level and below, as if you were that level.
-  * Turn it on with the checkbox next to the bar at the top and pick 1-75 in the dropdown,
-    or use /gearlevel <1-75>, /gearlevel on, /gearlevel off (/glv is the short form).
+  * Click GearLv in the bar at the top and pick Off or 1-75. Right-click turns it on/off.
+    You can also use /gearlevel <1-75>, /gearlevel on, /gearlevel off (/glv is the short form).
   * Item lists pick the best item for that level. Single items above it are skipped, so the
     idle gear underneath stays on instead.
   * While idle, engaged or resting, worn gear above the level comes off if the set has nothing
@@ -212,47 +212,66 @@ function gearlevel.DoCommand(args)
 end
 
 -- ------------------------------------------------------------
--- Checkbox and dropdown, drawn by gcdisplay next to the bar.
+-- Bar entry. gcdisplay writes the text below in the bar like every other entry and calls Draw
+-- with its position; an invisible button on top of it opens the level list.
 -- ------------------------------------------------------------
 local imgui = require('imgui')
 local drawFailed = false
+local hovered = false
 
-local function DrawControls(x, y)
-    imgui.SetNextWindowPos({ x, y })
-    imgui.SetNextWindowBgAlpha(0.4)
-    imgui.PushStyleVar(ImGuiStyleVar_WindowPadding, { 4, 2 })
-    imgui.PushStyleVar(ImGuiStyleVar_FramePadding, { 4, 1 })
-    local flags = bit.bor(ImGuiWindowFlags_NoDecoration, ImGuiWindowFlags_AlwaysAutoResize, ImGuiWindowFlags_NoMove,
-        ImGuiWindowFlags_NoSavedSettings, ImGuiWindowFlags_NoFocusOnAppearing, ImGuiWindowFlags_NoNav)
-    if (imgui.Begin('##gcGearLevel', { true }, flags)) then
-        local on = { gcGearLevel.On }
-        if (imgui.Checkbox('Gear Lv##gcGearLevelOn', on)) then
-            gearlevel.Set(on[1])
-        end
-        imgui.SameLine()
-        imgui.PushItemWidth(55)
-        if (imgui.BeginCombo('##gcGearLevelPick', tostring(gcGearLevel.Level), ImGuiComboFlags_HeightLarge)) then
-            for level = 1, gearlevel.Max do
-                local selected = (level == gcGearLevel.Level)
-                if (imgui.Selectable(tostring(level), selected)) then
-                    gearlevel.Set(nil, level)
-                end
-                if (selected) then imgui.SetItemDefaultFocus() end
-            end
-            imgui.EndCombo()
-        end
-        imgui.PopItemWidth()
-    end
-    imgui.End()
-    imgui.PopStyleVar(2)
+-- The entry as written in the bar, e.g. 'GearLv: 30' or 'GearLv: Off'.
+function gearlevel.BarText()
+    local value = gcGearLevel.On and tostring(gcGearLevel.Level) or 'Off'
+    local color = gcGearLevel.On and '|cFF5FFF5F|' or '|cFF989898|'
+    if (hovered) then color = '|cFFFFD700|' end
+    return 'GearLv: ' .. color .. value .. '|r'
 end
 
-function gearlevel.Draw(x, y)
+local function LevelRow(label, selected)
+    imgui.PushStyleColor(ImGuiCol_Text, selected and { 0.37, 1.0, 0.37, 1.0 } or { 1.0, 1.0, 1.0, 1.0 })
+    local clicked = imgui.Selectable(label, selected)
+    imgui.PopStyleColor(1)
+    if (selected and imgui.IsWindowAppearing()) then imgui.SetScrollHereY(0.5) end
+    return clicked
+end
+
+local function DrawButton(x, y, width, height)
+    imgui.SetNextWindowPos({ x, y })
+    imgui.SetNextWindowSize({ width, height })
+    imgui.PushStyleVar(ImGuiStyleVar_WindowPadding, { 0, 0 })
+    imgui.PushStyleVar(ImGuiStyleVar_WindowMinSize, { 1, 1 })
+    local flags = bit.bor(ImGuiWindowFlags_NoDecoration, ImGuiWindowFlags_NoBackground, ImGuiWindowFlags_NoMove,
+        ImGuiWindowFlags_NoSavedSettings, ImGuiWindowFlags_NoFocusOnAppearing, ImGuiWindowFlags_NoNav)
+    local open = false
+    if (imgui.Begin('##gcGearLevel', { true }, flags)) then
+        open = imgui.InvisibleButton('##gcGearLevelButton', { width, height })
+        hovered = imgui.IsItemHovered()
+        if (imgui.IsItemClicked(1)) then gearlevel.Set(not gcGearLevel.On) end
+    end
+    imgui.PopStyleVar(2)
+
+    if (open) then imgui.OpenPopup('##gcGearLevelList') end
+    imgui.SetNextWindowPos({ x, y + height + 2 })
+    imgui.SetNextWindowSizeConstraints({ 70, 0 }, { 70, 320 })
+    if (imgui.BeginPopup('##gcGearLevelList')) then
+        if (LevelRow('Off', not gcGearLevel.On)) then gearlevel.Set(false) end
+        for level = 1, gearlevel.Max do
+            if (LevelRow(tostring(level), gcGearLevel.On and level == gcGearLevel.Level)) then
+                gearlevel.Set(true, level)
+            end
+        end
+        imgui.EndPopup()
+    end
+    imgui.End()
+end
+
+function gearlevel.Draw(x, y, width, height)
     if (drawFailed) then return end
-    local ok, err = pcall(DrawControls, x, y)
+    local ok, err = pcall(DrawButton, x, y, width, height)
     if (not ok) then
         drawFailed = true -- say it once instead of every frame; /gearlevel still works
-        print(chat.header('GCInclude'):append(chat.message('Gear Lv controls could not be drawn, use /gearlevel instead. ' .. tostring(err))))
+        hovered = false
+        print(chat.header('GCInclude'):append(chat.message('The GearLv list could not be drawn, use /gearlevel instead. ' .. tostring(err))))
     end
 end
 

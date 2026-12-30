@@ -101,6 +101,11 @@ local function GetScreenWidth()
     return AshitaCore:GetConfigurationManager():GetInt32('boot', 'ffxi.registry', '0001', 0)
 end
 
+-- The text as drawn, without the color tags.
+local function PlainText(text)
+    return (text:gsub('|c%x%x%x%x%x%x%x%x|', ''):gsub('|r', ''))
+end
+
 local function GetTextWidth(fontObject, text)
     local ok, width = pcall(function()
         local size = SIZE.new()
@@ -111,10 +116,8 @@ local function GetTextWidth(fontObject, text)
         return width
     end
 
-    -- Estimate if the size can't be read: Consolas is monospaced, and the
-    -- color tags are not drawn.
-    local plain = text:gsub('|c%x%x%x%x%x%x%x%x|', ''):gsub('|r', '')
-    return math.floor(#plain * fontSettings.font_height * 0.73)
+    -- Estimate if the size can't be read: Consolas is monospaced.
+    return math.floor(#PlainText(text) * fontSettings.font_height * 0.73)
 end
 
 local function CenterFont(fontObject, text)
@@ -237,6 +240,15 @@ function gcdisplay.Load()
             display = display .. '   ' .. 'IdleSet' .. ': ' .. '|cFF5FFF5F|' .. gcdisplay.IdleSet .. '|r' .. ' '
         end
 
+        -- Gear level entry; its position is remembered for the click area below.
+        local gearStart, gearLength = nil, 0
+        if (gearlevel ~= nil) then
+            local gearText = gearlevel.BarText()
+            display = display .. '  '
+            gearStart, gearLength = #PlainText(display), #PlainText(gearText)
+            display = display .. gearText .. ' '
+        end
+
         -- Zone and region, always shown to the right of IdleSet.
         local zoneName, regionName = GetZoneAndRegion()
         display = display .. '  ' .. 'Zone' .. ': ' .. '|cFF5FBFFF|' .. zoneName .. '|r'
@@ -252,16 +264,16 @@ function gcdisplay.Load()
             CenterFont(gcdisplay.FontObject, display)
         end
 
-        -- Gear Lv checkbox and dropdown (gearlevel.lua): right of the bar, or below it if there is no room.
-        if (gearlevel ~= nil and gcdisplay.FontObject.visible) then
-            local x = gcdisplay.FontObject.position_x + GetTextWidth(gcdisplay.FontObject, display) + 8
-            local y = gcdisplay.FontObject.position_y - 2
-            local screenWidth = GetScreenWidth()
-            if (screenWidth ~= nil and screenWidth > 0 and x + 150 > screenWidth) then
-                x = math.max(math.floor((screenWidth - 150) / 2), 0)
-                y = y + 24
-            end
-            gearlevel.Draw(x, y)
+        -- Clickable area on top of the GearLv entry (gearlevel.lua). The font is monospaced, so its
+        -- place follows from the number of characters in front of it.
+        if (gearStart ~= nil and gcdisplay.FontObject.visible) then
+            local charWidth = GetTextWidth(gcdisplay.FontObject, display) / #PlainText(display)
+            gearlevel.Draw(
+                math.floor(gcdisplay.FontObject.position_x + gearStart * charWidth),
+                gcdisplay.FontObject.position_y,
+                math.ceil(gearLength * charWidth),
+                math.ceil(fontSettings.font_height * 1.6)
+            )
         end
     end)
 

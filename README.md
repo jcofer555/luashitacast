@@ -18,7 +18,7 @@ Shared files in `common\`:
 | `gcinclude-rag.lua` | commands, weapon lock, lockstyle and settings shared by every job |
 | `gcmelee.lua` / `gcmage.lua` | logic shared by melee jobs / mage jobs |
 | `gcdisplay-rag.lua` | the bar at the top of the screen (`positionOnLoad_y` sets its height) |
-| `gearlevel.lua` | the Gear Lv checkbox and dropdown next to the bar |
+| `gearlevel.lua` | the clickable GearLv entry in the bar |
 | `starting.lua` | level 1-9 idle gear |
 | `sets.lua` | holiday and `/healing` gear |
 | `resting.lua` | HP / MP gear while resting |
@@ -50,7 +50,7 @@ Commands for every job. Typing a set command again turns it off.
 | `/christmas` (`/xmas`), `/halloween`, `/thanksgiving`, `/easter`, `/summer` (`/sunbreeze`), `/yukata` | holiday idle gear |
 | `/holiday`, `/holiday off` | show or turn off the holiday set |
 | `/weaponlock`, `/weaponlock on`, `/weaponlock off` | weapon lock: above 150 TP no set changes Main, Sub or Range |
-| `/gearlevel <1-75>`, `/gearlevel on`, `/gearlevel off` (`/glv`) | only use gear of that level and below, in every set (same as the Gear Lv checkbox and dropdown) |
+| `/gearlevel <1-75>`, `/gearlevel on`, `/gearlevel off` (`/glv`) | only use gear of that level and below, in every set (same as clicking GearLv in the bar) |
 | `/lock`, `/lockset <number>` | lock all gear / wear a LockSet and lock it |
 | `/weapon <1-3>` (`/wl`) | pick or cycle the weapon loadout (not BLM) |
 | `/lag` | turn midcast delays off or on |
