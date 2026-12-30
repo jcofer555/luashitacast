@@ -951,7 +951,7 @@ end
 -- lookups by set name and direct sets.X references both see it.
 local tierBuiltLevel, tierBuiltAt = nil, 0
 local function RefreshTierSets(force)
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     local now = os.clock()
     if (not force and tierBuiltLevel == level and (now - tierBuiltAt) < 5) then
         return
@@ -1029,15 +1029,15 @@ profile.HandleAbility = function()
             gFunc.EquipSet(sets.Reward_Status_2)
         end
 
-        if (player.MainJobSync >= 72) then
+        if (gearlevel.GetLevel() >= 72) then
             gFunc.Equip('Ammo', 'Pet Food Zeta')
-        elseif (player.MainJobSync >= 60) then
+        elseif (gearlevel.GetLevel() >= 60) then
             gFunc.Equip('Ammo', 'Pet Fd. Epsilon')
-        elseif (player.MainJobSync >= 48) then
+        elseif (gearlevel.GetLevel() >= 48) then
             gFunc.Equip('Ammo', 'Pet Food Delta')
-        elseif (player.MainJobSync >= 36) then
+        elseif (gearlevel.GetLevel() >= 36) then
             gFunc.Equip('Ammo', 'Pet Fd. Gamma')
-        elseif (player.MainJobSync >= 24) then
+        elseif (gearlevel.GetLevel() >= 24) then
             gFunc.Equip('Ammo', 'Pet Food Beta')
         else
             gFunc.Equip('Ammo', 'Pet Food Alpha')
@@ -1046,51 +1046,51 @@ profile.HandleAbility = function()
         gFunc.EquipSet(sets.Call_Beast)
         local pet = gcdisplay.GetCycle('Pet')
         if (pet == 'Sheep') then
-            if (player.MainJobSync >= 43) then
+            if (gearlevel.GetLevel() >= 43) then
                 gFunc.Equip('Ammo', 'S. Herbal Broth')
-            elseif (player.MainJobSync >= 23) then
+            elseif (gearlevel.GetLevel() >= 23) then
                 gFunc.Equip('Ammo', 'Herbal Broth')
             else
                 print(chat.header('Ashitacast'):append(chat.message('Level too low...')))
             end
         elseif (pet == 'Lizard') then
-            if (player.MainJobSync >= 53) then
+            if (gearlevel.GetLevel() >= 53) then
                 gFunc.Equip('Ammo', 'C. Carrion Broth')
-            elseif (player.MainJobSync >= 33) then
+            elseif (gearlevel.GetLevel() >= 33) then
                 gFunc.Equip('Ammo', 'Carrion Broth')
             else
                 print(chat.header('Ashitacast'):append(chat.message('Level too low...')))
             end
         elseif (pet == 'Crab') then
-            if (player.MainJobSync >= 23) then
+            if (gearlevel.GetLevel() >= 23) then
                 gFunc.Equip('Ammo', 'Fish Oil Broth')
             else
                 print(chat.header('Ashitacast'):append(chat.message('Level too low...')))
             end
         elseif (pet == 'Tiger') then
-            if (player.MainJobSync >= 51) then
+            if (gearlevel.GetLevel() >= 51) then
                 gFunc.Equip('Ammo', 'W. Meat Broth')
-            elseif (player.MainJobSync >= 28) then
+            elseif (gearlevel.GetLevel() >= 28) then
                 gFunc.Equip('Ammo', 'Meat Broth')
             else
                 print(chat.header('Ashitacast'):append(chat.message('Level too low...')))
             end
         elseif (pet == 'Rabbit') then
-            if (player.MainJobSync >= 43) then
+            if (gearlevel.GetLevel() >= 43) then
                 gFunc.Equip('Ammo', 'F. Carrot Broth')
             else
                 print(chat.header('Ashitacast'):append(chat.message('Level too low...')))
             end
         elseif (pet == 'Mandy') then
-            if (player.MainJobSync >= 23) then
+            if (gearlevel.GetLevel() >= 23) then
                 gFunc.Equip('Ammo', 'Alchemist Water')
             else
                 print(chat.header('Ashitacast'):append(chat.message('Level too low...')))
             end
         elseif (pet == 'Flytrap') then
-            if (player.MainJobSync >= 53) then
+            if (gearlevel.GetLevel() >= 53) then
                 gFunc.Equip('Ammo', 'N. Grass. Broth')
-            elseif (player.MainJobSync >= 28) then
+            elseif (gearlevel.GetLevel() >= 28) then
                 gFunc.Equip('Ammo', 'Grasshopper Broth')
             else
                 print(chat.header('Ashitacast'):append(chat.message('Level too low...')))
@@ -1119,7 +1119,7 @@ end
 
 profile.HandleWeaponskill = function()
     RefreshTierSets()
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     local ws = BuildLevelSet(sets.WS_Priority, myLevel, false)
 
     -- Fill the level-based slots into WS before gcmelee equips it
@@ -1168,7 +1168,7 @@ profile.HandleDefault = function()
 
     -- Equip level-appropriate idle gear first; everything after this
     -- (DoDefault, DT/MDT/resist sets, etc.) layers on top of it.
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     local levelIdle = GetLevelIdle(myLevel)
     gFunc.EquipSet(levelIdle)
 
@@ -1232,7 +1232,7 @@ profile.HandleMidcast = function()
     gcmelee.DoMidcast(sets)
 
     -- DoMidcast re-applies Weapon_Loadout_N; keep the level-based weapon below the threshold
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     gFunc.EquipSet(GetLevelWeaponSet(myLevel))
 end
 

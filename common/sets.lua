@@ -253,7 +253,7 @@ function holiday.Build(lists)
         cachedCounts, countsAt = OwnedCounts(), now
     end
     local player = AshitaCore:GetMemoryManager():GetPlayer()
-    local level, job = player:GetMainJobLevel(), player:GetMainJob()
+    local level, job = gearlevel.GetLevel(), player:GetMainJob()
     local out, used = {}, {}
     for _, slot in ipairs(BuildOrder) do
         for _, entry in ipairs(lists[slot] or {}) do

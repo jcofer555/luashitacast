@@ -251,6 +251,18 @@ function gcdisplay.Load()
         if (centerOnScreen) then
             CenterFont(gcdisplay.FontObject, display)
         end
+
+        -- Gear Lv checkbox and dropdown (gearlevel.lua): right of the bar, or below it if there is no room.
+        if (gearlevel ~= nil and gcdisplay.FontObject.visible) then
+            local x = gcdisplay.FontObject.position_x + GetTextWidth(gcdisplay.FontObject, display) + 8
+            local y = gcdisplay.FontObject.position_y - 2
+            local screenWidth = GetScreenWidth()
+            if (screenWidth ~= nil and screenWidth > 0 and x + 150 > screenWidth) then
+                x = math.max(math.floor((screenWidth - 150) / 2), 0)
+                y = y + 24
+            end
+            gearlevel.Draw(x, y)
+        end
     end)
 
     ashita.events.register('command', 'gcdisplay_command_cb', function (e)

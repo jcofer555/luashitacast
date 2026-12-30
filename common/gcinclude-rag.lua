@@ -115,6 +115,7 @@ Everything below can be ignored.
 --------------------------------
 ]]
 
+gearlevel = gFunc.LoadFile('common\\gearlevel.lua')
 gcdisplay = gFunc.LoadFile('common\\gcdisplay-rag.lua')
 conquest = gFunc.LoadFile('common\\conquest.lua')
 holiday = gFunc.LoadFile('common\\sets.lua') -- holiday idle gear and /healing (see sets.lua)
@@ -282,6 +283,11 @@ local function RecheckPresent()
     gState.HandleEquipEvent('HandleDefault', 'auto')
 end
 
+-- Checks the gear shortly after a setting changed, also while standing still.
+function gcinclude.RequestRecheck()
+    recheckFrom, recheckNext = os.clock() - 0.5, 1
+end
+
 local function StopRecheck()
     recheckFrom = nil
     ashita.events.unregister('packet_out', 'gcinclude_recheck_packet_cb')
@@ -308,12 +314,14 @@ local function WrapHandlersForWeaponLock()
         local original = gProfile[name]
         if (type(original) == 'function') then
             gProfile[name] = function(...)
+                if (name == 'HandleDefault') then gearlevel.BeginDefault() end
                 original(...)
                 if (name == 'HandleDefault' and holiday ~= nil) then
                     holiday.ApplyHealing(gProfile)
                     if (resting ~= nil) then resting.Apply(holiday.Build) end
                     holiday.Apply()
                 end
+                if (name == 'HandleDefault') then gearlevel.EndDefault() end
                 gcinclude.KeepWeapons()
                 gcinclude.KeepDreamGear()
             end
@@ -328,6 +336,8 @@ function gcinclude.Load(version)
     gcinclude.SetAlias(Overrides)
     gcinclude.SetAlias(Commands)
     if (holiday ~= nil) then gcinclude.SetAlias(holiday.Commands) end
+    gcinclude.SetAlias(gearlevel.Commands)
+    gearlevel.Install()
     StartRecheck()
 
     gcdisplay.CreateToggle('Kite', false)
@@ -443,6 +453,8 @@ function gcinclude.Unload()
     gcinclude.ClearAlias(Overrides)
     gcinclude.ClearAlias(Commands)
     if (holiday ~= nil) then gcinclude.ClearAlias(holiday.Commands) end
+    gcinclude.ClearAlias(gearlevel.Commands)
+    gearlevel.Uninstall()
     gcdisplay.Unload()
     ashita.events.unregister('text_in', 'gcinclude_lockstyle_cb')
     ashita.events.unregister('command', 'gcinclude_dreamgear_cb')
@@ -485,7 +497,7 @@ function gcinclude.ClearAlias(aliasList)
 end
 
 function gcinclude.DoCommands(args)
-    if (holiday ~= nil and holiday.DoCommand(args)) then
+    if (gearlevel.DoCommand(args) or (holiday ~= nil and holiday.DoCommand(args))) then
         do return end
     end
 
@@ -690,7 +702,7 @@ end
 -- the first entry that you own and meet the Level of wins. If you own none of the
 -- entries the slot is left empty so nothing is equipped. Called when an item is used.
 function gcinclude.RefreshTierSets()
-    local level = gData.GetPlayer().MainJobSync or 99
+    local level = gearlevel.GetLevel() or 99
 
     for setName, defs in pairs(TierDefs) do
         local target = TierTargets[setName]

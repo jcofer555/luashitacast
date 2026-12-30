@@ -1905,7 +1905,7 @@ end
 -- direct sets.X / local table references all see it.
 local tierBuiltLevel, tierBuiltAt = nil, 0
 local function RefreshTierSets(force)
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     local now = os.clock()
     if (not force and tierBuiltLevel == level and (now - tierBuiltAt) < 5) then
         return
@@ -1949,7 +1949,7 @@ local function EquipSetIfLevel(setName)
     if (set == nil) then
         return
     end
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     local allowed = {}
     for slot, item in pairs(set) do
         local name = item
@@ -1984,7 +1984,7 @@ end
 
 local levelFilterAppliedFor = nil
 local function SyncSetsToLevel()
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     if (level == nil or level < 1 or level == levelFilterAppliedFor) then
         return
     end
@@ -2147,7 +2147,7 @@ profile.HandleDefault = function()
     SyncSetsToLevel()
     -- Equip level-appropriate idle gear first; everything after this
     -- (DoDefault, DT/MDT/resist sets, etc.) layers on top of it.
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     local levelIdle
     if (gcdisplay.IdleSet == 'Alternate') then
         levelIdle = GetLevelIdleALT(myLevel)
@@ -2308,7 +2308,7 @@ profile.HandleMidcast = function()
 
     -- DoMidcast re-applies Weapon_Loadout_N; keep the level-based weapon below the threshold.
     -- Elemental staves equipped further down for nukes/debuffs still take priority.
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     gFunc.EquipSet(GetLevelWeaponSet(myLevel))
 
     local player = gData.GetPlayer()

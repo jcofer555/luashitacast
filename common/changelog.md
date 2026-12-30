@@ -774,3 +774,8 @@
 - /weapon with a bad number no longer causes errors
 - BST - Humus, saps, soil and waters are held like broths after /equip ammo
 - README and Commands updated; validate_job.py checks every file it is given
+
+## v3.5.0
+
+- New Gear Lv checkbox and 1-75 dropdown next to the bar, and /gearlevel (/glv): every set only uses gear of that level and below (common/gearlevel.lua)
+- DRG - real levels on the Brass and Bronze Spears

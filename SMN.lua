@@ -1602,7 +1602,7 @@ end
 -- sets.X / local table references all see it.
 local tierBuiltLevel, tierBuiltAt = nil, 0
 local function RefreshTierSets(force)
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     local now = os.clock()
     if (not force and tierBuiltLevel == level and (now - tierBuiltAt) < 5) then
         return
@@ -1657,7 +1657,7 @@ end
 -- Only called from HandleMidcast for Healing Magic, so Healing_Priority
 -- is not evaluated until you actually cast a healing spell.
 local function RefreshCureSet()
-    local lvl = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local lvl = gearlevel.GetLevel()
     local idle = GetLevelIdle(lvl)
     local healing = GetLevelHealing(lvl)
     sets.Cure = gFunc.Combine(gFunc.Combine(idle, healing), cureManual)
@@ -1735,7 +1735,7 @@ end
 
 profile.HandleDefault = function()
     RefreshTierSets()
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
 
     local player = gData.GetPlayer()
     local petAction = gData.GetPetAction()
@@ -1861,7 +1861,7 @@ profile.HandlePrecast = function()
     end
 
     -- DoPrecast re-applies Weapon_Loadout_N; keep the level-based weapon below the threshold.
-    ReapplyLevelWeapon(AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel())
+    ReapplyLevelWeapon(gearlevel.GetLevel())
 end
 
 profile.HandleMidcast = function()
@@ -1876,7 +1876,7 @@ profile.HandleMidcast = function()
     gcmage.DoMidcast(sets, nil, whmSJMaxMP, nil, nil, nil)
 
     -- DoMidcast / EquipWeaponLoadout re-apply Weapon_Loadout_N; keep the level-based weapon below the threshold.
-    ReapplyLevelWeapon(AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel())
+    ReapplyLevelWeapon(gearlevel.GetLevel())
 end
 
 return profile

@@ -1640,7 +1640,7 @@ end
 -- sets.X / local table references all see it.
 local tierBuiltLevel, tierBuiltAt = nil, 0
 local function RefreshTierSets(force)
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     local now = os.clock()
     if (not force and tierBuiltLevel == level and (now - tierBuiltAt) < 5) then
         return
@@ -1695,7 +1695,7 @@ end
 -- Only called from HandleMidcast for Healing Magic, so Healing_Priority
 -- is not evaluated until you actually cast a healing spell.
 local function RefreshCureSet()
-    local lvl = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local lvl = gearlevel.GetLevel()
     local idle = GetLevelIdle(lvl)
     local healing = GetLevelHealing(lvl)
     sets.Cure = gFunc.Combine(gFunc.Combine(idle, healing), cureManual)
@@ -1751,7 +1751,7 @@ profile.HandleDefault = function()
     -- (DoDefault, IdleMaxMP, DT/MDT/resist sets, etc.) layers on top of it.
     -- Note: RefreshCureSet() is intentionally NOT called here. It is only
     -- needed right before a Healing Magic cast (see HandleMidcast).
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     local levelIdle = GetLevelIdle(myLevel)
     gFunc.EquipSet(levelIdle)
 
@@ -1824,7 +1824,7 @@ profile.HandlePrecast = function()
     end
 
     -- DoPrecast re-applies the weapon loadout; keep the level-based weapon below the threshold.
-    ReapplyLevelWeapon(AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel())
+    ReapplyLevelWeapon(gearlevel.GetLevel())
 end
 
 local ElementalDebuffs = T{ 'Burn','Rasp','Drown','Choke','Frost','Shock' }
@@ -1864,7 +1864,7 @@ profile.HandleMidcast = function()
     ApplyRepublicCirclet(player, action)
 
     -- DoMidcast / EquipWeaponLoadout re-apply the weapon loadout; keep the level-based weapon below the threshold.
-    ReapplyLevelWeapon(AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel())
+    ReapplyLevelWeapon(gearlevel.GetLevel())
 end
 
 return profile

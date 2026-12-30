@@ -1920,7 +1920,7 @@ end
 -- sets.X / local table references all see it.
 local tierBuiltLevel, tierBuiltAt = nil, 0
 local function RefreshTierSets(force)
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     local now = os.clock()
     if (not force and tierBuiltLevel == level and (now - tierBuiltAt) < 5) then
         return
@@ -2026,7 +2026,7 @@ profile.HandleDefault = function()
     RefreshTierSets()
     -- Equip level-appropriate idle gear first; everything after this
     -- (DoDefault, DT/MDT/resist sets, etc.) layers on top of it.
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     local levelIdle
     if (gcdisplay.IdleSet == 'Alternate') then
         levelIdle = GetLevelIdleALT(myLevel)
@@ -2092,7 +2092,7 @@ profile.HandlePrecast = function()
     end
 
     -- DoPrecast re-applies Weapon_Loadout_N; keep the level-based weapon below the threshold
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     gFunc.EquipSet(GetLevelWeaponSet(myLevel))
 end
 
@@ -2101,7 +2101,7 @@ profile.HandleMidcast = function()
     gcmage.DoMidcast(sets, nil, whmSJMaxMP, nil, nil, nil)
 
     -- DoMidcast re-applies Weapon_Loadout_N; keep the level-based weapon below the threshold
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     gFunc.EquipSet(GetLevelWeaponSet(myLevel))
 
     local action = gData.GetAction()

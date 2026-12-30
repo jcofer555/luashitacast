@@ -1941,7 +1941,7 @@ end
 -- sets.X / local table references all see it.
 local tierBuiltLevel, tierBuiltAt = nil, 0
 local function RefreshTierSets(force)
-    local level = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local level = gearlevel.GetLevel()
     local now = os.clock()
     if (not force and tierBuiltLevel == level and (now - tierBuiltAt) < 5) then
         return
@@ -2060,7 +2060,7 @@ profile.HandleDefault = function()
     RefreshTierSets()
     -- Equip level-appropriate idle gear first; everything after this
     -- (gcmage.DoDefault with its IdleMaxMP handling, TP / resist sets, etc.) layers on top of it.
-    local myLevel = AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+    local myLevel = gearlevel.GetLevel()
     local levelIdle = GetLevelIdle(myLevel)
     gFunc.EquipSet(levelIdle)
 
@@ -2117,7 +2117,7 @@ profile.HandlePrecast = function()
     end
 
     -- DoPrecast re-applies Weapon_Loadout_N; keep the level-based weapon below the threshold.
-    ReapplyLevelWeapon(AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel())
+    ReapplyLevelWeapon(gearlevel.GetLevel())
 end
 
 profile.HandleMidcast = function()
@@ -2146,7 +2146,7 @@ profile.HandleMidcast = function()
     gcmage.EquipWeaponLoadout()
 
     -- DoMidcast / EquipWeaponLoadout re-apply Weapon_Loadout_N; keep the level-based weapon below the threshold.
-    ReapplyLevelWeapon(AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel())
+    ReapplyLevelWeapon(gearlevel.GetLevel())
 end
 
 return profile

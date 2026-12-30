@@ -1,0 +1,243 @@
+--[[
+Gear Level: limits every set to gear of a chosen level and below, as if you were that level.
+  * Turn it on with the checkbox next to the bar at the top and pick 1-75 in the dropdown,
+    or use /gearlevel <1-75>, /gearlevel on, /gearlevel off (/glv is the short form).
+  * Item lists pick the best item for that level. Single items above it are skipped, so the
+    idle gear underneath stays on instead.
+  * While idle, engaged or resting, worn gear above the level comes off if the set has nothing
+    lower for that slot. /lock and enchanted items you put on yourself are left alone.
+  * The weapon lock still applies: weapons only change at 150 TP or less.
+The choice is kept when you change jobs and starts turned off each time the game is started.
+]]
+
+local gearlevel = {}
+gearlevel.Commands = T{ 'gearlevel', 'glv' }
+gearlevel.Max = 75
+
+if (gPreservedGlobalKeys ~= nil) then
+    gPreservedGlobalKeys['gcGearLevel'] = true
+    gPreservedGlobalKeys['gcGearLevelFunc'] = true
+end
+gcGearLevel = gcGearLevel or { On = false, Level = gearlevel.Max }
+
+local Slots = { 'Main','Sub','Range','Ammo','Head','Neck','Ear1','Ear2','Body','Hands','Ring1','Ring2','Back','Waist','Legs','Feet' }
+local SlotByLower = {}
+for _, slot in ipairs(Slots) do SlotByLower[slot:lower()] = slot end
+
+local queued = {} -- slots that got something in the current HandleDefault
+
+local function RealLevel()
+    return AshitaCore:GetMemoryManager():GetPlayer():GetMainJobLevel()
+end
+
+-- The level gear is picked for: your (synced) level, or the chosen one if that is lower.
+function gearlevel.GetLevel()
+    local level = RealLevel()
+    if (gcGearLevel.On and level ~= nil and gcGearLevel.Level < level) then
+        return gcGearLevel.Level
+    end
+    return level
+end
+
+local function IsLimiting()
+    if (not gcGearLevel.On) then return false end
+    local level = RealLevel()
+    return level ~= nil and gcGearLevel.Level < level
+end
+
+-- ------------------------------------------------------------
+-- Filtering
+-- ------------------------------------------------------------
+local levelCache = {}
+local function ItemLevel(name)
+    local key = name:lower()
+    if (levelCache[key] == nil) then
+        local resource = AshitaCore:GetResourceManager():GetItemByName(name, 0)
+        levelCache[key] = (resource ~= nil and resource.Level) or 0 -- displaced / remove / ignore count as 0
+    end
+    return levelCache[key]
+end
+
+local function NameOf(item)
+    if (type(item) == 'table') then return item.Name end
+    return item
+end
+
+local function IsAllowed(item)
+    -- Entries from gData.GetEquipment() are worn items being kept on purpose (enchanted items).
+    if (type(item) == 'table' and item.Container ~= nil) then return true end
+    local name = NameOf(item)
+    return type(name) ~= 'string' or ItemLevel(name) <= gcGearLevel.Level
+end
+
+local function IsDisplaced(item)
+    local name = NameOf(item)
+    return type(name) == 'string' and name:lower() == 'displaced'
+end
+
+-- 'displaced' only makes sense next to the item that takes up both slots.
+local DisplacedBy = { Sub = 'Main', Ammo = 'Range', Range = 'Ammo', Head = 'Body', Hands = 'Body', Legs = 'Body', Feet = 'Legs' }
+
+local function FindSet(set)
+    if (type(set) ~= 'string') then return set end
+    if (gProfile ~= nil and gProfile.Sets ~= nil) then
+        for name, entry in pairs(gProfile.Sets) do
+            if (type(name) == 'string' and name:lower() == set:lower()) then return entry end
+        end
+    end
+    return set -- unknown name: LuAshitacast prints its own error
+end
+
+local function Filter(set)
+    set = FindSet(set)
+    if (type(set) ~= 'table') then return set end
+    local out, dropped = {}, {}
+    for slot, item in pairs(set) do
+        if (IsAllowed(item)) then
+            out[slot] = item
+        else
+            dropped[slot] = true
+        end
+    end
+    for slot, owner in pairs(DisplacedBy) do
+        if (dropped[owner] and out[slot] ~= nil and IsDisplaced(out[slot])) then out[slot] = nil end
+    end
+    -- A staff that was not picked leaves its 'displaced' Sub behind.
+    if (out.Main == nil and out.Sub ~= nil and IsDisplaced(out.Sub)) then out.Sub = nil end
+    return out
+end
+
+local function MarkQueued(set)
+    if (type(set) ~= 'table') then return end
+    for slot in pairs(set) do
+        local name = type(slot) == 'string' and SlotByLower[slot:lower()] or nil
+        if (name ~= nil) then queued[name] = true end
+    end
+end
+
+-- ------------------------------------------------------------
+-- Hooks: every set of every job goes through these gFunc functions.
+-- ------------------------------------------------------------
+function gearlevel.Uninstall()
+    if (gcGearLevelFunc == nil) then return end
+    for name, original in pairs(gcGearLevelFunc) do gFunc[name] = original end
+    gcGearLevelFunc = nil
+end
+
+function gearlevel.Install()
+    gearlevel.Uninstall()
+    local original = {
+        EquipSet = gFunc.EquipSet, InterimEquipSet = gFunc.InterimEquipSet, ForceEquipSet = gFunc.ForceEquipSet,
+        Equip = gFunc.Equip, InterimEquip = gFunc.InterimEquip, ForceEquip = gFunc.ForceEquip,
+    }
+    gcGearLevelFunc = original
+
+    for _, name in ipairs({ 'EquipSet', 'InterimEquipSet', 'ForceEquipSet' }) do
+        gFunc[name] = function(set)
+            if (IsLimiting()) then
+                set = Filter(set)
+                if (name == 'EquipSet') then MarkQueued(set) end
+            end
+            return original[name](set)
+        end
+    end
+    for _, name in ipairs({ 'Equip', 'InterimEquip', 'ForceEquip' }) do
+        gFunc[name] = function(slot, item)
+            if (IsLimiting()) then
+                if (not IsAllowed(item)) then return end
+                if (name == 'Equip') then MarkQueued({ [slot] = true }) end
+            end
+            return original[name](slot, item)
+        end
+    end
+end
+
+function gearlevel.BeginDefault()
+    queued = {}
+end
+
+-- After HandleDefault: take off worn gear above the level where the set had nothing for the slot.
+function gearlevel.EndDefault()
+    if (not IsLimiting() or gcdisplay.GetToggle('Lock')) then return end
+    local remove = {}
+    for slot, item in pairs(gData.GetEquipment()) do
+        if (not queued[slot] and item.Resource ~= nil and (item.Resource.Level or 0) > gcGearLevel.Level) then
+            remove[slot] = 'remove'
+        end
+    end
+    if (next(remove) ~= nil) then gFunc.EquipSet(remove) end
+end
+
+-- ------------------------------------------------------------
+-- Settings
+-- ------------------------------------------------------------
+function gearlevel.Set(on, level)
+    if (level ~= nil) then
+        gcGearLevel.Level = math.max(1, math.min(gearlevel.Max, math.floor(level)))
+    end
+    if (on ~= nil) then gcGearLevel.On = on end
+    if (gcinclude ~= nil and gcinclude.RequestRecheck ~= nil) then gcinclude.RequestRecheck() end
+end
+
+function gearlevel.DoCommand(args)
+    if (not gearlevel.Commands:contains(args[1])) then return false end
+    local value = args[2] and args[2]:lower() or nil
+    if (value == nil) then
+        gearlevel.Set(not gcGearLevel.On)
+    elseif (value == 'on') then
+        gearlevel.Set(true)
+    elseif (value == 'off') then
+        gearlevel.Set(false)
+    elseif (tonumber(value) ~= nil) then
+        gearlevel.Set(true, tonumber(value))
+    end
+    print(chat.header('GCInclude'):append(chat.message(gcGearLevel.On and ('Gear level: ' .. gcGearLevel.Level) or 'Gear level: off')))
+    return true
+end
+
+-- ------------------------------------------------------------
+-- Checkbox and dropdown, drawn by gcdisplay next to the bar.
+-- ------------------------------------------------------------
+local imgui = require('imgui')
+local drawFailed = false
+
+local function DrawControls(x, y)
+    imgui.SetNextWindowPos({ x, y })
+    imgui.SetNextWindowBgAlpha(0.4)
+    imgui.PushStyleVar(ImGuiStyleVar_WindowPadding, { 4, 2 })
+    imgui.PushStyleVar(ImGuiStyleVar_FramePadding, { 4, 1 })
+    local flags = bit.bor(ImGuiWindowFlags_NoDecoration, ImGuiWindowFlags_AlwaysAutoResize, ImGuiWindowFlags_NoMove,
+        ImGuiWindowFlags_NoSavedSettings, ImGuiWindowFlags_NoFocusOnAppearing, ImGuiWindowFlags_NoNav)
+    if (imgui.Begin('##gcGearLevel', { true }, flags)) then
+        local on = { gcGearLevel.On }
+        if (imgui.Checkbox('Gear Lv##gcGearLevelOn', on)) then
+            gearlevel.Set(on[1])
+        end
+        imgui.SameLine()
+        imgui.PushItemWidth(55)
+        if (imgui.BeginCombo('##gcGearLevelPick', tostring(gcGearLevel.Level), ImGuiComboFlags_HeightLarge)) then
+            for level = 1, gearlevel.Max do
+                local selected = (level == gcGearLevel.Level)
+                if (imgui.Selectable(tostring(level), selected)) then
+                    gearlevel.Set(nil, level)
+                end
+                if (selected) then imgui.SetItemDefaultFocus() end
+            end
+            imgui.EndCombo()
+        end
+        imgui.PopItemWidth()
+    end
+    imgui.End()
+    imgui.PopStyleVar(2)
+end
+
+function gearlevel.Draw(x, y)
+    if (drawFailed) then return end
+    local ok, err = pcall(DrawControls, x, y)
+    if (not ok) then
+        drawFailed = true -- say it once instead of every frame; /gearlevel still works
+        print(chat.header('GCInclude'):append(chat.message('Gear Lv controls could not be drawn, use /gearlevel instead. ' .. tostring(err))))
+    end
+end
+
+return gearlevel
